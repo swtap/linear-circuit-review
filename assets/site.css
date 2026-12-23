@@ -1,6 +1,7 @@
 /* site.css — 多页复习站点的导航 / 分页 / 收藏星标 / 移动端适配（在 template.css 之后加载） */
 
-html{scroll-padding-top:84px;}
+/* 注意：不要在 html 上设 scroll-padding-top —— Chrome 下点击 sticky 顶栏里的 <select> 会触发隐藏滚动，页面每次往上跳一段；
+   多页站点没有页内锚点，所以不需要它。 */
 .wrap{max-width:960px;}
 /* 手机端防溢出：原卷图不能把布局视口撑宽 */
 .wrap img{max-width:100%!important;height:auto!important;}
