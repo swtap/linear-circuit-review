@@ -94,6 +94,15 @@
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1600);
   }
 
+  function markSelected(sel, val) {
+    // 把当前值也写成 selected 属性，预渲染/无 JS 时下拉框也能回显当前位置
+    if (!val) return;
+    Array.prototype.forEach.call(sel.options, function (o) {
+      if (o.value === val) o.setAttribute('selected', 'selected');
+      else o.removeAttribute('selected');
+    });
+  }
+
   function buildPickers() {
     var chSel = document.querySelector('[data-pick-chapter]');
     if (chSel) {
@@ -103,6 +112,7 @@
       });
       chSel.innerHTML = chOpts.join('');
       chSel.value = document.body.getAttribute('data-chapter') || '';
+      markSelected(chSel, chSel.value);
       chSel.addEventListener('change', function () {
         if (!this.value) { location.href = 'index.html'; return; }
         var ch = findChapter(this.value);
@@ -121,6 +131,7 @@
       }).join('');
       cSel.innerHTML = '<option value="">选择知识点</option>' + groups;
       cSel.value = document.body.getAttribute('data-card') || '';
+      markSelected(cSel, cSel.value);
       cSel.addEventListener('change', function () {
         var c = findCard(this.value);
         if (c) location.href = c.href;
@@ -185,6 +196,47 @@
       ' 个知识点</a> · <a href="' + esc(c.href) + '">' + c.title_html + ' →</a>';
   }
 
+  function schedulePrefetch() {
+    // 当前页加载完成后再低优先级预取相邻卡片页（不阻塞当前页、不执行脚本）
+    if (navigator.webdriver) return;
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''))) return;
+    var urls = [];
+    var cardId = document.body.getAttribute('data-card');
+    if (cardId) {
+      var idx = -1;
+      for (var i = 0; i < DATA.cards.length; i++) { if (DATA.cards[i].id === cardId) { idx = i; break; } }
+      if (idx >= 0) {
+        if (DATA.cards[idx + 1]) urls.push(DATA.cards[idx + 1].href);
+        if (DATA.cards[idx - 1]) urls.push(DATA.cards[idx - 1].href);
+        if (DATA.cards[idx].chapter_href) urls.push(DATA.cards[idx].chapter_href);
+      }
+    } else {
+      var chId = document.body.getAttribute('data-chapter');
+      if (chId) {
+        for (var j = 0; j < DATA.cards.length; j++) {
+          if (DATA.cards[j].chapter === chId) { urls.push(DATA.cards[j].href); break; }
+        }
+      } else if (!/favorites\.html$/.test(location.pathname) && DATA.cards[0]) {
+        urls.push(DATA.cards[0].href);
+      }
+    }
+    var done = {};
+    var list = urls.filter(function (u) { if (!u || done[u]) return false; done[u] = 1; return true; });
+    function next() {
+      if (!list.length) return;
+      var u = list.shift();
+      if (!document.querySelector('link[rel="prefetch"][href="' + u + '"]')) {
+        var l = document.createElement('link');
+        l.rel = 'prefetch';
+        l.href = u;
+        document.head.appendChild(l);
+      }
+      setTimeout(next, 900);
+    }
+    next();
+  }
+
   function init() {
     readFavs();
     buildPickers();
@@ -220,6 +272,13 @@
         updateCounts();
       }
     });
+
+    // 等当前页 load 之后再安排相邻页的后台预取
+    if (document.readyState === 'complete') {
+      setTimeout(schedulePrefetch, 900);
+    } else {
+      window.addEventListener('load', function () { setTimeout(schedulePrefetch, 900); });
+    }
   }
 
   if (document.readyState === 'loading') {

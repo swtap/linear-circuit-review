@@ -10,5 +10,5 @@
 - `downloads/linear-circuit-review.pdf`：125 页 PDF（离线 / 打印）
 
 本仓库是 `02_工程/linear-circuit-outline/build/make_site.py` 的生成产物；内容源在工程 `content/`。
-页面图片以 base64 内嵌，MathJax 在 `assets/mathjax/` 本地提供；手机浏览器可直接打开、收藏、展开例题。
+页面图片以 base64 内嵌；公式在构建时由 headless Chrome + MathJax 预渲染为静态 SVG（`build/prerender_site.py`），客户端不再加载 MathJax，手机打开即可看到公式；当前知识点页加载完成后会用低优先级 prefetch 在后台预取相邻知识点/章页；手机浏览器可直接打开、收藏、展开例题。
 本地预览：`python -m http.server 8792` 后访问 `http://127.0.0.1:8792/`。
