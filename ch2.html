@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第二章 基本放大电路 · 线性电子线路 · 解题模型复习册</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch2">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap"><div class="hero chhead"><h1>第二章　基本放大电路</h1>
+<div class="sub">学习目标：拿到任何单管 / 多级放大电路，能按"先静态、后动态"的流水线算出 Q 点、A<sub>u</sub>、R<sub>i</sub>、R<sub>o</sub>，判断失真，并认清三种组态各自适合干什么。<span class="src">课件 bb2.1–2.6（含 2.4 Q 点稳定）· 模型卡 4 张</span></div></div><div class="chapter">
+<h2>第二章 · 先静态、后动态</h2>
+<div class="thread"><span class="tag">本章主线</span>
+<p>一个放大电路 = <b>直流偏置</b>（让管子稳稳坐在放大区）+ <b>交流通路</b>（让信号通过）。整章就两道工序：<span class="q">先直流通路求 Q 点，再把管子换成 h 参数 / 受控源模型求交流指标。</span>
+共射 / 共集 / 共基、BJT / FET 只是同一套工序的不同接法；多级就是把这道工序串起来、乘起来。</p></div>
+<p class="hint" style="margin:12px 0 0;">共 4 个知识点 · 点击标题进入 · 点左侧星标收藏</p>
+<div class="kplist"><div class="kptile"><button class="star-btn" type="button" data-star="c2a" aria-pressed="false" aria-label="收藏：共射放大电路：一条完整的做题流水线" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 1 / 4 个知识点 · 2 道例题</div><a class="kp-title" href="card-c2a.html">共射放大电路：一条完整的做题流水线</a></div></div><div class="kptile"><button class="star-btn" type="button" data-star="c2b" aria-pressed="false" aria-label="收藏：三种组态：同一只管子的三种接法" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 2 / 4 个知识点 · 2 道例题</div><a class="kp-title" href="card-c2b.html">三种组态：同一只管子的三种接法</a></div></div><div class="kptile"><button class="star-btn" type="button" data-star="c2c" aria-pressed="false" aria-label="收藏：FET 放大电路：先定 Q 点，再换成小信号模型" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 3 / 4 个知识点 · 2 道例题</div><a class="kp-title" href="card-c2c.html">FET 放大电路：先定 Q 点，再换成小信号模型</a></div></div><div class="kptile"><button class="star-btn" type="button" data-star="c2d" aria-pressed="false" aria-label="收藏：多级放大电路：增益怎么&quot;攒&quot;，耦合付什么代价" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 4 / 4 个知识点 · 2 道例题</div><a class="kp-title" href="card-c2d.html">多级放大电路：增益怎么"攒"，耦合付什么代价</a></div></div></div>
+<nav class="pager" aria-label="章节翻页"><a href="ch1.html">← 上一章：第一章 常用半导体器件</a><a class="pager-home" href="index.html">全部章节</a><a href="ch3.html">第三章 集成运算放大器：下一章 →</a></nav></div></div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

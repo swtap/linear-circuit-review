@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 2 个知识点 · 差分放大电路：半电路法、双端/单端 Ad/Ac 与 CMRR · 第三章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch3" data-card="c3b">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="c3b" aria-pressed="false" aria-label="收藏：差分放大电路：半电路法、双端/单端 Ad/Ac 与 CMRR" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch3.html">第三章 集成运算放大器</a></div><div class="pos">第三章 · 第 2 / 3 个知识点</div></div></div>
+<div class="kp" id="c3b">
+<h3>差分放大电路：半电路法、双端/单端 A<sub>d</sub>/A<sub>c</sub> 与 CMRR</h3>
+<p class="lead"><b>一句话：差分对就是两只一模一样的共射管共用一条尾支路；尾支路对差模是"定流"（尾节点交流接地），对共模是"两倍电阻"（尾电阻/电流源内阻翻倍）。</b>它只放大两输入的"差"，把两输入的"同"（温漂、纹波）压下去。拿到题目按这条流水线：<b>拆信号（$V_c/V_d$）→ 画半电路（尾怎么处理）→ 套共射公式 → 合成 $A_d/A_c/K_{CMR}$</b>。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>它是什么：直接耦合怕漂移，差分对只放大"不同"</h4>
+<p><b>直接耦合</b>放大器没有隔直电容，各级静态工作点串在同一条直流通道上（bb3.3 p.18）。温度变化、器件离散使第一级 Q 点产生微小而缓慢的变化，这个变化被后面各级高增益一路放大，输出端即使没有输入也会围绕零电平缓慢游走——<b>零点漂移（零漂/温漂）</b>。它会使后级工作点偏离、产生非线性失真，甚至淹没有用信号；<b>输入级的温漂是主要来源，所以输入级要用差分对</b>（bb3.3 p.18）。电源纹波也会同相地混入两路，双端输出同样能把这类"同相"干扰减掉（bb3.3 p.19、p.21）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 820 330" style="width:100%;max-width:820px;height:auto" role="img" aria-label="直接耦合零漂与差分对共模抑制示意">
+  <defs><marker id="c3b-ar1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <text x="190" y="26" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">① 直接耦合单端：漂移被后级一路放大</text>
+  <line x1="30" y1="150" x2="80" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <text x="30" y="137" font-size="12" fill="#c0392b" text-anchor="middle">ΔV</text>
+  <text x="30" y="173" font-size="11" fill="#57606a" text-anchor="middle">温漂</text>
+  <polygon points="80,120 80,180 135,150" fill="#fff" stroke="#243b53" stroke-width="2.2"/>
+  <text x="99" y="155" font-size="12" text-anchor="middle">A<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <line x1="135" y1="150" x2="165" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="165,120 165,180 220,150" fill="#fff" stroke="#243b53" stroke-width="2.2"/>
+  <text x="184" y="155" font-size="12" text-anchor="middle">A<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="220" y1="150" x2="250" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="250,120 250,180 305,150" fill="#fff" stroke="#243b53" stroke-width="2.2"/>
+  <text x="269" y="155" font-size="12" text-anchor="middle">A<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+  <line x1="305" y1="150" x2="340" y2="150" stroke="#c0392b" stroke-width="2.2" marker-end="url(#c3b-ar1)"/>
+  <text x="337" y="177" font-size="11.5" fill="#c0392b" text-anchor="middle">输出漂移</text>
+  <text x="185" y="228" font-size="12.5" text-anchor="middle" fill="#57606a">无输入时输出仍缓慢漂移；每一级都在放大前级的 ΔV</text>
+  <text x="185" y="255" font-size="12.5" text-anchor="middle" fill="#243b53">零漂 ≈ 第一级漂移 × A<tspan baseline-shift="sub" font-size="9">1</tspan>A<tspan baseline-shift="sub" font-size="9">2</tspan>A<tspan baseline-shift="sub" font-size="9">3</tspan>…</text>
+  <line x1="390" y1="30" x2="390" y2="285" stroke="#d0d7de" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="610" y="26" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">② 差分对：同向漂移在双端输出中相减</text>
+  <line x1="450" y1="52" x2="770" y2="52" stroke="#243b53" stroke-width="2.5"/>
+  <text x="776" y="57" font-size="11.5" fill="#2b5d9e">+V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+  <line x1="555" y1="52" x2="555" y2="85" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="547" y="85" width="16" height="35" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="542" y="105" font-size="11" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+  <line x1="555" y1="120" x2="555" y2="135" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="655" y1="52" x2="655" y2="85" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="647" y="85" width="16" height="35" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="668" y="105" font-size="11">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+  <line x1="655" y1="120" x2="655" y2="135" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="520" y1="150" x2="520" y2="195" stroke="#243b53" stroke-width="3"/>
+  <line x1="520" y1="160" x2="555" y2="135" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="520" y1="185" x2="555" y2="210" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="546,208.3 554,209 550.6,201.7" fill="#243b53"/>
+  <line x1="555" y1="210" x2="605" y2="222" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="690" y1="150" x2="690" y2="195" stroke="#243b53" stroke-width="3"/>
+  <line x1="690" y1="160" x2="655" y2="135" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="690" y1="185" x2="655" y2="210" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="663.9,208.3 656,209 659.4,201.7" fill="#243b53"/>
+  <line x1="655" y1="210" x2="605" y2="222" stroke="#243b53" stroke-width="2.5"/>
+  <text x="505" y="147" font-size="11.5" text-anchor="end">T<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <text x="705" y="147" font-size="11.5">T<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <circle cx="445" cy="172" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <line x1="449" y1="172" x2="520" y2="172" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="765" cy="172" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <line x1="690" y1="172" x2="761" y2="172" stroke="#243b53" stroke-width="2.5"/>
+  <text x="445" y="160" font-size="11.5" text-anchor="middle" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <text x="765" y="160" font-size="11.5" text-anchor="middle" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="480" y1="164" x2="480" y2="140" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar1)"/>
+  <line x1="730" y1="164" x2="730" y2="140" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar1)"/>
+  <text x="480" y="132" font-size="11" text-anchor="middle" fill="#c0392b">ΔV</text>
+  <text x="730" y="132" font-size="11" text-anchor="middle" fill="#c0392b">ΔV</text>
+  <text x="536" y="131" font-size="10.5" text-anchor="end" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="8">C1</tspan></text>
+  <text x="674" y="131" font-size="10.5" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="8">C2</tspan></text>
+  <line x1="605" y1="222" x2="605" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="605" cy="240" r="15" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="605" y1="231" x2="605" y2="249" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar1)"/>
+  <line x1="605" y1="255" x2="605" y2="272" stroke="#243b53" stroke-width="2.5"/>
+  <text x="620" y="246" font-size="11" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">Q</tspan></text>
+  <text x="615" y="280" font-size="10.5" fill="#2b5d9e">−V<tspan baseline-shift="sub" font-size="8">CC</tspan></text>
+  <line x1="605" y1="35" x2="605" y2="290" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="612" y="45" font-size="10.5" fill="#8b949e">对称轴</text>
+  <text x="610" y="300" font-size="11.5" text-anchor="middle" fill="#57606a">共模：两集电极同升同降 → 双端输出中抵消</text>
+  <text x="610" y="321" font-size="11.5" text-anchor="middle" fill="#57606a">差模：一升一降 → 输出保留</text>
+</svg>
+</div>
+<p><b>物理本质</b>：尾支路像一只"总水阀"，两管各分走一半静态电流。输入差模时，一管多要一点、另一管就少要一点，总电流不变，尾节点电压不动；输入共模时，两管同时要多，总电流想变，却被尾电阻/电流源顶住。所以"差"被放大，"同"被压住。</p>
+<p><b>基本结构五要素</b>（bb3.3 p.20）：①两个输入端，可单端/双端输入；②两个输出端，可单端/双端输出；③射极耦合（两管发射极直接相连）；④双电源偏置（静态时输出可调到零）；⑤垂直对称（两管及两臂电阻参数一致）。单端输出 = 从任一集电极对地取；双端输出 = 两集电极之差。公共尾支路用电阻时俗称<b>长尾对</b>（long-tailed pair），用电流源时即<b>电流源尾差分对</b>（bb3.3 p.20、p.42）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 820 400" style="width:100%;max-width:820px;height:auto" role="img" aria-label="基本差分对结构：电流源尾、双电源、输入输出端子">
+  <defs><marker id="c3b-ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <line x1="250" y1="55" x2="570" y2="55" stroke="#243b53" stroke-width="2.5"/>
+  <text x="252" y="48" font-size="12.5" fill="#2b5d9e">+V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+  <line x1="360" y1="55" x2="360" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="352" y="80" width="16" height="38" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="344" y="102" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+  <line x1="360" y1="118" x2="360" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="460" y1="55" x2="460" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="452" y="80" width="16" height="38" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="476" y="102" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+  <line x1="460" y1="118" x2="460" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="310" y1="170" x2="310" y2="220" stroke="#243b53" stroke-width="3"/>
+  <line x1="310" y1="182" x2="360" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="310" y1="210" x2="360" y2="238" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="351,236 361,238 355,229" fill="#243b53"/>
+  <line x1="510" y1="170" x2="510" y2="220" stroke="#243b53" stroke-width="3"/>
+  <line x1="510" y1="182" x2="460" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="510" y1="210" x2="460" y2="238" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="469,236 459,238 465,229" fill="#243b53"/>
+  <line x1="360" y1="238" x2="410" y2="248" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="460" y1="238" x2="410" y2="248" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="410" y1="248" x2="410" y2="252" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="410" cy="267" r="15" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="410" y1="258" x2="410" y2="276" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar2)"/>
+  <line x1="410" y1="282" x2="410" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="425" y="273" font-size="12" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">Q</tspan></text>
+  <text x="421" y="307" font-size="11" fill="#2b5d9e">−V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+  <text x="294" y="165" font-size="12.5" text-anchor="end">T<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <text x="526" y="165" font-size="12.5">T<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <circle cx="190" cy="195" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <line x1="194" y1="195" x2="310" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="630" cy="195" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <line x1="510" y1="195" x2="626" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <text x="190" y="181" font-size="12.5" text-anchor="middle" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">i1</tspan></text>
+  <text x="630" y="181" font-size="12.5" text-anchor="middle" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">i2</tspan></text>
+  <line x1="360" y1="122" x2="360" y2="142" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar2)"/>
+  <line x1="460" y1="122" x2="460" y2="142" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar2)"/>
+  <text x="352" y="136" font-size="10.5" text-anchor="end" fill="#c0392b">I<tspan baseline-shift="sub" font-size="8">CQ</tspan></text>
+  <text x="468" y="136" font-size="10.5" fill="#c0392b">I<tspan baseline-shift="sub" font-size="8">CQ</tspan></text>
+  <text x="360" y="166" font-size="10.5" text-anchor="middle" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="8">C1</tspan></text>
+  <text x="460" y="166" font-size="10.5" text-anchor="middle" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="8">C2</tspan></text>
+  <line x1="410" y1="32" x2="410" y2="325" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="418" y="44" font-size="10.5" fill="#8b949e">对称轴</text>
+  <text x="410" y="345" font-size="12" text-anchor="middle" fill="#57606a">V<tspan baseline-shift="sub" font-size="9">d</tspan> = (V<tspan baseline-shift="sub" font-size="9">i1</tspan> − V<tspan baseline-shift="sub" font-size="9">i2</tspan>)/2 ，　V<tspan baseline-shift="sub" font-size="9">c</tspan> = (V<tspan baseline-shift="sub" font-size="9">i1</tspan> + V<tspan baseline-shift="sub" font-size="9">i2</tspan>)/2</text>
+  <text x="410" y="372" font-size="12" text-anchor="middle" fill="#57606a">V<tspan baseline-shift="sub" font-size="9">o</tspan>（双端）= V<tspan baseline-shift="sub" font-size="9">C1</tspan> − V<tspan baseline-shift="sub" font-size="9">C2</tspan>；单端 = 任一集电极对地</text>
+</svg>
+</div>
+<div class="formula-key"><span class="fname">直流平衡（bb3.3 p.23）</span>
+<b>电流源尾：</b>$I_{CQ1}=I_{CQ2}=\dfrac{I_Q}{2}$，$V_{CQ}=V_{CC}-\dfrac{I_Q}{2}R_C$，$V_E=V_B-V_{BE}$，$V_{CEQ}=V_{CQ}-V_E=V_{CC}-\dfrac{I_Q}{2}R_C+V_{BE}$；双端输出静态 $V_o=V_{C1}-V_{C2}=0$。<br>
+<b>电阻尾：</b>每管发射极串 $R_e$、汇合后经公共 $R_E$ 接 $-V_{EE}$ 时，$I_E=\dfrac{V_{EE}-V_{BE}}{R_e+2R_E}$，$I_Q=2I_E$，$I_{CQ}\approx I_E$；若两管发射极直接相连后只经一个 $R_E$ 接 $-V_{EE}$，则 $R_e=0$，$I_E=\dfrac{V_{EE}-V_{BE}}{2R_E}$。<br>
+<b>检验与参数：</b>$V_{CEQ}$ 要留放大区余量（$V_{CEQ}&gt;V_{CES}$），输入不能把管子推入饱和（bb3.3 p.24）；$h_{ie}=r_b+(1+\beta)\dfrac{26\,\mathrm{mV}}{I_{EQ}}$，$I_{EQ}\approx I_{CQ}$。
+</div>
+<p class="note"><span class="tag">为什么用电流源尾</span>电阻 $R_E$ 想大，直流压降就大、电源电压/功耗受不了；电流源用有源器件"换来"很大的交流内阻 $r_o$，直流压降却很小。这正是差分对常配电流源尾的原因（bb3.3 p.42、p.46）。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>先拆信号：共模、差模与 A<sub>d</sub>/A<sub>c</sub>/CMRR 的定义</h4>
+<p>任何一个线性差分放大器，输出都是输入信号的线性叠加。<b>把两个输入拆成"相同部分"和"不同部分"</b>（bb3.3 p.28）：</p>
+<div class="formula-key"><span class="fname">输入/输出分解（bb3.3 p.28–30）</span>
+$V_c=\dfrac{V_{i1}+V_{i2}}{2}$，$V_d=\dfrac{V_{i1}-V_{i2}}{2}$；反解 $V_{i1}=V_c+V_d$，$V_{i2}=V_c-V_d$。<br>
+$V_o=A_cV_c+A_dV_d$，其中 $A_c=\left.\dfrac{V_o}{V_c}\right|_{V_d=0}$，$A_d=\left.\dfrac{V_o}{V_d}\right|_{V_c=0}$；$K_{CMR}=\left|\dfrac{A_d}{A_c}\right|$，$K_{CMR}(\mathrm{dB})=20\lg K_{CMR}$。<br>
+<b>单端输入拆解（p.32）：</b>$V_o=A_1V_{i1}+A_2V_{i2}$，$A_c=A_1+A_2$，$A_d=A_1-A_2$（$A_1$：只让 $V_{i1}$ 作用、$V_{i2}$ 交流接地；$A_2$ 反之）。<br>
+<b>整体差模增益（p.31）：</b>纯差模（$V_c=0$）时 $A=\dfrac{V_o}{V_{i1}-V_{i2}}=\dfrac{A_d}{2}$（分母是两输入之差，不是半差 $V_d$）。
+</div>
+
+</div>
+
+<div class="sub">
+<h4><span class="no">(3)</span>怎么简化成模型：半电路法——尾节点是"地"还是"2R<sub>E</sub>"</h4>
+<p><b>沿垂直对称轴把电路剖成两半</b>（bb3.3 p.34–36、p.40）。是全电路变成半个共射，关键是尾节点的处理：</p>
+<ul>
+<li><b>差模：</b>两基极分别加 $+V_d$ 和 $-V_d$（此处 $V_d$ 为半差）。两管信号电流增量大小相等、方向相反：$i_{e1}+i_{e2}=0$，所以尾节点电位不动 → <b>对交流等效为地</b>；公共尾电阻 $R_E$ 被短路，每半边就是一只发射极经 $R_e$ 接地的共射。</li>
+<li><b>共模：</b>两基极同加 $V_c$。由对称性 $i_{e1}=i_{e2}=i_e$，尾支路要流过增量电流 $2i_e$，尾节点电压增量为 $2i_eR_E$ → 从半边看进去，尾电阻等效为 <b>$2R_E$</b>。</li>
+<li><b>每管的 $R_e$ 在两种半电路里都保留</b>：流过它的是 $i_e=(1+\beta)i_b$，折到基极就是 $(1+\beta)R_e$。</li>
+</ul>
+<div class="figwrap">
+<svg viewBox="0 0 820 335" style="width:100%;max-width:820px;height:auto" role="img" aria-label="半电路法：差模尾节点交流地、共模尾电阻加倍">
+  <defs><marker id="c3b-ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <text x="130" y="24" font-size="13" text-anchor="middle" font-weight="bold" fill="#243b53">全电路：沿对称轴剖开</text>
+  <text x="400" y="24" font-size="13" text-anchor="middle" font-weight="bold" fill="#243b53">差模半电路：尾节点交流地</text>
+  <text x="660" y="24" font-size="13" text-anchor="middle" font-weight="bold" fill="#243b53">共模半电路：尾电阻 ×2</text>
+  <!-- 左：全电路 -->
+  <line x1="70" y1="50" x2="200" y2="50" stroke="#243b53" stroke-width="2.5"/>
+  <text x="72" y="44" font-size="10.5" fill="#2b5d9e">+V<tspan baseline-shift="sub" font-size="8">CC</tspan></text>
+  <line x1="120" y1="50" x2="120" y2="65" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="112" y="65" width="16" height="28" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="120" y1="93" x2="120" y2="102" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="150" y1="50" x2="150" y2="65" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="142" y="65" width="16" height="28" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="150" y1="93" x2="150" y2="102" stroke="#243b53" stroke-width="2.5"/>
+  <text x="110" y="84" font-size="10.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="8">C</tspan></text>
+  <text x="160" y="84" font-size="10.5">R<tspan baseline-shift="sub" font-size="8">C</tspan></text>
+  <line x1="95" y1="112" x2="95" y2="152" stroke="#243b53" stroke-width="3"/>
+  <line x1="95" y1="122" x2="120" y2="102" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="95" y1="145" x2="120" y2="165" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="110.4,163 120,165 116.2,156.2" fill="#243b53"/>
+  <line x1="175" y1="112" x2="175" y2="152" stroke="#243b53" stroke-width="3"/>
+  <line x1="175" y1="122" x2="150" y2="102" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="175" y1="145" x2="150" y2="165" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="159.6,163 150,165 153.8,156.2" fill="#243b53"/>
+  <line x1="120" y1="165" x2="120" y2="169" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="115" y="169" width="10" height="18" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="120" y1="187" x2="120" y2="194" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="150" y1="165" x2="150" y2="169" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="145" y="169" width="10" height="18" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="150" y1="187" x2="150" y2="194" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="120" y1="194" x2="150" y2="194" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="135" y1="194" x2="135" y2="199" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="127" y="199" width="16" height="26" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="135" y1="225" x2="135" y2="234" stroke="#243b53" stroke-width="2.5"/>
+  <text x="109" y="182" font-size="10.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="8">e</tspan></text>
+  <text x="161" y="182" font-size="10.5">R<tspan baseline-shift="sub" font-size="8">e</tspan></text>
+  <text x="147" y="212" font-size="10.5">R<tspan baseline-shift="sub" font-size="8">E</tspan></text>
+  <text x="143" y="238" font-size="10" fill="#2b5d9e">−V<tspan baseline-shift="sub" font-size="8">EE</tspan></text>
+  <line x1="55" y1="132" x2="95" y2="132" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="175" y1="132" x2="215" y2="132" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="51" cy="132" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <circle cx="219" cy="132" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="51" y="122" font-size="10.5" text-anchor="middle" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+  <text x="219" y="122" font-size="10.5" text-anchor="middle" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+  <text x="112" y="160" font-size="10" text-anchor="end" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">e1</tspan></text>
+  <text x="158" y="160" font-size="10" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">e2</tspan></text>
+  <line x1="135" y1="34" x2="135" y2="238" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="141" y="46" font-size="10" fill="#8b949e">对称轴</text>
+  <text x="128" y="258" font-size="11" text-anchor="middle" fill="#57606a">差模：i<tspan baseline-shift="sub" font-size="8">e1</tspan>+i<tspan baseline-shift="sub" font-size="8">e2</tspan>=0 → 尾节点不动</text>
+  <text x="128" y="276" font-size="11" text-anchor="middle" fill="#57606a">共模：i<tspan baseline-shift="sub" font-size="8">e1</tspan>=i<tspan baseline-shift="sub" font-size="8">e2</tspan> → 尾电流 2i<tspan baseline-shift="sub" font-size="8">e</tspan></text>
+  <!-- 中：差模半电路 -->
+  <circle cx="300" cy="150" r="14" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="300" y="155" font-size="12" text-anchor="middle">~</text>
+  <text x="283" y="138" font-size="12" text-anchor="end" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">d</tspan></text>
+  <line x1="300" y1="164" x2="300" y2="172" stroke="#243b53" stroke-width="2"/>
+  <line x1="290" y1="175" x2="310" y2="175" stroke="#243b53" stroke-width="2"/>
+  <line x1="293" y1="179" x2="307" y2="179" stroke="#243b53" stroke-width="2"/>
+  <line x1="296" y1="183" x2="304" y2="183" stroke="#243b53" stroke-width="2"/>
+  <line x1="314" y1="150" x2="360" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="322" y1="150" x2="348" y2="150" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar3)"/>
+  <text x="335" y="140" font-size="10.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">b</tspan></text>
+  <line x1="360" y1="150" x2="360" y2="158" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="352" y="158" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="360" y1="188" x2="360" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <text x="344" y="176" font-size="11" text-anchor="end">h<tspan baseline-shift="sub" font-size="8">ie</tspan></text>
+  <line x1="360" y1="190" x2="360" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="352" y="200" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="360" y1="230" x2="360" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <text x="372" y="218" font-size="10.5">(1+β)R<tspan baseline-shift="sub" font-size="8">e</tspan></text>
+  <line x1="440" y1="120" x2="440" y2="143" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="440" cy="157" r="13" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="440" y1="146" x2="440" y2="169" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar3)"/>
+  <text x="458" y="160" font-size="10.5" fill="#c0392b">βi<tspan baseline-shift="sub" font-size="8">b</tspan></text>
+  <line x1="440" y1="170" x2="440" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="440" y1="190" x2="360" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="440" y1="120" x2="500" y2="120" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="492" y="132" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="500" y1="168" x2="500" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <text x="514" y="152" font-size="10.5">R<tspan baseline-shift="sub" font-size="8">L</tspan><tspan baseline-shift="super" font-size="7">*</tspan></text>
+  <line x1="360" y1="245" x2="500" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="430" y1="245" x2="430" y2="250" stroke="#243b53" stroke-width="2"/>
+  <line x1="420" y1="250" x2="440" y2="250" stroke="#243b53" stroke-width="2"/>
+  <line x1="423" y1="254" x2="437" y2="254" stroke="#243b53" stroke-width="2"/>
+  <line x1="426" y1="258" x2="434" y2="258" stroke="#243b53" stroke-width="2"/>
+  <line x1="525" y1="120" x2="525" y2="245" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="514" y="133" font-size="11">+</text>
+  <text x="514" y="242" font-size="11">−</text>
+  <text x="531" y="185" font-size="12" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+  <text x="400" y="276" font-size="11" text-anchor="middle" fill="#57606a">R<tspan baseline-shift="sub" font-size="8">E</tspan> → 0（尾节点交流地）；每管 R<tspan baseline-shift="sub" font-size="8">e</tspan> 保留</text>
+  <!-- 右：共模半电路 -->
+  <circle cx="580" cy="150" r="14" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="580" y="155" font-size="12" text-anchor="middle">~</text>
+  <text x="563" y="138" font-size="12" text-anchor="end" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">c</tspan></text>
+  <line x1="580" y1="164" x2="580" y2="172" stroke="#243b53" stroke-width="2"/>
+  <line x1="570" y1="175" x2="590" y2="175" stroke="#243b53" stroke-width="2"/>
+  <line x1="573" y1="179" x2="587" y2="179" stroke="#243b53" stroke-width="2"/>
+  <line x1="576" y1="183" x2="584" y2="183" stroke="#243b53" stroke-width="2"/>
+  <line x1="594" y1="150" x2="625" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="600" y1="150" x2="616" y2="150" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar3)"/>
+  <text x="608" y="140" font-size="10.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">b</tspan></text>
+  <line x1="625" y1="150" x2="625" y2="158" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="617" y="158" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="625" y1="188" x2="625" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <text x="609" y="176" font-size="11" text-anchor="end">h<tspan baseline-shift="sub" font-size="8">ie</tspan></text>
+  <line x1="625" y1="190" x2="625" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="617" y="200" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="625" y1="230" x2="625" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <text x="637" y="214" font-size="10">(1+β)</text>
+  <text x="637" y="227" font-size="10">(R<tspan baseline-shift="sub" font-size="8">e</tspan>+2R<tspan baseline-shift="sub" font-size="8">E</tspan>)</text>
+  <line x1="705" y1="120" x2="705" y2="143" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="705" cy="157" r="13" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="705" y1="146" x2="705" y2="169" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar3)"/>
+  <text x="723" y="160" font-size="10.5" fill="#c0392b">βi<tspan baseline-shift="sub" font-size="8">b</tspan></text>
+  <line x1="705" y1="170" x2="705" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="705" y1="190" x2="625" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="705" y1="120" x2="755" y2="120" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="747" y="132" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="755" y1="168" x2="755" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <text x="768" y="152" font-size="10.5">R<tspan baseline-shift="sub" font-size="8">L</tspan><tspan baseline-shift="super" font-size="7">*</tspan></text>
+  <line x1="625" y1="245" x2="755" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="690" y1="245" x2="690" y2="250" stroke="#243b53" stroke-width="2"/>
+  <line x1="680" y1="250" x2="700" y2="250" stroke="#243b53" stroke-width="2"/>
+  <line x1="683" y1="254" x2="697" y2="254" stroke="#243b53" stroke-width="2"/>
+  <line x1="686" y1="258" x2="694" y2="258" stroke="#243b53" stroke-width="2"/>
+  <line x1="722" y1="120" x2="722" y2="245" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="711" y="133" font-size="11">+</text>
+  <text x="711" y="242" font-size="11">−</text>
+  <text x="728" y="185" font-size="12" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+  <text x="660" y="276" font-size="11" text-anchor="middle" fill="#57606a">R<tspan baseline-shift="sub" font-size="8">E</tspan> → 2R<tspan baseline-shift="sub" font-size="8">E</tspan>；R<tspan baseline-shift="sub" font-size="8">e</tspan> 也保留</text>
+  <text x="410" y="304" font-size="11.5" text-anchor="middle" fill="#57606a">图中省略 R<tspan baseline-shift="sub" font-size="8">s</tspan>、R<tspan baseline-shift="sub" font-size="8">B</tspan>；有则分母加 R<tspan baseline-shift="sub" font-size="8">s</tspan>∥R<tspan baseline-shift="sub" font-size="8">B</tspan>，输入端乘 R<tspan baseline-shift="sub" font-size="8">B</tspan>/(R<tspan baseline-shift="sub" font-size="8">s</tspan>+R<tspan baseline-shift="sub" font-size="8">B</tspan>)。R<tspan baseline-shift="sub" font-size="8">L</tspan><tspan baseline-shift="super" font-size="7">*</tspan> = R<tspan baseline-shift="sub" font-size="8">C</tspan>∥R<tspan baseline-shift="sub" font-size="8">L</tspan>（单端）或 R<tspan baseline-shift="sub" font-size="8">C</tspan>∥(R<tspan baseline-shift="sub" font-size="8">L</tspan>/2)（双端差模）。</text>
+  <text x="410" y="324" font-size="11.5" text-anchor="middle" fill="#57606a">电流源尾时把 R<tspan baseline-shift="sub" font-size="8">E</tspan> 换成 r<tspan baseline-shift="sub" font-size="8">o</tspan>：差模仍为 0，共模变为 2r<tspan baseline-shift="sub" font-size="8">o</tspan>。</text>
+</svg>
+</div>
+<div class="formula-key"><span class="fname">半电路增益（bb3.3 p.38–39；加入每管 R_e 的推广）</span>
+记 $R_s'=R_s\parallel R_B$，$R_L^*=R_C\parallel R_L$（单端输出）或 $R_L^*=R_C\parallel\dfrac{R_L}{2}$（双端差模）。<br>
+<b>差模半电路</b>（尾节点交流地，$R_E\to0$）：$A_{d半}=-\dfrac{\beta R_L^*}{h_{ie}+(1+\beta)R_e+R_s'}\cdot\dfrac{R_B}{R_s+R_B}$。<br>
+<b>共模半电路</b>（尾电阻加倍，$R_E\to2R_E$；只用于单端输出）：$A_{c半}=-\dfrac{\beta R_L^*}{h_{ie}+(1+\beta)(R_e+2R_E)+R_s'}\cdot\dfrac{R_B}{R_s+R_B}$，此时 $R_L^*=R_C\parallel R_L$。<br>
+<b>合成：</b>双端输出 $A_d=2A_{d半}$、$A_c=0$、$K_{CMR}\to\infty$；单端输出 $A_d=\pm A_{d半}$、$A_c=A_{c半}$、$K_{CMR}=\left|\dfrac{A_d}{A_c}\right|$。<br>
+<b>符号：</b>单端输出时，从某管基极到本管集电极反相，到另一管集电极同相——这就是同相输入端/反相输入端的来历（bb3.3 p.27）。双端输出 $A_c=0$ 只在两臂完全对称时成立；实际由失配限制。
+</div>
+<p class="note"><span class="tag">负载怎么放</span>单端输出：$R_L$ 并在 $R_C$ 上（半电路里 $R_L^*=R_C\parallel R_L$）；双端输出的差模：$R_L$ 跨在两集电极之间，半边只看到 $R_L/2$（$R_L^*=R_C\parallel R_L/2$）；双端输出的共模：两集电极同相、$R_L$ 两端等电位、无电流，按开路处理（bb3.3 p.40）。</p>
+<p><b>单端 vs 双端，一眼看懂：</b>差模时两半边输出<b>反相</b>，双端取差 → 加倍；共模时两半边输出<b>同相</b>，双端取差 → 抵消。单端只取一边：差模只剩一半（$A_d=\pm A_{d半}$），共模却全留下（$A_c=A_{c半}$），所以单端的 CMRR 远低于理想对称的双端。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(4)</span>把 R<sub>E</sub> 换成电流源：A<sub>c</sub> 靠的是 2r<sub>o</sub></h4>
+<p>公共尾电阻换成电流源后（bb3.3 p.42、p.46）：直流上它给稳定的 $I_Q$；交流上它是一个内阻 $r_o$ 的电流源（通常几十 kΩ～MΩ 级，比 $R_E$ 大得多）。<b>差模</b>时尾电流不变、$r_o$ 上无信号压降，所以 $r_o$ 不进入 $A_d$；<b>共模</b>时尾电流要变，$r_o$ 和 $2R_E$ 一样翻倍——共模半电路里用 <b>$2r_o$</b>。</p>
+<div class="figwrap">
+<svg viewBox="0 0 820 325" style="width:100%;max-width:820px;height:auto" role="img" aria-label="电流源尾：共模半电路中的两倍内阻 2ro">
+  <defs><marker id="c3b-ar4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <text x="180" y="24" font-size="13" text-anchor="middle" font-weight="bold" fill="#243b53">① 共模输入时，电流源内阻 r<tspan baseline-shift="sub" font-size="9">o</tspan> 才现形</text>
+  <text x="640" y="24" font-size="13" text-anchor="middle" font-weight="bold" fill="#243b53">② 共模半电路：r<tspan baseline-shift="sub" font-size="9">o</tspan> 也翻倍</text>
+  <!-- 左：全电路（共模驱动） -->
+  <line x1="90" y1="50" x2="270" y2="50" stroke="#243b53" stroke-width="2.5"/>
+  <text x="92" y="44" font-size="10.5" fill="#2b5d9e">+V<tspan baseline-shift="sub" font-size="8">CC</tspan></text>
+  <line x1="145" y1="50" x2="145" y2="72" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="137" y="72" width="16" height="28" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="145" y1="100" x2="145" y2="112" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="215" y1="50" x2="215" y2="72" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="207" y="72" width="16" height="28" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="215" y1="100" x2="215" y2="112" stroke="#243b53" stroke-width="2.5"/>
+  <text x="135" y="90" font-size="10.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="8">C</tspan></text>
+  <text x="225" y="90" font-size="10.5">R<tspan baseline-shift="sub" font-size="8">C</tspan></text>
+  <line x1="120" y1="128" x2="120" y2="172" stroke="#243b53" stroke-width="3"/>
+  <line x1="120" y1="138" x2="145" y2="112" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="120" y1="162" x2="145" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="134.4,183 145,185 139,176.2" fill="#243b53"/>
+  <line x1="240" y1="128" x2="240" y2="172" stroke="#243b53" stroke-width="3"/>
+  <line x1="240" y1="138" x2="215" y2="112" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="240" y1="162" x2="215" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="225.6,183 215,185 221,176.2" fill="#243b53"/>
+  <line x1="145" y1="185" x2="180" y2="191" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="215" y1="185" x2="180" y2="191" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="50" cy="150" r="14" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="50" y="155" font-size="12" text-anchor="middle">~</text>
+  <text x="34" y="138" font-size="12" text-anchor="end" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">c</tspan></text>
+  <line x1="64" y1="150" x2="120" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="120" y1="150" x2="240" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="50" y1="164" x2="50" y2="172" stroke="#243b53" stroke-width="2"/>
+  <line x1="40" y1="175" x2="60" y2="175" stroke="#243b53" stroke-width="2"/>
+  <line x1="43" y1="179" x2="57" y2="179" stroke="#243b53" stroke-width="2"/>
+  <line x1="46" y1="183" x2="54" y2="183" stroke="#243b53" stroke-width="2"/>
+  <text x="111" y="118" font-size="11" text-anchor="end">T<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+  <text x="249" y="118" font-size="11">T<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+  <line x1="180" y1="191" x2="180" y2="199" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="180" cy="212" r="14" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="180" y1="203" x2="180" y2="221" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar4)"/>
+  <text x="195" y="216" font-size="10.5" fill="#c0392b">I<tspan baseline-shift="sub" font-size="8">Q</tspan></text>
+  <line x1="180" y1="226" x2="180" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="180" y1="191" x2="235" y2="191" stroke="#243b53" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="235" y1="191" x2="235" y2="200" stroke="#243b53" stroke-width="2" stroke-dasharray="4 3"/>
+  <rect x="227" y="200" width="16" height="28" fill="#fff" stroke="#243b53" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="235" y1="228" x2="235" y2="240" stroke="#243b53" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="235" y1="240" x2="180" y2="240" stroke="#243b53" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="245" y="218" font-size="10.5" fill="#c0392b">r<tspan baseline-shift="sub" font-size="8">o</tspan></text>
+  <text x="180" y="258" font-size="10.5" text-anchor="middle" fill="#57606a">−V<tspan baseline-shift="sub" font-size="8">CC</tspan></text>
+  <text x="180" y="285" font-size="11" text-anchor="middle" fill="#57606a">共模：尾电流 2i<tspan baseline-shift="sub" font-size="8">e</tspan>，r<tspan baseline-shift="sub" font-size="8">o</tspan> 上有压降</text>
+  <text x="180" y="303" font-size="11" text-anchor="middle" fill="#57606a">差模：尾电流不变，r<tspan baseline-shift="sub" font-size="8">o</tspan> 不出现</text>
+  <!-- 右：共模半电路 -->
+  <circle cx="470" cy="150" r="14" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="470" y="155" font-size="12" text-anchor="middle">~</text>
+  <text x="453" y="138" font-size="12" text-anchor="end" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">c</tspan></text>
+  <line x1="470" y1="164" x2="470" y2="172" stroke="#243b53" stroke-width="2"/>
+  <line x1="460" y1="175" x2="480" y2="175" stroke="#243b53" stroke-width="2"/>
+  <line x1="463" y1="179" x2="477" y2="179" stroke="#243b53" stroke-width="2"/>
+  <line x1="466" y1="183" x2="474" y2="183" stroke="#243b53" stroke-width="2"/>
+  <line x1="484" y1="150" x2="530" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="492" y1="150" x2="522" y2="150" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar4)"/>
+  <text x="507" y="140" font-size="10.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">b</tspan></text>
+  <line x1="530" y1="150" x2="530" y2="158" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="522" y="158" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="530" y1="188" x2="530" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <text x="516" y="176" font-size="11" text-anchor="end">h<tspan baseline-shift="sub" font-size="8">ie</tspan></text>
+  <line x1="530" y1="190" x2="530" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="522" y="200" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="530" y1="230" x2="530" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <text x="542" y="214" font-size="10">(1+β)</text>
+  <text x="542" y="227" font-size="10">2r<tspan baseline-shift="sub" font-size="8">o</tspan></text>
+  <line x1="620" y1="120" x2="620" y2="143" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="620" cy="157" r="13" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="620" y1="146" x2="620" y2="169" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar4)"/>
+  <text x="638" y="160" font-size="10.5" fill="#c0392b">βi<tspan baseline-shift="sub" font-size="8">b</tspan></text>
+  <line x1="620" y1="170" x2="620" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="620" y1="190" x2="530" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="620" y1="120" x2="680" y2="120" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="672" y="132" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="680" y1="168" x2="680" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <text x="693" y="152" font-size="10.5">R<tspan baseline-shift="sub" font-size="8">L</tspan><tspan baseline-shift="super" font-size="7">*</tspan></text>
+  <line x1="530" y1="245" x2="680" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="615" y1="245" x2="615" y2="250" stroke="#243b53" stroke-width="2"/>
+  <line x1="605" y1="250" x2="625" y2="250" stroke="#243b53" stroke-width="2"/>
+  <line x1="608" y1="254" x2="622" y2="254" stroke="#243b53" stroke-width="2"/>
+  <line x1="611" y1="258" x2="619" y2="258" stroke="#243b53" stroke-width="2"/>
+  <line x1="730" y1="120" x2="730" y2="245" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="719" y="133" font-size="11">+</text>
+  <text x="719" y="242" font-size="11">−</text>
+  <text x="737" y="185" font-size="12" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+  <text x="640" y="285" font-size="11" text-anchor="middle" fill="#57606a">共模半电路：2r<tspan baseline-shift="sub" font-size="8">o</tspan>（有 R<tspan baseline-shift="sub" font-size="8">e</tspan> 时为 R<tspan baseline-shift="sub" font-size="8">e</tspan>+2r<tspan baseline-shift="sub" font-size="8">o</tspan>）</text>
+  <text x="640" y="303" font-size="11" text-anchor="middle" fill="#57606a">r<tspan baseline-shift="sub" font-size="8">o</tspan>→∞：A<tspan baseline-shift="sub" font-size="8">c</tspan>=0、K<tspan baseline-shift="sub" font-size="8">CMR</tspan>→∞</text>
+</svg>
+</div>
+<div class="formula-key"><span class="fname">电流源尾的共模（bb3.3 p.42、p.46）</span>
+若每管有 $R_e$：把下式的 $2r_o$ 换成 $R_e+2r_o$。<br>
+$A_{c半}\approx-\dfrac{R_L^*}{2r_o}$（$R_e=0$）；$K_{CMR}=\left|\dfrac{A_d}{A_c}\right|=\dfrac{h_{ie}+(1+\beta)(R_e+2r_o)+R_s'}{h_{ie}+(1+\beta)R_e+R_s'}\approx\dfrac{2(1+\beta)r_o}{h_{ie}+(1+\beta)R_e+R_s'}$。<br>
+课件 p.46 取 $R_e=0$ 的形式：$K_{CMR}=\dfrac{2\beta r_o}{h_{ie}+R_s'}$。理想电流源 $r_o\to\infty$：$A_c=0$、$K_{CMR}\to\infty$，单端、双端一样（p.42）。<br>
+<b>双端输出：</b>只要对称，共模仍相减为 0（与 $r_o$ 大小无关）；<b>单端输出：</b>$A_c$ 有限，CMRR 由 $r_o$ 决定。
+</div>
+<p class="note"><span class="tag">CMRR 怎么调高</span>① 尽量用双端输出（理想对称时共模自动抵消）；② 单端输出时把 $R_E$ 加大，更有效的办法是用电流源尾（$r_o\gg R_E$）；③ 增大 $I_{CQ}$（$r_e$ 减小、$h_{ie}$ 减小）也能提高比值，代价是功耗（bb3.3 p.41）。</p>
+
+</div>
+
+<div class="sub">
+<h4><span class="no">(5)</span>模型怎么用：五步、输入/输出电阻与口径</h4>
+<p><b>五步流水线</b>（每一步都能在图上指出对应的元件）：</p>
+<ol>
+<li><b>直流：</b>由尾支路算 $I_Q$ 或 $I_E$ → $I_{CQ}\approx I_Q/2$ → 由 $I_{EQ}$ 算 $h_{ie}$；检查 $V_{CEQ}&gt;V_{CES}$、输入不会把管子推入饱和。</li>
+<li><b>拆信号：</b>算 $V_c=\dfrac{V_{i1}+V_{i2}}{2}$、$V_d=\dfrac{V_{i1}-V_{i2}}{2}$；确认单端/双端输出，并看清题目把"差模增益"定义成 $V_o/V_d$ 还是 $V_o/(V_{i1}-V_{i2})$。</li>
+<li><b>差模半电路：</b>尾节点交流地（$R_E\to0$）；每管 $R_e$ 保留；单端 $R_L^*=R_C\parallel R_L$，双端 $R_L^*=R_C\parallel(R_L/2)$；有 $R_s,R_B$ 用 $R_s'=R_s\parallel R_B$；算 $A_{d半}$。</li>
+<li><b>共模半电路：</b>尾电阻/电流源 → $2R_E$ 或 $2r_o$；$R_e$ 保留；单端 $R_L^*=R_C\parallel R_L$；双端 $A_c=0$（不必算）；算 $A_{c半}$。</li>
+<li><b>合成：</b>双端 $A_d=2A_{d半}$、$A_c=0$；单端 $A_d=\pm A_{d半}$、$A_c=A_{c半}$；$K_{CMR}=|A_d/A_c|$，再换成 dB；最后核对符号与同相/反相端。</li>
+</ol>
+<div class="formula-key"><span class="fname">输入/输出电阻（小信号，信号源置零）</span>
+<b>差模输入电阻</b>（两输入端之间、纯差模驱动）：$R_{id}=2\left[R_B\parallel\left(h_{ie}+(1+\beta)R_e\right)\right]$（尾电阻在差模下已短路；无 $R_B$ 时括号内只剩 $h_{ie}+(1+\beta)R_e$）。<br>
+<b>共模输入电阻</b>（两输入端并接共模信号、对地）：$R_{ic}=\dfrac{1}{2}\left[R_B\parallel\left(h_{ie}+(1+\beta)(R_e+2R_E)\right)\right]$；电流源尾把 $R_E$ 换成 $r_o$。两管共模并联，所以要乘 $\frac12$。<br>
+<b>输出电阻：</b>单端输出 $R_{o,\text{单端}}\approx R_C$（从该集电极对地看）；双端输出 $R_{o,\text{双端}}\approx 2R_C$（从两集电极之间看）。计入 $r_{ce}$ 时把 $R_C$ 换成 $R_C\parallel r_{ce}$；作有源负载时换成有源负载的 $r_o$。<br>
+<b>数量级：</b>差模输入电阻约 $2h_{ie}$（几十 kΩ 级）；共模输入电阻被 $(1+\beta)2R_E$ 抬高，通常远大于差模输入电阻。
+</div>
+<div class="formula-key"><span class="fname">单端输出的 CMRR（课件口径，bb3.3 p.41）</span>
+$K_{CMR}=\left|\dfrac{A_d}{A_c}\right|=\dfrac{h_{ie}+(1+\beta)(R_e+2R_E)+R_s'}{h_{ie}+(1+\beta)R_e+R_s'}=1+\dfrac{2(1+\beta)R_E}{h_{ie}+(1+\beta)R_e+R_s'}$<br>
+$R_E$ 很大（或电流源尾 $R_E\to r_o$）时 $K_{CMR}\approx\dfrac{2(1+\beta)R_E}{h_{ie}+(1+\beta)R_e+R_s'}$；课件 p.41 的 $R_e=0$ 形式是 $K_{CMR}\approx\dfrac{2(1+\beta)R_E}{h_{ie}+R_s\parallel R_B}$。双端输出：理想对称时 $A_c=0$、$K_{CMR}\to\infty$（失配时有限）。
+</div>
+<p class="note"><span class="tag">单端输入怎么算</span>只有一端加 $V_i$、另一端交流接地时，$V_d=V_c=V_i/2$。双端输出（对称，$A_c=0$）：$V_o=2A_{d半}\cdot\frac{V_i}{2}=A_{d半}V_i$，整体增益就是 $A_{d半}$；单端输出且 $A_c=0$（如理想电流源尾）：$V_o=\pm A_{d半}\cdot\frac{V_i}{2}$，整体增益是 $\pm A_{d半}/2$。若电阻尾 $A_c\ne0$，单端输出还要加上 $A_{c半}\cdot\frac{V_i}{2}$ 这一项。</p>
+<div class="warn"><span class="tag">口径</span><b>本卡全部按课件：</b>$V_d=\dfrac{V_{i1}-V_{i2}}{2}$、$A_d=\dfrac{V_o}{V_d}$、$A_c=\dfrac{V_o}{V_c}$、$K_{CMR}=\left|\dfrac{A_d}{A_c}\right|$。很多题目（包括 <b>P4-二-4</b> 的答案）把差模增益写成 <b>$A_{vd}=\dfrac{V_o}{V_{i1}-V_{i2}}$</b>，纯差模时它就是 $A_d/2$；同一题里共模增益仍按 $V_c=\dfrac{V_{i1}+V_{i2}}{2}$ 算，因此它的 $K_{CMR}$ 也是课件口径的 <b>1/2</b>。P4-二-4 的答案 $A_{vd}\approx-2.4$、$K_{CMR}\approx5.0$；若全换成课件口径，$A_d\approx-4.8$、$K_{CMR}\approx10$。做题时先看题目/答案的分母，<b>同一题内不要混用两种口径</b>。</div>
+<div class="warn"><span class="tag">易错</span>
+<ul style="margin:4px 0 0;padding-left:22px;">
+<li>差模半电路把<b>公共尾电阻 $R_E$ 短路</b>，不是把每管自己的 $R_e$ 短路；$R_e$ 要保留并折成 $(1+\beta)R_e$。</li>
+<li>双端输出差模用 $R_L/2$，双端输出共模按 $R_L$ 开路；单端输出两种都按 $R_L$ 并在 $R_C$ 上。</li>
+<li>双端 $A_c=0$ 只在两臂完全对称时成立；失配是实际有限 CMRR 的来源，别把它当成电路自动保证。</li>
+<li>电流源的<b>直流 $I_Q$</b> 和<b>交流 $r_o$</b> 是两件事：$A_d$ 里不出现 $r_o$，共模才用 $2r_o$。</li>
+<li>单端输出的 $A_d$ 有正负号：取哪个集电极、从哪个基极看，符号会变；先判同相/反相。</li>
+<li>静态每管 $I_{CQ}\approx I_Q/2$（不是 $I_Q$），$h_{ie}$ 用 $I_{EQ}$ 算；$26\,\mathrm{mV}$ 是室温热电压。</li>
+</ul></div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(6)</span>例题：两种尾、两种口径各走一遍</h4>
+<p>两道题把"尾"和"口径"都覆盖了：<b>P1-五</b> 是电流源尾（有限 $r_o$）的单端输出，按课件 $A_d=V_o/V_d$（$V_d$ 为半差）；<b>P4-二-4</b> 是电阻尾（每管 $R_E$ + 公共 $R_S$；本卡分别记作 $R_e$、$R_E$）的单端输出，答案按整体口径 $A_{vd}=V_o/(V_{i1}-V_{i2})$。两道都先直流、再半电路、最后合成。</p>
+
+<div class="ex" id="ex-P1-五"><div class="ex-hd"><b>例（2014 秋 A 卷 · 计算）</b></div><div class="ex-bd"><div class="stem"><p>室温下，由电流源偏置的差动放大电路如下图所示，已知晶体管 T1 与 T2 参数完全相同：$\beta=60$，$r_b=100\Omega$，$r_c'=\infty$。电流源交流内阻为 $r_o$，$R=1\text{k}\Omega$，$R_C=5\text{k}\Omega$（$V_+=+12\text{V}$，$V_-=-12\text{V}$，$I_Q=4\text{mA}$）。(1) 若该电流源的交流内阻 $r_o=20\text{k}\Omega$，请分别计算该电路的差模增益和共模增益；(2) 若为理想电流源（$r_o=\infty$），试求当 $V_1=15\text{mV}$，$V_2=-5\text{mV}$ 时电路的输出电压 $V_o$。</p>
+<figure class="fig"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>$h_{ie}=898\Omega$，$A_d\approx158$，$A_c\approx-0.125$；$V_{CQ}=2\text{V}$，$A_c=0$，$V_o=3.59\text{V}$</div></details></div></div>
+<div class="figwrap">
+<svg viewBox="0 0 760 400" style="width:100%;max-width:760px;height:auto" role="img" aria-label="例题P1-五电路重绘">
+  <defs><marker id="c3b-ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <line x1="250" y1="55" x2="540" y2="55" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="395" y1="39" x2="395" y2="55" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="395" cy="35" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="410" y="40" font-size="12.5" fill="#2b5d9e" font-weight="bold">+12V</text>
+  <line x1="300" y1="55" x2="300" y2="85" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="292" y="85" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="300" y1="125" x2="300" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="490" y1="55" x2="490" y2="85" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="482" y="85" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="490" y1="125" x2="490" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <text x="282" y="108" font-size="11.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">C</tspan>=5kΩ</text>
+  <text x="508" y="108" font-size="11.5">R<tspan baseline-shift="sub" font-size="9">C</tspan>=5kΩ</text>
+  <line x1="250" y1="165" x2="250" y2="215" stroke="#243b53" stroke-width="3"/>
+  <line x1="250" y1="177" x2="300" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="250" y1="207" x2="300" y2="232" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="290.8,232.1 300,232 294.6,224.8" fill="#243b53"/>
+  <line x1="540" y1="165" x2="540" y2="215" stroke="#243b53" stroke-width="3"/>
+  <line x1="540" y1="177" x2="490" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="540" y1="207" x2="490" y2="232" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="499.2,232 490,232 495.4,224.8" fill="#243b53"/>
+  <text x="235" y="164" font-size="12" text-anchor="end">T<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <text x="555" y="164" font-size="12">T<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <circle cx="80" cy="190" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <line x1="84" y1="190" x2="120" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="120" y="182" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="160" y1="190" x2="250" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <text x="80" y="177" font-size="12" text-anchor="middle" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <text x="140" y="175" font-size="11" text-anchor="middle">R=1kΩ</text>
+  <circle cx="700" cy="190" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <line x1="660" y1="190" x2="696" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="620" y="182" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="540" y1="190" x2="620" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <text x="700" y="177" font-size="12" text-anchor="middle" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <text x="640" y="175" font-size="11" text-anchor="middle">R=1kΩ</text>
+  <line x1="300" y1="232" x2="395" y2="242" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="490" y1="232" x2="395" y2="242" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="395" y1="242" x2="395" y2="252" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="395" cy="268" r="16" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="395" y1="258" x2="395" y2="278" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar5)"/>
+  <line x1="395" y1="284" x2="395" y2="306" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="395" cy="310" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="410" y="315" font-size="12" fill="#2b5d9e">−12V</text>
+  <text x="418" y="265" font-size="11.5" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">Q</tspan>=4mA</text>
+  <line x1="300" y1="128" x2="300" y2="145" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar5)"/>
+  <text x="310" y="143" font-size="10.5" fill="#c0392b">I<tspan baseline-shift="sub" font-size="8">CQ</tspan>=2mA</text>
+  <line x1="490" y1="128" x2="490" y2="145" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar5)"/>
+  <text x="480" y="143" font-size="10.5" text-anchor="end" fill="#c0392b">I<tspan baseline-shift="sub" font-size="8">CQ</tspan>=2mA</text>
+  <line x1="490" y1="150" x2="610" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="614" cy="150" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="624" y="155" font-size="12.5" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">o</tspan>（单端）</text>
+  <text x="380" y="350" font-size="12" text-anchor="middle" fill="#57606a">电流源尾；输出取自 T<tspan baseline-shift="sub" font-size="8">2</tspan> 集电极。电流源的交流内阻为 r<tspan baseline-shift="sub" font-size="8">o</tspan>（题给）。</text>
+  <text x="380" y="372" font-size="12" text-anchor="middle" fill="#57606a">静态两管各分 I<tspan baseline-shift="sub" font-size="8">CQ</tspan>=I<tspan baseline-shift="sub" font-size="8">Q</tspan>/2=2mA；R=1kΩ 是每管的信号源内阻。</text>
+</svg>
+</div>
+<p><b>P1-五 怎么走：</b>先直流：电流源尾均分，每管 $I_{CQ}=I_Q/2=2\,$mA，$h_{ie}=r_b+(1+\beta)\dfrac{26\,\mathrm{mV}}{I_{EQ}}\approx0.9\,$kΩ（$I_{EQ}\approx2\,$mA；题解取 898Ω）。$R=1\,$kΩ 是每管的 $R_s$；单端输出没有 $R_L$。第(1)问：$A_d=\dfrac{\beta R_C}{h_{ie}+R}\approx158$（单端差模半电路）；共模半电路里尾电阻变成 $2r_o$，$A_c\approx-\dfrac{\beta R_C}{h_{ie}+R+2(1+\beta)r_o}\approx-0.125$。第(2)问：$r_o\to\infty$ ⇒ $A_c=0$；$V_d=\dfrac{15-(-5)}{2}=10\,$mV，$V_o=V_{CQ}+A_dV_d=2+158\times0.010\approx3.59\,$V。注意这里的 $A_d\approx158$ 是课件口径（$V_d$ 为半差），所以电压叠加里带 $V_d$，不是 $(V_1-V_2)$。</p>
+
+<div class="ex" id="ex-P4-二-4"><div class="ex-hd"><b>例（B 课样卷 A · 计算）</b></div><div class="ex-bd"><div class="stem"><p>某单端输出差分放大电路如图所示，其中晶体管 $T_1$ 和 $T_2$ 参数均相同：$\beta=50$，$V_{BEON}=0.7\text{V}$，$V_{CEsat}=0.3\text{V}$。已知 $R_C=5\text{k}\Omega$，$R_E=1\text{k}\Omega$，$R_S=4.7\text{k}\Omega$。(1) 忽略各晶体管的 $r_b$ 和 $r_c'$，请在室温下计算该电路的差模电压增益；(2) 请给出该电路的共模电压增益和共模抑制比。</p>
+<p>图（第 2 页）：$T_1$、$T_2$ 集电极各经 $R_C=5\text{k}\Omega$ 接 $V_+=8\text{V}$；输出 $V_o$ 取自 $T_1$ 集电极（单端输出）；两管发射极各经 $R_E=1\text{k}\Omega$ 汇于公共节点，该节点再经 $R_S=4.7\text{k}\Omega$ 接 $V_-=-8\text{V}$；输入 $V_{i1}$、$V_{i2}$ 分别加在两管基极。</p>
+<figure class="fig"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>(1) $A_{vd}\approx-2.4$；(2) $A_{vc}\approx-0.47$，$K_{CMR}=\left|A_{vd}/A_{vc}\right|\approx5.0$（约 $14\ \text{dB}$）</div><div style="color:#8a6d3b;font-size:13.5px;margin-top:6px;">注：每管 $R_E=1\ \text{k}\Omega$ 的射极退化把差模增益压到个位数，属正常结果。</div></details></div></div>
+<div class="figwrap">
+<svg viewBox="0 0 760 380" style="width:100%;max-width:760px;height:auto" role="img" aria-label="例题P4-二-4电路重绘">
+  <defs><marker id="c3b-ar6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <line x1="260" y1="55" x2="530" y2="55" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="395" y1="39" x2="395" y2="55" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="395" cy="35" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="410" y="40" font-size="12.5" fill="#2b5d9e" font-weight="bold">+8V</text>
+  <line x1="300" y1="55" x2="300" y2="85" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="292" y="85" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="300" y1="125" x2="300" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="490" y1="55" x2="490" y2="85" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="482" y="85" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="490" y1="125" x2="490" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <text x="282" y="108" font-size="11.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">C</tspan>=5kΩ</text>
+  <text x="508" y="108" font-size="11.5">R<tspan baseline-shift="sub" font-size="9">C</tspan>=5kΩ</text>
+  <line x1="250" y1="165" x2="250" y2="215" stroke="#243b53" stroke-width="3"/>
+  <line x1="250" y1="177" x2="300" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="250" y1="207" x2="300" y2="232" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="290.8,232.1 300,232 294.6,224.8" fill="#243b53"/>
+  <line x1="540" y1="165" x2="540" y2="215" stroke="#243b53" stroke-width="3"/>
+  <line x1="540" y1="177" x2="490" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="540" y1="207" x2="490" y2="232" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="499.2,232 490,232 495.4,224.8" fill="#243b53"/>
+  <text x="235" y="164" font-size="12" text-anchor="end">T<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <text x="555" y="164" font-size="12">T<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <circle cx="100" cy="190" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <line x1="104" y1="190" x2="250" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <text x="100" y="177" font-size="12" text-anchor="middle" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">i1</tspan></text>
+  <circle cx="700" cy="190" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <line x1="540" y1="190" x2="696" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <text x="700" y="177" font-size="12" text-anchor="middle" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">i2</tspan></text>
+  <line x1="300" y1="232" x2="300" y2="237" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="300" y="237" width="50" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="350" y1="245" x2="395" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <text x="325" y="231" font-size="11" text-anchor="middle">R<tspan baseline-shift="sub" font-size="8">E</tspan>=1kΩ</text>
+  <line x1="490" y1="232" x2="490" y2="237" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="440" y="237" width="50" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="440" y1="245" x2="395" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <text x="465" y="231" font-size="11" text-anchor="middle">R<tspan baseline-shift="sub" font-size="8">E</tspan>=1kΩ</text>
+  <line x1="395" y1="245" x2="395" y2="255" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="387" y="255" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="395" y1="295" x2="395" y2="305" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="395" cy="309" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="410" y="314" font-size="12" fill="#2b5d9e">−8V</text>
+  <text x="405" y="279" font-size="11">R<tspan baseline-shift="sub" font-size="8">S</tspan>=4.7kΩ</text>
+  <line x1="395" y1="258" x2="395" y2="290" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar6)"/>
+  <text x="380" y="273" font-size="10.5" text-anchor="end" fill="#c0392b">2I<tspan baseline-shift="sub" font-size="8">E</tspan></text>
+  <line x1="300" y1="128" x2="300" y2="145" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar6)"/>
+  <text x="310" y="143" font-size="10.5" fill="#c0392b">I<tspan baseline-shift="sub" font-size="8">CQ</tspan>≈0.70mA</text>
+  <line x1="490" y1="128" x2="490" y2="145" stroke="#c0392b" stroke-width="2" marker-end="url(#c3b-ar6)"/>
+  <text x="480" y="143" font-size="10.5" text-anchor="end" fill="#c0392b">I<tspan baseline-shift="sub" font-size="8">CQ</tspan>≈0.70mA</text>
+  <line x1="300" y1="150" x2="180" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="176" cy="150" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="166" y="143" font-size="12.5" text-anchor="end" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">o</tspan>（单端）</text>
+  <text x="380" y="338" font-size="12" text-anchor="middle" fill="#57606a">每管发射极 R<tspan baseline-shift="sub" font-size="8">E</tspan>=1kΩ，汇合后经 R<tspan baseline-shift="sub" font-size="8">S</tspan>=4.7kΩ 到 −8V；单端输出取 T<tspan baseline-shift="sub" font-size="8">1</tspan> 集电极。</text>
+  <text x="380" y="360" font-size="12" text-anchor="middle" fill="#57606a">静态两基极接地：I<tspan baseline-shift="sub" font-size="8">E</tspan>=(8−0.7)/(1kΩ+2×4.7kΩ)≈0.70mA。</text>
+</svg>
+</div>
+<p><b>P4-二-4 怎么走：</b>（题中每管的 $R_E$ 对应本卡的 $R_e$，公共 $R_S$ 对应本卡的 $R_E$）先直流：两基极接地，$V_E=-0.7\,$V；设公共节点 $V_N$，每管 $I_E=\dfrac{V_E-V_N}{R_E}$，尾支路 $2I_E=\dfrac{V_N-(-8)}{R_S}$；联立得 $I_E\approx0.70\,$mA，$h_{ie}\approx r_{be}=(1+\beta)\dfrac{26\,\mathrm{mV}}{I_E}\approx1.9\,$kΩ（忽略 $r_b$）。差模半电路：公共节点交流地，<b>但每管自己的 $R_E$ 仍在</b>，单端输出 $A_{d半}=-\dfrac{\beta R_C}{h_{ie}+(1+\beta)R_E}\approx-4.8$；答案的 $A_{vd}\approx-2.4$ 是按 $V_{i1}-V_{i2}$ 口径（正好是 $A_{d半}/2$）。共模半电路：$R_S$ 翻倍为 $2R_S$，$A_{vc}=-\dfrac{\beta R_C}{h_{ie}+(1+\beta)(R_E+2R_S)}\approx-0.47$；答案 $K_{CMR}\approx5.0$（≈14dB），按课件 $A_d$ 口径是 ≈10（≈20dB）。</p>
+<p><b>最后把三个"开关"记住：</b>① 尾是 $R_E$ 还是电流源（差模都 $\to0$，共模 $2R_E$ 或 $2r_o$）；② 输出是单端还是双端（差模负载 $R_L$ 还是 $R_L/2$，共模 $A_c$ 是否抵消）；③ 题目差模增益的分母是 $V_d$ 还是 $V_{i1}-V_{i2}$。这三个问清，其余不过是一只共射。</p>
+</div>
+
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-c3a.html" title="电流源电路：镜像 / 比例 / 微电流——输出电流与内阻">← 上一知识点</a><a class="pager-home" href="ch3.html">第三章 目录</a><a href="card-c3c.html" title="集成运放概述：从内部四件套到&quot;虚短、虚断&quot;">下一知识点 →</a></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,230 @@
+/* app.js — 章节/知识点选择器、收藏夹（localStorage）、跨页面同步 */
+(function () {
+  'use strict';
+  var DATA = window.LCO_DATA || { chapters: [], cards: [] };
+  var KEY = 'lco_favs_v1';
+  var LAST = 'lco_last_card_v1';
+  var storageOK = true;
+  var memFavs = [];
+  var memLast = null;
+  var toastTimer = null;
+
+  try {
+    localStorage.setItem('__lco_test__', '1');
+    localStorage.removeItem('__lco_test__');
+  } catch (e) {
+    storageOK = false;
+  }
+
+  function findCard(id) {
+    for (var i = 0; i < DATA.cards.length; i++) {
+      if (DATA.cards[i].id === id) return DATA.cards[i];
+    }
+    return null;
+  }
+  function findChapter(id) {
+    for (var i = 0; i < DATA.chapters.length; i++) {
+      if (DATA.chapters[i].id === id) return DATA.chapters[i];
+    }
+    return null;
+  }
+  function readFavs() {
+    if (!storageOK) return memFavs.slice();
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) { memFavs = []; return []; }
+      var a = JSON.parse(raw);
+      if (!Array.isArray(a)) a = [];
+      memFavs = a.filter(function (x) { return typeof x === 'string'; });
+      return memFavs.slice();
+    } catch (e) {
+      return memFavs.slice();
+    }
+  }
+  function writeFavs(a) {
+    memFavs = a.slice();
+    if (storageOK) {
+      try { localStorage.setItem(KEY, JSON.stringify(memFavs)); } catch (e) {}
+    }
+  }
+  function isFav(id) { return readFavs().indexOf(id) >= 0; }
+  function toggleFav(id) {
+    var a = readFavs();
+    var i = a.indexOf(id);
+    if (i >= 0) { a.splice(i, 1); writeFavs(a); return false; }
+    a.push(id); writeFavs(a); return true;
+  }
+  function getLast() {
+    if (storageOK) {
+      try { return localStorage.getItem(LAST) || null; } catch (e) {}
+    }
+    return memLast;
+  }
+  function setLast(id) {
+    memLast = id;
+    if (storageOK) {
+      try { localStorage.setItem(LAST, id); } catch (e) {}
+    }
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function starSvg() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg>';
+  }
+  function starButton(id) {
+    return '<button class="star-btn" type="button" data-star="' + esc(id) +
+      '" aria-pressed="false" title="收藏这个知识点">' + starSvg() + '</button>';
+  }
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1600);
+  }
+
+  function buildPickers() {
+    var chSel = document.querySelector('[data-pick-chapter]');
+    if (chSel) {
+      var chOpts = ['<option value="">选择章节</option>'];
+      DATA.chapters.forEach(function (ch) {
+        chOpts.push('<option value="' + esc(ch.id) + '">' + esc(ch.num + ' ' + ch.title) + '</option>');
+      });
+      chSel.innerHTML = chOpts.join('');
+      chSel.value = document.body.getAttribute('data-chapter') || '';
+      chSel.addEventListener('change', function () {
+        if (!this.value) { location.href = 'index.html'; return; }
+        var ch = findChapter(this.value);
+        if (ch) location.href = ch.href;
+      });
+    }
+    var cSel = document.querySelector('[data-pick-card]');
+    if (cSel) {
+      var groups = DATA.chapters.map(function (ch) {
+        var cs = DATA.cards.filter(function (c) { return c.chapter === ch.id; });
+        if (!cs.length) return '';
+        return '<optgroup label="' + esc(ch.num + ' ' + ch.title) + '">' + cs.map(function (c) {
+          return '<option value="' + esc(c.id) + '">第 ' + c.idx + '/' + c.total + ' 个 · ' +
+            esc(c.title_text) + '</option>';
+        }).join('') + '</optgroup>';
+      }).join('');
+      cSel.innerHTML = '<option value="">选择知识点</option>' + groups;
+      cSel.value = document.body.getAttribute('data-card') || '';
+      cSel.addEventListener('change', function () {
+        var c = findCard(this.value);
+        if (c) location.href = c.href;
+      });
+    }
+  }
+
+  function syncStars() {
+    var favs = readFavs();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function (btn) {
+      var id = btn.getAttribute('data-star');
+      var on = favs.indexOf(id) >= 0;
+      var c = findCard(id);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', (on ? '取消收藏：' : '收藏：') + (c ? c.title_text : id));
+      btn.title = on ? '已收藏，点击取消' : '收藏这个知识点';
+    });
+  }
+
+  function renderFavs() {
+    var lists = document.querySelectorAll('[data-fav-list]');
+    if (!lists.length) return;
+    var favs = readFavs();
+    var cards = DATA.cards.filter(function (c) { return favs.indexOf(c.id) >= 0; });
+    var html = cards.map(function (c) {
+      return '<div class="fav-item">' + starButton(c.id) +
+        '<div class="fav-meta">' +
+        '<div class="fav-pos">' + esc(c.chapter_num) + ' · 第 ' + c.idx + '/' + c.total + ' 个知识点</div>' +
+        '<a class="fav-title" href="' + esc(c.href) + '">' + c.title_html + '</a>' +
+        '</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(lists, function (list) { list.innerHTML = html; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fav-empty]'), function (el) {
+      el.hidden = cards.length > 0;
+    });
+  }
+
+  function updateCounts() {
+    var favs = readFavs();
+    Array.prototype.forEach.call(document.querySelectorAll('.fav-count'), function (el) {
+      el.textContent = String(favs.length);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ch-fav]'), function (el) {
+      var ch = el.getAttribute('data-ch-fav');
+      var n = DATA.cards.filter(function (c) {
+        return c.chapter === ch && favs.indexOf(c.id) >= 0;
+      }).length;
+      el.textContent = String(n);
+    });
+  }
+
+  function initContinue() {
+    var cardId = document.body.getAttribute('data-card');
+    if (cardId && findCard(cardId)) setLast(cardId);
+    var box = document.querySelector('[data-continue]');
+    if (!box) return;
+    var c = findCard(getLast());
+    if (!c) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = '<span class="contlabel">继续上次</span>' +
+      ' <a href="' + esc(c.href) + '">' + esc(c.chapter_num) + ' · 第 ' + c.idx + '/' + c.total +
+      ' 个知识点</a> · <a href="' + esc(c.href) + '">' + c.title_html + ' →</a>';
+  }
+
+  function init() {
+    readFavs();
+    buildPickers();
+    renderFavs();
+    syncStars();
+    updateCounts();
+    initContinue();
+    if (!storageOK) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-storage-warn]'), function (el) {
+        el.hidden = false;
+      });
+    }
+
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      var btn = t && t.closest ? t.closest('[data-star]') : null;
+      if (!btn) return;
+      ev.preventDefault();
+      var id = btn.getAttribute('data-star');
+      if (!findCard(id)) return;
+      var added = toggleFav(id);
+      renderFavs();
+      syncStars();
+      updateCounts();
+      toast(added ? '已加入收藏夹' : '已取消收藏');
+    });
+
+    window.addEventListener('storage', function (ev) {
+      if (ev.key === KEY || ev.key === LAST) {
+        readFavs();
+        renderFavs();
+        syncStars();
+        updateCounts();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

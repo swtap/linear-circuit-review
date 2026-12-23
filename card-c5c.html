@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 3 个知识点 · 自激振荡与稳定性：环路条件、三极点波特图、临界反馈系数与频率补偿 · 第五章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch5" data-card="c5c">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="c5c" aria-pressed="false" aria-label="收藏：自激振荡与稳定性：环路条件、三极点波特图、临界反馈系数与频率补偿" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch5.html">第五章 放大电路中的反馈</a></div><div class="pos">第五章 · 第 3 / 3 个知识点</div></div></div>
+<div class="kp" id="c5c">
+<h3>自激振荡与稳定性：环路条件、三极点波特图、临界反馈系数与频率补偿</h3>
+<p class="lead"><b>一句话：负反馈放大器在高频"转相"——附加相移到 −180° 时，原来相减的反馈变成相加；若这时环路增益还 ≥1，电路就自己振起来。</b>所以判稳只做两件事：找相位 −180° 的频率 $f_{180}$，比较 $|A(jf_{180})|$ 与 $1/F$；不够稳就做频率补偿，把增益交界频率压到 $f_{180}$ 之前。三极点系统的波特图是这一切的通用底图。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>它是什么：负反馈环上的"转相"</h4>
+<div class="figwrap">
+<svg viewBox="0 0 720 310" width="680" role="img" aria-label="反馈放大器的环路模型与自激条件">
+  <defs><marker id="c5c-ar1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#243b53"/></marker></defs>
+  <!-- 输入与比较点 -->
+  <line x1="28" y1="110" x2="88" y2="110" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5c-ar1)"/>
+  <text x="34" y="98" font-size="14" fill="#2b5d9e" font-weight="bold">X<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <circle cx="110" cy="110" r="18" fill="#fff" stroke="#243b53" stroke-width="2.5"/>
+  <text x="94" y="101" font-size="15" fill="#243b53">＋</text>
+  <text x="94" y="128" font-size="15" fill="#c0392b">−</text>
+  <!-- 正向通路 A -->
+  <line x1="128" y1="110" x2="188" y2="110" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5c-ar1)"/>
+  <text x="148" y="98" font-size="13.5" fill="#2b5d9e">X<tspan baseline-shift="sub" font-size="9">d</tspan></text>
+  <rect x="190" y="78" width="130" height="64" rx="6" fill="#eef4fb" stroke="#243b53" stroke-width="2.5"/>
+  <text x="255" y="107" font-size="15" text-anchor="middle" font-weight="bold">A(jω)</text>
+  <text x="255" y="129" font-size="11.5" text-anchor="middle" fill="#57606a">基本放大电路</text>
+  <line x1="320" y1="110" x2="478" y2="110" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5c-ar1)"/>
+  <text x="466" y="97" font-size="14" fill="#2b5d9e" font-weight="bold">X<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <!-- 反馈通路 F -->
+  <circle cx="400" cy="110" r="4" fill="#243b53"/>
+  <line x1="400" y1="114" x2="400" y2="231" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="400" y1="231" x2="360" y2="231" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5c-ar1)"/>
+  <rect x="230" y="200" width="130" height="62" rx="6" fill="#eef4fb" stroke="#243b53" stroke-width="2.5"/>
+  <text x="295" y="227" font-size="15" text-anchor="middle" font-weight="bold">F(jω)</text>
+  <text x="295" y="248" font-size="11.5" text-anchor="middle" fill="#57606a">反馈网络</text>
+  <line x1="230" y1="231" x2="112" y2="231" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5c-ar1)"/>
+  <line x1="110" y1="231" x2="110" y2="132" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5c-ar1)"/>
+  <text x="150" y="220" font-size="13" fill="#2b5d9e">X<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+  <text x="255" y="183" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">环路增益 T = A·F</text>
+  <text x="30" y="283" font-size="12.5" fill="#57606a">中频：X<tspan baseline-shift="sub" font-size="9">f</tspan> 与 X<tspan baseline-shift="sub" font-size="9">i</tspan> 反相（比较端相减）→ 负反馈。</text>
+  <text x="30" y="301" font-size="12.5" fill="#c0392b">高频：附加相移 −180° 后 X<tspan baseline-shift="sub" font-size="9">f</tspan> 与 X<tspan baseline-shift="sub" font-size="9">i</tspan> 同相（相加）→ 若 |AF| ≥ 1，自激振荡。</text>
+</svg>
+</div>
+<p><b>物理本质</b>：放大器 A 把净输入 $X_d$ 放大，反馈网络 F 从输出取一部分（或全部）送回比较端。中频时 A、F 同相，比较端做减法 $X_d=X_i-X_f$，反馈削弱净输入，是负反馈，闭环增益 $A_f=\dfrac{A}{1+AF}$。频率升高后，A 内部每经过一个极点就多滞后一点相位；当附加相移累计到 −180° 时，送回的 $X_f$ 与输入 $X_i$ 变成同相，比较端的"相减"变成"相加"，负反馈变成正反馈。此时即使让输入 $X_i=0$，只要环路增益的模不小于 1，信号绕环一圈就放大一次，振幅不断增大，直到器件进入非线性、把幅度限住——这就是自激振荡。</p>
+<div class="formula-key"><span class="fname">自激振荡的环路条件（bb5.6 p.2–3）</span>令 $X_i=0$：$X_o=A X_d$、$X_d=-F X_o$，所以 $X_o=-AF X_o$，即
+$$1+A(j\omega)F(j\omega)=0\quad\Longleftrightarrow\quad A(j\omega)F(j\omega)=-1.$$
+它正是闭环增益 $A_f=\dfrac{A}{1+AF}$ 的分母——反馈深度 $D(j\omega)=1+A(j\omega)F(j\omega)$ 变成零。拆成模与相角：<b>幅度条件</b> $|A(j\omega)F(j\omega)|=1$；<b>相位条件</b> $\varphi_A(\omega)+\varphi_F(\omega)=(2n+1)\pi$（取 $n=0$，即相对中频的附加相移为 $-180^\circ$）。<br>
+<b>起振条件</b>：同一相位条件下 $|AF|&gt;1$，信号每绕环一圈都放大；<b>等幅振荡</b>：$|AF|=1$（实际电路靠非线性限幅自动落到这个平衡点）。<br>
+约定：本卡沿用 $A_f=\dfrac{A}{1+AF}$，故自激条件是 $AF=-1$；若定义反馈系数时已把比较端的负号并入 $F$，同一条件就写作 $AF=1$（Barkhausen 写法）。</div>
+<p class="note"><span class="tag">本题型最常见前提</span>反馈网络是纯电阻，$F=F_0$ 是正实数、与频率无关（bb5.6 p.11）。于是 $\varphi_F=0$，$f_{180}$ 完全由开环相频 $\varphi_A=-180^\circ$ 决定，$|AF|=|A|F_0$；判稳只需把 A 的幅频与水平线 $20\lg(1/F_0)$ 比较。若 F 本身随频率变，就要把 $F(j\omega)$ 的幅频、相频一起计入。</p>
+<p class="note"><span class="tag">为什么怕三级</span>单级放大器最多贡献 $-90^\circ$，附加相移到不了 $-180^\circ$；两级最多 $-180^\circ$，但到达时频率已远离两个转折频率，环路增益早衰减到 1 以下，一般不会振荡；三级及以上才容易在附加相移 $-180^\circ$ 处仍有 $|AF|&gt;1$（bb5.6 p.4）。所以本章的标准模型就是三极点开环 $A(s)$。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>怎么简化成模型：三极点开环 $A(s)$ 与一张标准波特图</h4>
+<p><b>从电路到极点</b>：运放内部每一级放大器的输出节点都挂着等效电阻 $R_i$ 与等效电容 $C_i$，形成一个 RC 低通，产生一个转折频率 $f_i=\dfrac{1}{2\pi R_iC_i}$。三级级联、且假定各级相互隔离（前级输出不加载后级、后级输入不加载前级，这是手工建模的近似），整个开环电压增益就是三个一阶因子相乘——把每个 RC 用 $1/(1+s/\omega_i)$ 代替，得到：</p>
+<div class="formula-key"><span class="fname">三极点开环模型（bb5.6 p.4、bb6.5 p.15）</span>
+$$A(s)=\frac{A_0}{(1+s/\omega_1)(1+s/\omega_2)(1+s/\omega_3)},\qquad \omega_i=2\pi f_i\quad(i=1,2,3).$$
+$A_0$ 是中频增益（倍数）；若题目给的是 dB 值 $A_{0,\mathrm{dB}}$，则 $A_0=10^{A_{0,\mathrm{dB}}/20}$，$A_{0,\mathrm{dB}}=20\lg A_0$。令 $s=j\omega=j2\pi f$：
+$$A(jf)=\frac{A_0}{(1+jf/f_1)(1+jf/f_2)(1+jf/f_3)},$$
+$$|A(jf)|=\frac{A_0}{\sqrt{1+(f/f_1)^2}\sqrt{1+(f/f_2)^2}\sqrt{1+(f/f_3)^2}},$$
+$$20\lg|A(jf)|=20\lg A_0-10\lg[1+(f/f_1)^2]-10\lg[1+(f/f_2)^2]-10\lg[1+(f/f_3)^2]\ \mathrm{(dB)},$$
+$$\varphi_A(f)=-\arctan\frac{f}{f_1}-\arctan\frac{f}{f_2}-\arctan\frac{f}{f_3}.$$
+</div>
+<p><b>折线怎么来</b>：每个一阶因子在 $f_i$ 处拐弯。幅频上，每过一个极点斜率再减 $-20$ dB/dec，所以三极点叠成 $-20\to-40\to-60$ dB/dec；相频上，每个极点在 $0.1f_i$ 到 $10f_i$ 之间按 $\lg f$ 线性地从 $0^\circ$ 降到 $-90^\circ$（在 $f_i$ 处正好 $-45^\circ$），过 $10f_i$ 后固定 $-90^\circ$。三极点相隔足够远时，总相位在 $f_1$ 处 $-45^\circ$、$f_2$ 处 $-135^\circ$、$f_3$ 处 $-225^\circ$，中间依次经过 $-90^\circ$ 与 $-180^\circ$；这就是标准的三极点折线（bb5.6 p.4）。折线是近似：幅频在拐点处每个极点差约 3 dB，相频用直线代替 $\arctan$，在 $0.1f_i$ 与 $10f_i$ 附近每个极点约差 6°；精确值代上面的公式，手工求临界点按折线读数即可。</p>
+<div class="figwrap">
+<svg viewBox="0 0 720 520" width="700" role="img" aria-label="三极点开环系统的幅频与相频波特图">
+  <!-- 网格 -->
+  <g stroke="#d0d7de" stroke-width="1">
+    <line x1="100" y1="55" x2="700" y2="55"/><line x1="100" y1="75" x2="700" y2="75"/><line x1="100" y1="95" x2="700" y2="95"/><line x1="100" y1="115" x2="700" y2="115"/><line x1="100" y1="135" x2="700" y2="135"/><line x1="100" y1="155" x2="700" y2="155"/><line x1="100" y1="175" x2="700" y2="175"/><line x1="100" y1="195" x2="700" y2="195"/><line x1="100" y1="215" x2="700" y2="215"/>
+    <line x1="220" y1="55" x2="220" y2="215"/><line x1="340" y1="55" x2="340" y2="215"/><line x1="460" y1="55" x2="460" y2="215"/><line x1="580" y1="55" x2="580" y2="215"/><line x1="700" y1="55" x2="700" y2="215"/>
+    <line x1="100" y1="280" x2="700" y2="280"/><line x1="100" y1="340" x2="700" y2="340"/><line x1="100" y1="460" x2="700" y2="460"/>
+    <line x1="220" y1="280" x2="220" y2="460"/><line x1="340" y1="280" x2="340" y2="460"/><line x1="460" y1="280" x2="460" y2="460"/><line x1="580" y1="280" x2="580" y2="460"/><line x1="700" y1="280" x2="700" y2="460"/>
+  </g>
+  <!-- 坐标轴 -->
+  <line x1="100" y1="50" x2="100" y2="215" stroke="#243b53" stroke-width="2"/>
+  <line x1="100" y1="215" x2="700" y2="215" stroke="#243b53" stroke-width="2"/>
+  <line x1="100" y1="280" x2="100" y2="462" stroke="#243b53" stroke-width="2"/>
+  <line x1="100" y1="460" x2="700" y2="460" stroke="#243b53" stroke-width="2"/>
+  <line x1="100" y1="155" x2="700" y2="155" stroke="#243b53" stroke-width="1.4"/>
+  <!-- 折线 -->
+  <polyline points="100,75 220,75 340,95 460,135 580,195" fill="none" stroke="#2b5d9e" stroke-width="2.8"/>
+  <polyline points="100,280 220,310 340,370 460,430 580,460 700,460" fill="none" stroke="#2b5d9e" stroke-width="2.8"/>
+  <!-- 极点位置与点 -->
+  <line x1="220" y1="55" x2="220" y2="63" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="340" y1="55" x2="340" y2="63" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="460" y1="55" x2="460" y2="63" stroke="#57606a" stroke-width="1.5"/>
+  <text x="220" y="47" font-size="12" text-anchor="middle" fill="#57606a">f<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <text x="340" y="47" font-size="12" text-anchor="middle" fill="#57606a">f<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <text x="460" y="47" font-size="12" text-anchor="middle" fill="#57606a">f<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+  <circle cx="220" cy="310" r="3.5" fill="#2b5d9e"/>
+  <circle cx="340" cy="370" r="3.5" fill="#2b5d9e"/>
+  <circle cx="460" cy="430" r="3.5" fill="#2b5d9e"/>
+  <text x="212" y="303" font-size="11.5" text-anchor="end" fill="#2b5d9e">−45°</text>
+  <text x="332" y="363" font-size="11.5" text-anchor="end" fill="#2b5d9e">−135°</text>
+  <text x="452" y="423" font-size="11.5" text-anchor="end" fill="#2b5d9e">−225°</text>
+  <!-- 临界 1/F 线与 f180 -->
+  <line x1="100" y1="115" x2="700" y2="115" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <line x1="400" y1="115" x2="400" y2="400" stroke="#c0392b" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <line x1="100" y1="400" x2="700" y2="400" stroke="#c0392b" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <circle cx="400" cy="115" r="4.5" fill="#c0392b"/>
+  <circle cx="400" cy="400" r="4.5" fill="#c0392b"/>
+  <text x="408" y="107" font-size="11.5" fill="#c0392b">f<tspan baseline-shift="sub" font-size="9">180</tspan></text>
+  <text x="412" y="142" font-size="11.5" fill="#c0392b">临界点</text>
+  <text x="100" y="109" font-size="12" fill="#c0392b">临界 1/F 线：40 dB（F<tspan baseline-shift="sub" font-size="9">crit</tspan> = 0.01）</text>
+  <!-- 标注 -->
+  <text x="100" y="22" font-size="12" fill="#243b53">幅频折线：−20 → −40 → −60 dB/dec（每过一个极点斜率再减 20）</text>
+  <text x="100" y="250" font-size="12" fill="#57606a">相频折线：每个极点在 0.1f<tspan baseline-shift="sub" font-size="9">i</tspan> 处 0°、f<tspan baseline-shift="sub" font-size="9">i</tspan> 处 −45°、10f<tspan baseline-shift="sub" font-size="9">i</tspan> 处 −90°</text>
+  <text x="12" y="44" font-size="12.5" fill="#243b53">20lg|A| / dB</text>
+  <text x="12" y="270" font-size="12.5" fill="#243b53">φ<tspan baseline-shift="sub" font-size="9">A</tspan> / °</text>
+  <text x="106" y="69" font-size="11.5" fill="#2b5d9e">A<tspan baseline-shift="sub" font-size="9">0</tspan> = 80 dB</text>
+  <!-- 幅频刻度 -->
+  <text x="92" y="59" font-size="10.5" text-anchor="end" fill="#57606a">100</text>
+  <text x="92" y="79" font-size="10.5" text-anchor="end" fill="#57606a">80</text>
+  <text x="92" y="99" font-size="10.5" text-anchor="end" fill="#57606a">60</text>
+  <text x="92" y="119" font-size="10.5" text-anchor="end" fill="#57606a">40</text>
+  <text x="92" y="139" font-size="10.5" text-anchor="end" fill="#57606a">20</text>
+  <text x="92" y="159" font-size="10.5" text-anchor="end" fill="#243b53">0</text>
+  <text x="92" y="179" font-size="10.5" text-anchor="end" fill="#57606a">−20</text>
+  <text x="92" y="199" font-size="10.5" text-anchor="end" fill="#57606a">−40</text>
+  <text x="92" y="219" font-size="10.5" text-anchor="end" fill="#57606a">−60</text>
+  <!-- 相频刻度 -->
+  <text x="92" y="284" font-size="10.5" text-anchor="end" fill="#57606a">0°</text>
+  <text x="92" y="344" font-size="10.5" text-anchor="end" fill="#57606a">−90°</text>
+  <text x="92" y="404" font-size="10.5" text-anchor="end" fill="#c0392b">−180°</text>
+  <text x="92" y="464" font-size="10.5" text-anchor="end" fill="#57606a">−270°</text>
+  <!-- 频率刻度 -->
+  <text x="100" y="481" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">3</tspan></text>
+  <text x="220" y="481" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">4</tspan></text>
+  <text x="340" y="481" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">5</tspan></text>
+  <text x="460" y="481" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">6</tspan></text>
+  <text x="580" y="481" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">7</tspan></text>
+  <text x="700" y="481" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">8</tspan></text>
+  <text x="400" y="507" font-size="12" text-anchor="middle" fill="#243b53">f / Hz（对数刻度）</text>
+</svg>
+</div>
+<p><b>图上读三个量</b>：这张图设 $A_0=10^4$（80 dB）、$f_1=10$ kHz、$f_2=100$ kHz、$f_3=1$ MHz。幅频折线的拐点依次在 $f_1$、$f_2$、$f_3$；相频折线在 $f_{180}\approx3.16\times10^5$ Hz 处过 $-180^\circ$（在 $f_2$ 与 $f_3$ 之间），此处幅频恰好是 40 dB，所以临界反馈系数 $F_{\mathrm{crit}}=10^{-40/20}=0.01$。红色水平线就是 $20\lg(1/F_{\mathrm{crit}})$——它与 A 曲线相切于"临界点"；若实际 $F&lt;0.01$，$1/F$ 线在 40 dB 之上，$|AF(f_{180})|&lt;1$，系统稳定。</p>
+<div class="formula-key"><span class="fname">判稳三式（bb5.6 p.6–7）</span>把 A 的幅频与水平线 $20\lg(1/F_0)$ 画在一起：两线交点为<b>增益交界频率</b>
+$$f_g:\quad |A(jf_g)|=\frac{1}{F_0};$$
+相频过 $-180^\circ$ 的点为<b>相位交界频率</b>
+$$f_p=f_{180}:\quad \varphi_A(f_p)=-180^\circ.$$
+于是
+$$\text{稳定}\iff f_g&lt;f_p\iff |A(jf_p)F_0|&lt;1\iff F_0&lt;\frac{1}{|A(jf_p)|},$$
+$$\text{临界}\iff f_g=f_p\iff F_0=F_{\text{crit}}=\frac{1}{|A(jf_p)|},$$
+$$\text{自激}\iff f_g&gt;f_p\iff |A(jf_p)F_0|&gt;1.$$
+临界反馈系数的显式式（把 $|A(jf_{180})|$ 写开）：
+$$F_{\text{crit}}=\frac{1}{|A(jf_{180})|}=\frac{\sqrt{1+(f_{180}/f_1)^2}\sqrt{1+(f_{180}/f_2)^2}\sqrt{1+(f_{180}/f_3)^2}}{A_0}.$$
+</div>
+<p class="note"><span class="tag">比较口径</span>只盯一个频率：先找 $-180^\circ$ 的 $f_{180}$，再看该频率处 $|AF|$ 与 1 的大小（等价于 $F_0$ 与 $1/|A(jf_{180})|$）。不要拿中频 $|AF|$ 与 1 比——中频是负反馈，$AF$ 为正且模通常很大，但它不决定自激。另外，$F_{\text{crit}}$ 是 $|A(jf_{180})|$ 的倒数，不是 $|A|$ 本身。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(3)</span>怎么用：从图上读 $f_{180}$、$F_{\text{crit}}$，判断三种情况</h4>
+<p><b>固定流程（波特图辅助交界频率法，bb5.6 p.11–12）</b>：① 写 $A(jf)$，把 $A_0$ 换成倍数（或 dB）；② 画/想幅频折线与相频折线；③ 在相频折线上找 $-180^\circ$ 的交点 $f_{180}$，在该频率读幅频值；④ 用 $F_{\text{crit}}=10^{-|A(jf_{180})|_{\mathrm{dB}}/20}$ 求临界反馈系数，或直接用 $|AF(f_{180})|=F_0|A(jf_{180})|$ 判给定 $F$ 的稳定性。<br>若已给 $F$，也可以反过来：画 $20\lg(1/F_0)$ 水平线与 A 曲线相交得 $f_g$，直接比较 $f_g$ 与 $f_{180}$。三极点相隔十倍频程的标准图上，$-180^\circ$ 就落在 $f_2$ 与 $f_3$ 之间，由该段相频折线读出交点。</p>
+<div class="figwrap">
+<svg viewBox="0 0 760 275" width="740" role="img" aria-label="稳定、临界、自激三种情况的比较">
+  <!-- ① 稳定 -->
+  <text x="130" y="18" font-size="14" text-anchor="middle" font-weight="bold" fill="#2b5d9e">① 稳定</text>
+  <text x="181.25" y="36" font-size="11.5" text-anchor="middle" fill="#2b5d9e">f<tspan baseline-shift="sub" font-size="9">g</tspan></text>
+  <text x="195.83" y="48" font-size="11.5" text-anchor="middle" fill="#c0392b">f<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <line x1="50" y1="60" x2="50" y2="190" stroke="#243b53" stroke-width="2"/>
+  <line x1="50" y1="190" x2="225" y2="190" stroke="#243b53" stroke-width="2"/>
+  <line x1="181.25" y1="60" x2="181.25" y2="190" stroke="#2b5d9e" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="195.83" y1="60" x2="195.83" y2="190" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <polyline points="50,80 108.33,80 166.67,100 225,140" fill="none" stroke="#2b5d9e" stroke-width="2.6"/>
+  <line x1="50" y1="110" x2="225" y2="110" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <circle cx="181.25" cy="110" r="4" fill="#2b5d9e"/>
+  <circle cx="195.83" cy="120" r="4" fill="#c0392b"/>
+  <text x="54" y="76" font-size="11.5" fill="#2b5d9e">A</text>
+  <text x="222" y="104" font-size="11" text-anchor="end" fill="#c0392b">1/F</text>
+  <text x="44" y="56" font-size="10.5" text-anchor="end" fill="#57606a">dB</text>
+  <text x="130" y="228" font-size="12.5" text-anchor="middle" fill="#243b53">f<tspan baseline-shift="sub" font-size="9">g</tspan> &lt; f<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <text x="130" y="248" font-size="11.5" text-anchor="middle" fill="#57606a">|AF(f<tspan baseline-shift="sub" font-size="9">p</tspan>)| &lt; 1</text>
+  <!-- ② 临界 -->
+  <text x="380" y="18" font-size="14" text-anchor="middle" font-weight="bold" fill="#8a6d3b">② 临界</text>
+  <text x="445.83" y="40" font-size="11.5" text-anchor="middle" fill="#8a6d3b">f<tspan baseline-shift="sub" font-size="9">g</tspan> = f<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <line x1="300" y1="60" x2="300" y2="190" stroke="#243b53" stroke-width="2"/>
+  <line x1="300" y1="190" x2="475" y2="190" stroke="#243b53" stroke-width="2"/>
+  <line x1="445.83" y1="60" x2="445.83" y2="190" stroke="#8a6d3b" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <polyline points="300,80 358.33,80 416.67,100 475,140" fill="none" stroke="#2b5d9e" stroke-width="2.6"/>
+  <line x1="300" y1="120" x2="475" y2="120" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <circle cx="445.83" cy="120" r="4.5" fill="#8a6d3b"/>
+  <text x="304" y="76" font-size="11.5" fill="#2b5d9e">A</text>
+  <text x="472" y="114" font-size="11" text-anchor="end" fill="#c0392b">1/F</text>
+  <text x="294" y="56" font-size="10.5" text-anchor="end" fill="#57606a">dB</text>
+  <text x="380" y="228" font-size="12.5" text-anchor="middle" fill="#243b53">f<tspan baseline-shift="sub" font-size="9">g</tspan> = f<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <text x="380" y="248" font-size="11.5" text-anchor="middle" fill="#57606a">|AF(f<tspan baseline-shift="sub" font-size="9">p</tspan>)| = 1</text>
+  <!-- ③ 自激 -->
+  <text x="630" y="18" font-size="14" text-anchor="middle" font-weight="bold" fill="#c0392b">③ 自激</text>
+  <text x="710.42" y="36" font-size="11.5" text-anchor="middle" fill="#2b5d9e">f<tspan baseline-shift="sub" font-size="9">g</tspan></text>
+  <text x="695.83" y="48" font-size="11.5" text-anchor="middle" fill="#c0392b">f<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <line x1="550" y1="60" x2="550" y2="190" stroke="#243b53" stroke-width="2"/>
+  <line x1="550" y1="190" x2="725" y2="190" stroke="#243b53" stroke-width="2"/>
+  <line x1="710.42" y1="60" x2="710.42" y2="190" stroke="#2b5d9e" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="695.83" y1="60" x2="695.83" y2="190" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <polyline points="550,80 608.33,80 666.67,100 725,140" fill="none" stroke="#2b5d9e" stroke-width="2.6"/>
+  <line x1="550" y1="130" x2="725" y2="130" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <circle cx="710.42" cy="130" r="4" fill="#2b5d9e"/>
+  <circle cx="695.83" cy="120" r="4" fill="#c0392b"/>
+  <text x="554" y="76" font-size="11.5" fill="#2b5d9e">A</text>
+  <text x="722" y="124" font-size="11" text-anchor="end" fill="#c0392b">1/F</text>
+  <text x="544" y="56" font-size="10.5" text-anchor="end" fill="#57606a">dB</text>
+  <text x="630" y="228" font-size="12.5" text-anchor="middle" fill="#243b53">f<tspan baseline-shift="sub" font-size="9">g</tspan> &gt; f<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <text x="630" y="248" font-size="11.5" text-anchor="middle" fill="#57606a">|AF(f<tspan baseline-shift="sub" font-size="9">p</tspan>)| &gt; 1</text>
+  <!-- 共用说明 -->
+  <text x="20" y="268" font-size="11.5" fill="#57606a">三条曲线相同（A<tspan baseline-shift="sub" font-size="9">0</tspan>=80dB，f<tspan baseline-shift="sub" font-size="9">1</tspan>=10kHz，f<tspan baseline-shift="sub" font-size="9">2</tspan>=100kHz，f<tspan baseline-shift="sub" font-size="9">3</tspan>=1MHz）；只改变 1/F 线高度：50→40→30dB。</text>
+</svg>
+</div>
+<p>图中三幅共用同一条 A 曲线（$A_0=80$ dB、$f_1=10$ kHz、$f_2=100$ kHz、$f_3=1$ MHz），只改变 $1/F$ 线高度：50 dB（$F\approx0.00316$）时 $f_g&lt;f_p$，稳定；40 dB（$F=0.01$）时两线正好在 $f_{180}$ 相交，临界；30 dB（$F\approx0.0316$）时 $f_g&gt;f_p$，自激。图上也可以直接记：<b>1/F 线越高（F 越小），系统越稳定；1/F 线越低（F 越大），越容易自激。</b></p>
+<p class="note"><span class="tag">折中</span>$F_0$ 越大，中频反馈越深、闭环增益 $A_f\approx1/F_0$ 越小，但 $1/F_0$ 线越低、$f_g$ 越高，越容易自激；$F_0$ 越小越稳，但中频增益越大。反馈深度与稳定性要折中（bb5.6 p.3），这正是需要频率补偿、或限制中频反馈深度的原因。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(4)</span>裕度：在 $f_p$ 量增益裕度，在 $f_g$ 量相位裕度</h4>
+<p><b>为什么要裕度</b>：稳定性判据只回答"稳不稳"；实际设计还要知道离临界还有多远——元件离散、温度、负载变化都会让 A、F 漂移。裕度就是余量的量化指标（bb5.6 p.9）。</p>
+<div class="formula-key"><span class="fname">增益裕度与相位裕度（bb5.6 p.9）</span>
+增益裕量：
+$$G_m=-20\lg|A(jf_p)F_0|=20\lg\frac{1}{F_0}-20\lg|A(jf_p)|\ \mathrm{(dB)};$$
+稳定要求 $G_m&gt;0$ dB。<br>
+相位裕量：
+$$\gamma=180^\circ+\varphi_{AF}(f_g)=180^\circ+\varphi_A(f_g)+\varphi_F(f_g);$$
+纯电阻反馈时 $\varphi_F=0$，稳定要求 $\gamma&gt;0^\circ$。<br>
+判据：增益裕量 $&gt;0$ dB 或相位裕量 $&gt;0^\circ$，系统均稳定（bb5.6 p.9）。读图：$G_m$ 是 $f_p$ 处 1/F 线与 A 曲线的 dB 差；$\gamma$ 是 $f_g$ 处相频曲线高出 $-180^\circ$ 线的度数。$G_m$、$\gamma$ 都是"距临界还有多少"，所以越大越稳。</div>
+<div class="figwrap">
+<svg viewBox="0 0 720 510" width="700" role="img" aria-label="增益裕度与相位裕度在波特图上的读法">
+  <!-- 网格 -->
+  <g stroke="#d0d7de" stroke-width="1">
+    <line x1="100" y1="55" x2="700" y2="55"/><line x1="100" y1="75" x2="700" y2="75"/><line x1="100" y1="95" x2="700" y2="95"/><line x1="100" y1="115" x2="700" y2="115"/><line x1="100" y1="135" x2="700" y2="135"/><line x1="100" y1="155" x2="700" y2="155"/><line x1="100" y1="175" x2="700" y2="175"/><line x1="100" y1="195" x2="700" y2="195"/><line x1="100" y1="215" x2="700" y2="215"/>
+    <line x1="220" y1="55" x2="220" y2="215"/><line x1="340" y1="55" x2="340" y2="215"/><line x1="460" y1="55" x2="460" y2="215"/><line x1="580" y1="55" x2="580" y2="215"/><line x1="700" y1="55" x2="700" y2="215"/>
+    <line x1="100" y1="280" x2="700" y2="280"/><line x1="100" y1="340" x2="700" y2="340"/><line x1="100" y1="460" x2="700" y2="460"/>
+    <line x1="220" y1="280" x2="220" y2="460"/><line x1="340" y1="280" x2="340" y2="460"/><line x1="460" y1="280" x2="460" y2="460"/><line x1="580" y1="280" x2="580" y2="460"/><line x1="700" y1="280" x2="700" y2="460"/>
+  </g>
+  <!-- 坐标轴 -->
+  <line x1="100" y1="50" x2="100" y2="215" stroke="#243b53" stroke-width="2"/>
+  <line x1="100" y1="215" x2="700" y2="215" stroke="#243b53" stroke-width="2"/>
+  <line x1="100" y1="280" x2="100" y2="462" stroke="#243b53" stroke-width="2"/>
+  <line x1="100" y1="460" x2="700" y2="460" stroke="#243b53" stroke-width="2"/>
+  <line x1="100" y1="155" x2="700" y2="155" stroke="#243b53" stroke-width="1.4"/>
+  <!-- 曲线 -->
+  <polyline points="100,75 220,75 340,95 460,135 580,195" fill="none" stroke="#2b5d9e" stroke-width="2.8"/>
+  <polyline points="100,280 220,310 340,370 460,430 580,460 700,460" fill="none" stroke="#2b5d9e" stroke-width="2.8"/>
+  <!-- 1/F 线、f_g、f_p -->
+  <line x1="100" y1="95" x2="700" y2="95" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <line x1="340" y1="95" x2="340" y2="370" stroke="#2b5d9e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <line x1="400" y1="115" x2="400" y2="400" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <line x1="100" y1="400" x2="700" y2="400" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="340" cy="95" r="4.5" fill="#2b5d9e"/>
+  <circle cx="340" cy="370" r="4.5" fill="#2b5d9e"/>
+  <circle cx="400" cy="400" r="4.5" fill="#c0392b"/>
+  <text x="345" y="82" font-size="12" fill="#2b5d9e">f<tspan baseline-shift="sub" font-size="9">g</tspan> = f<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <text x="400" y="65" font-size="12" text-anchor="middle" fill="#c0392b">f<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <text x="500" y="89" font-size="12" fill="#c0392b">20lg(1/F) = 60 dB</text>
+  <!-- 增益裕量 -->
+  <line x1="430" y1="95" x2="430" y2="115" stroke="#c0392b" stroke-width="1.8"/>
+  <line x1="424" y1="95" x2="436" y2="95" stroke="#c0392b" stroke-width="1.8"/>
+  <line x1="424" y1="115" x2="436" y2="115" stroke="#c0392b" stroke-width="1.8"/>
+  <text x="440" y="108" font-size="12.5" fill="#c0392b">G<tspan baseline-shift="sub" font-size="9">m</tspan> = 20 dB</text>
+  <!-- 相位裕量 -->
+  <line x1="340" y1="370" x2="340" y2="400" stroke="#2b5d9e" stroke-width="1.8"/>
+  <line x1="334" y1="370" x2="346" y2="370" stroke="#2b5d9e" stroke-width="1.8"/>
+  <line x1="334" y1="400" x2="346" y2="400" stroke="#2b5d9e" stroke-width="1.8"/>
+  <text x="330" y="389" font-size="12.5" text-anchor="end" fill="#2b5d9e">γ = 45°</text>
+  <text x="332" y="363" font-size="11.5" text-anchor="end" fill="#2b5d9e">−135°</text>
+  <!-- 标注 -->
+  <text x="100" y="22" font-size="12" fill="#243b53">F = 10<tspan baseline-shift="super" font-size="8">−3</tspan>：1/F = 60dB，F 小于 F<tspan baseline-shift="sub" font-size="9">crit</tspan> = 0.01，系统稳定</text>
+  <text x="12" y="44" font-size="12.5" fill="#243b53">20lg|A| / dB</text>
+  <text x="12" y="270" font-size="12.5" fill="#243b53">φ<tspan baseline-shift="sub" font-size="9">A</tspan> / °</text>
+  <text x="92" y="59" font-size="10.5" text-anchor="end" fill="#57606a">100</text>
+  <text x="92" y="79" font-size="10.5" text-anchor="end" fill="#57606a">80</text>
+  <text x="92" y="99" font-size="10.5" text-anchor="end" fill="#57606a">60</text>
+  <text x="92" y="119" font-size="10.5" text-anchor="end" fill="#57606a">40</text>
+  <text x="92" y="139" font-size="10.5" text-anchor="end" fill="#57606a">20</text>
+  <text x="92" y="159" font-size="10.5" text-anchor="end" fill="#243b53">0</text>
+  <text x="92" y="179" font-size="10.5" text-anchor="end" fill="#57606a">−20</text>
+  <text x="92" y="199" font-size="10.5" text-anchor="end" fill="#57606a">−40</text>
+  <text x="92" y="219" font-size="10.5" text-anchor="end" fill="#57606a">−60</text>
+  <text x="92" y="284" font-size="10.5" text-anchor="end" fill="#57606a">0°</text>
+  <text x="92" y="344" font-size="10.5" text-anchor="end" fill="#57606a">−90°</text>
+  <text x="92" y="404" font-size="10.5" text-anchor="end" fill="#c0392b">−180°</text>
+  <text x="92" y="464" font-size="10.5" text-anchor="end" fill="#57606a">−270°</text>
+  <text x="100" y="478" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">3</tspan></text>
+  <text x="220" y="478" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">4</tspan></text>
+  <text x="340" y="478" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">5</tspan></text>
+  <text x="460" y="478" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">6</tspan></text>
+  <text x="580" y="478" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">7</tspan></text>
+  <text x="700" y="478" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">8</tspan></text>
+  <text x="400" y="500" font-size="12" text-anchor="middle" fill="#243b53">f / Hz（对数刻度）</text>
+</svg>
+</div>
+<p>图中取 $F=10^{-3}$：$1/F$ 线在 60 dB，与 A 曲线交于 $f_g=f_2=100$ kHz，此处相频为 $-135^\circ$，故 $\gamma=45^\circ$；$f_p\approx316$ kHz 处 $|A|=40$ dB，比 60 dB 低 20 dB，故 $G_m=20$ dB。两个裕度同为正，系统稳定，且离临界有 20 dB / 45° 的余量。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(5)</span>频率补偿：压低主极点，或给相频加零点</h4>
+<p><b>补偿要解决什么</b>：若判据给出 $f_g&gt;f_{180}$（或 $|AF(f_{180})|&gt;1$），就要修改频率特性，使环路增益在相位到 $-180^\circ$ 之前先降到 1。可以从两边下手：改反馈网络 $F(j\omega)$，或改运放开环 $A(j\omega)$（bb6.5 p.17）。改 A 的两类典型手段：<b>滞后补偿</b>——让高频段环路增益额外衰减，把 $f_g$ 压低（主极点补偿是代表）；<b>超前补偿</b>——在 $f_g$ 附近引入零点，用正相移抵消一部分极点滞后。共同的代价：稳定性主要靠"牺牲带宽"换来，尤其主极点补偿会压低 3dB 带宽与增益带宽积（bb6.5 p.20）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 720 300" width="700" role="img" aria-label="主极点补偿前后的幅频对比">
+  <g stroke="#d0d7de" stroke-width="1">
+    <line x1="100" y1="50" x2="700" y2="50"/><line x1="100" y1="70" x2="700" y2="70"/><line x1="100" y1="90" x2="700" y2="90"/><line x1="100" y1="110" x2="700" y2="110"/><line x1="100" y1="130" x2="700" y2="130"/><line x1="100" y1="150" x2="700" y2="150"/><line x1="100" y1="170" x2="700" y2="170"/><line x1="100" y1="190" x2="700" y2="190"/><line x1="100" y1="210" x2="700" y2="210"/>
+    <line x1="220" y1="50" x2="220" y2="210"/><line x1="340" y1="50" x2="340" y2="210"/><line x1="460" y1="50" x2="460" y2="210"/><line x1="580" y1="50" x2="580" y2="210"/><line x1="700" y1="50" x2="700" y2="210"/>
+  </g>
+  <line x1="100" y1="46" x2="100" y2="210" stroke="#243b53" stroke-width="2"/>
+  <line x1="100" y1="210" x2="700" y2="210" stroke="#243b53" stroke-width="2"/>
+  <line x1="100" y1="150" x2="700" y2="150" stroke="#243b53" stroke-width="1.4"/>
+  <!-- 1/F 线 -->
+  <line x1="100" y1="110" x2="700" y2="110" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <!-- 原曲线：f1=10kHz -->
+  <polyline points="100,70 220,70 340,90 460,130 580,190" fill="none" stroke="#8b949e" stroke-width="2.4"/>
+  <!-- 补偿后：f1'=1kHz -->
+  <polyline points="100,70 340,110 460,150 580,210" fill="none" stroke="#2b5d9e" stroke-width="2.8"/>
+  <!-- 交点 -->
+  <circle cx="400" cy="110" r="4.5" fill="#8b949e"/>
+  <circle cx="340" cy="110" r="4.5" fill="#2b5d9e"/>
+  <line x1="220" y1="50" x2="220" y2="62" stroke="#57606a" stroke-width="1.4"/>
+  <line x1="100" y1="50" x2="100" y2="62" stroke="#57606a" stroke-width="1.4"/>
+  <text x="220" y="44" font-size="11.5" text-anchor="middle" fill="#57606a">f<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <text x="112" y="44" font-size="11.5" fill="#2b5d9e">f<tspan baseline-shift="sub" font-size="9">1</tspan>′</text>
+  <text x="334" y="103" font-size="11.5" text-anchor="end" fill="#2b5d9e">f<tspan baseline-shift="sub" font-size="9">g</tspan>′</text>
+  <text x="408" y="102" font-size="11.5" fill="#8b949e">原 f<tspan baseline-shift="sub" font-size="9">g</tspan>=f<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <text x="560" y="104" font-size="12" fill="#c0392b">20lg(1/F) = 40 dB</text>
+  <text x="104" y="63" font-size="11" fill="#2b5d9e">A<tspan baseline-shift="sub" font-size="8">0</tspan> = 80 dB</text>
+  <!-- 图例 -->
+  <line x1="100" y1="20" x2="130" y2="20" stroke="#8b949e" stroke-width="2.4"/>
+  <text x="136" y="24" font-size="11.5" fill="#57606a">原曲线</text>
+  <line x1="270" y1="20" x2="300" y2="20" stroke="#2b5d9e" stroke-width="2.8"/>
+  <text x="306" y="24" font-size="11.5" fill="#2b5d9e">补偿后（主极点压低）</text>
+  <line x1="500" y1="20" x2="530" y2="20" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="536" y="24" font-size="11.5" fill="#c0392b">1/F 线</text>
+  <text x="12" y="42" font-size="12" fill="#243b53">20lg|A|/dB</text>
+  <text x="92" y="54" font-size="10.5" text-anchor="end" fill="#57606a">100</text>
+  <text x="92" y="74" font-size="10.5" text-anchor="end" fill="#57606a">80</text>
+  <text x="92" y="94" font-size="10.5" text-anchor="end" fill="#57606a">60</text>
+  <text x="92" y="114" font-size="10.5" text-anchor="end" fill="#57606a">40</text>
+  <text x="92" y="134" font-size="10.5" text-anchor="end" fill="#57606a">20</text>
+  <text x="92" y="154" font-size="10.5" text-anchor="end" fill="#243b53">0</text>
+  <text x="92" y="174" font-size="10.5" text-anchor="end" fill="#57606a">−20</text>
+  <text x="92" y="194" font-size="10.5" text-anchor="end" fill="#57606a">−40</text>
+  <text x="92" y="214" font-size="10.5" text-anchor="end" fill="#57606a">−60</text>
+  <text x="100" y="231" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">3</tspan></text>
+  <text x="220" y="231" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">4</tspan></text>
+  <text x="340" y="231" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">5</tspan></text>
+  <text x="460" y="231" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">6</tspan></text>
+  <text x="580" y="231" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">7</tspan></text>
+  <text x="700" y="231" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">8</tspan></text>
+  <text x="100" y="256" font-size="12" fill="#243b53">F=0.01（原临界）：f<tspan baseline-shift="sub" font-size="9">g</tspan>=f<tspan baseline-shift="sub" font-size="9">p</tspan>≈3.16×10<tspan baseline-shift="super" font-size="9">5</tspan>Hz，γ=0°；补偿后 f<tspan baseline-shift="sub" font-size="9">g</tspan>′≈10<tspan baseline-shift="super" font-size="9">5</tspan>Hz，γ≈45°（折线）。</text>
+  <text x="100" y="278" font-size="12" fill="#243b53">主极点 f<tspan baseline-shift="sub" font-size="9">1</tspan>=10kHz → f<tspan baseline-shift="sub" font-size="9">1</tspan>′≈1kHz（C<tspan baseline-shift="sub" font-size="9">p</tspan>≈9C<tspan baseline-shift="sub" font-size="9">1</tspan>），用一部分带宽换相位裕量。</text>
+</svg>
+</div>
+<p><b>方法一：主极点（简单电容）补偿</b>（bb6.5 p.20–21）。在产生第一个转折频率的节点上并接补偿电容 $C_p$。原来的第一极点是 $R_1$ 与 $C_1$ 形成的，并上 $C_p$ 后变成 $R_1$ 与 $C_1+C_p$ 并联：</p>
+<div class="formula-key"><span class="fname">主极点补偿的电容与极点（bb6.5 p.20–21）</span>
+$$f_1=\frac{1}{2\pi R_1C_1},\qquad f_1'=\frac{1}{2\pi R_1(C_1+C_p)},\qquad \frac{f_1'}{f_1}=\frac{C_1}{C_1+C_p},$$
+$$C_p=C_1\left(\frac{f_1}{f_1'}-1\right).$$
+补偿后若 $f_1'\ll f_g'&lt;f_2$（$f_g'$ 仍落在 $-20$ dB/dec 段），则 $|A(f_g')|\approx\dfrac{A_0f_1'}{f_g'}$，由 $|A(f_g')|=\dfrac{1}{F_0}$ 得
+$$f_1'=\frac{f_g'}{A_0F_0}.$$
+若要求 $45^\circ$ 相位裕量且 $f_3$ 足够远，按折线近似取 $f_g'\approx f_2$，于是 $f_1'\approx\dfrac{f_2}{A_0F_0}$。若 $f_3$ 不远，先用 $\varphi_A(f_g')=-135^\circ$ 解出 $f_g'$，再代精确幅频式
+$$\frac{A_0}{\sqrt{1+(f_g'/f_1')^2}\sqrt{1+(f_g'/f_2)^2}\sqrt{1+(f_g'/f_3)^2}}=\frac{1}{F_0}$$
+反推 $f_1'$。上图的例子正是 $F_0=0.01$、$A_0=10^4$、$f_2=10^5$ Hz：$f_g'=f_2=10^5$ Hz，$f_1'=10^5/(10^4\times0.01)=10^3$ Hz，$C_p=C_1(10^4/10^3-1)=9C_1$，与图中的"原临界 → 补偿后 $\gamma=45^\circ$"一致。</div>
+<p class="note"><span class="tag">代价</span>主极点补偿把 $-20$ dB/dec 段向低频延长，$f_g$ 被压到 $f_{180}$ 之前，稳定性和裕度都改善；但第一转折频率也降了，3dB 带宽（以及增益带宽积）随之下降。所以它是"<b>用带宽换稳定</b>"：补偿量要刚好满足相位裕量要求，不能一味压低。P6-二-6 要求"最小补偿电容"就是这个意思——$C_p$ 过小则 $f_1'$ 不够低，补偿不足；过大则带宽白白损失。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(6)</span>密勒补偿与超前补偿：小电容的倍增 / 零点的正相移</h4>
+<p><b>方法二：密勒（Miller）补偿</b>（bb6.5 p.24）。简单电容补偿与密勒补偿都属于滞后补偿的具体做法（bb6.5 p.20–24）。主极点补偿要用一只不小的 $C_p$；集成运放里更常用的是把 $C_p$ 跨接在产生第一、第二极点的反相放大级（电压增益 $-A_2$）的输入—输出之间。为什么一只小电容能顶大用？下面从电流关系推。</p>
+<div class="formula-key"><span class="fname">密勒倍增的推导（bb6.5 p.24）</span>
+设该级输入节点电压为 $v_X$、输出为 $v_Y=-A_2v_X$（$A_2&gt;0$ 是第二级增益的模，负号表示反相）。跨接电容 $C_p$ 上的电压为 $v_X-v_Y=(1+A_2)v_X$，从输入端流入 $C_p$ 的电流
+$$i=j\omega C_p(v_X-v_Y)=j\omega C_p(1+A_2)v_X.$$
+所以从输入端看，$C_p$ 等效为一个接在输入节点与地之间的电容
+$$C_M=(1+A_2)C_p.$$
+同理，从输出端看，它等效为 $C_p\left(1+\dfrac{1}{A_2}\right)\approx C_p$。把输入侧的 $C_M$ 并入第一级输出节点的 $C_1$，新主极点为
+$$f_1'\approx\frac{1}{2\pi R_1[C_1+(1+A_2)C_p]}.$$
+密勒效应把 $C_p$ 放大 $1+A_2$ 倍：一只几 pF 的 $C_p$ 可以等效出几十 pF~nF 的电容，从而把主极点压低到所需频率；同时第二极点也被调整（极点分裂 / 输出端负载变化），设计时两个极点要一起校核。这就是"跨接电容、利用密勒倍增"的全部原理。</div>
+<div class="figwrap">
+<svg viewBox="0 0 760 350" width="740" role="img" aria-label="密勒补偿电容及其输入侧等效">
+  <defs><marker id="c5c-ar6" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#243b53"/></marker></defs>
+  <!-- ① 跨接电容 -->
+  <text x="190" y="24" font-size="13" text-anchor="middle" font-weight="bold" fill="#243b53">① 密勒电容跨接在第二级输入—输出之间</text>
+  <line x1="150" y1="150" x2="80" y2="150" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="80" y1="150" x2="80" y2="165" stroke="#243b53" stroke-width="2.2"/>
+  <rect x="72" y="165" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="80" y1="205" x2="80" y2="230" stroke="#243b53" stroke-width="2.2"/>
+  <text x="60" y="192" font-size="13" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <line x1="150" y1="150" x2="150" y2="172" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="135" y1="172" x2="165" y2="172" stroke="#243b53" stroke-width="2.4"/>
+  <line x1="135" y1="182" x2="165" y2="182" stroke="#243b53" stroke-width="2.4"/>
+  <line x1="150" y1="182" x2="150" y2="230" stroke="#243b53" stroke-width="2.2"/>
+  <text x="168" y="190" font-size="13">C<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <line x1="60" y1="230" x2="170" y2="230" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="110" y1="230" x2="110" y2="236" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="96" y1="236" x2="124" y2="236" stroke="#243b53" stroke-width="2"/>
+  <line x1="100" y1="241" x2="120" y2="241" stroke="#243b53" stroke-width="2"/>
+  <line x1="104" y1="246" x2="116" y2="246" stroke="#243b53" stroke-width="2"/>
+  <circle cx="150" cy="150" r="3.5" fill="#243b53"/>
+  <text x="138" y="138" font-size="12" fill="#2b5d9e">X</text>
+  <line x1="150" y1="150" x2="230" y2="150" stroke="#243b53" stroke-width="2.2"/>
+  <circle cx="190" cy="150" r="3" fill="#243b53"/>
+  <line x1="190" y1="150" x2="190" y2="65" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="190" y1="65" x2="245" y2="65" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="245" y1="50" x2="245" y2="80" stroke="#243b53" stroke-width="2.4"/>
+  <line x1="255" y1="50" x2="255" y2="80" stroke="#243b53" stroke-width="2.4"/>
+  <line x1="255" y1="65" x2="370" y2="65" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="370" y1="65" x2="370" y2="150" stroke="#243b53" stroke-width="2.2"/>
+  <text x="300" y="44" font-size="13" text-anchor="middle">C<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <polygon points="230,115 230,185 310,150" fill="#eef4fb" stroke="#243b53" stroke-width="2.5"/>
+  <text x="255" y="156" font-size="13" text-anchor="middle">−A<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <text x="270" y="208" font-size="11" text-anchor="middle" fill="#57606a">反相放大级</text>
+  <line x1="310" y1="150" x2="400" y2="150" stroke="#243b53" stroke-width="2.2" marker-end="url(#c5c-ar6)"/>
+  <circle cx="370" cy="150" r="3.5" fill="#243b53"/>
+  <text x="378" y="138" font-size="12" fill="#2b5d9e">Y</text>
+  <!-- ② 输入等效 -->
+  <text x="590" y="24" font-size="13" text-anchor="middle" font-weight="bold" fill="#243b53">② 输入端等效：C<tspan baseline-shift="sub" font-size="9">M</tspan> = (1+A<tspan baseline-shift="sub" font-size="9">2</tspan>)C<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <line x1="540" y1="150" x2="480" y2="150" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="480" y1="150" x2="480" y2="165" stroke="#243b53" stroke-width="2.2"/>
+  <rect x="472" y="165" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="480" y1="205" x2="480" y2="230" stroke="#243b53" stroke-width="2.2"/>
+  <text x="462" y="192" font-size="13" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <line x1="540" y1="150" x2="540" y2="172" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="525" y1="172" x2="555" y2="172" stroke="#243b53" stroke-width="2.4"/>
+  <line x1="525" y1="182" x2="555" y2="182" stroke="#243b53" stroke-width="2.4"/>
+  <line x1="540" y1="182" x2="540" y2="230" stroke="#243b53" stroke-width="2.2"/>
+  <text x="558" y="190" font-size="13">C<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <line x1="540" y1="150" x2="600" y2="150" stroke="#243b53" stroke-width="2.4"/>
+  <circle cx="600" cy="150" r="3" fill="#243b53"/>
+  <line x1="600" y1="150" x2="600" y2="172" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="585" y1="172" x2="615" y2="172" stroke="#243b53" stroke-width="2.6"/>
+  <line x1="585" y1="182" x2="615" y2="182" stroke="#243b53" stroke-width="2.6"/>
+  <line x1="600" y1="182" x2="600" y2="230" stroke="#243b53" stroke-width="2.2"/>
+  <text x="616" y="178" font-size="12" fill="#2b5d9e">C<tspan baseline-shift="sub" font-size="9">M</tspan></text>
+  <text x="616" y="200" font-size="11" fill="#2b5d9e">(1+A<tspan baseline-shift="sub" font-size="9">2</tspan>)C<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <line x1="460" y1="230" x2="670" y2="230" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="570" y1="230" x2="570" y2="236" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="556" y1="236" x2="584" y2="236" stroke="#243b53" stroke-width="2"/>
+  <line x1="560" y1="241" x2="580" y2="241" stroke="#243b53" stroke-width="2"/>
+  <line x1="564" y1="246" x2="576" y2="246" stroke="#243b53" stroke-width="2"/>
+  <circle cx="540" cy="150" r="3.5" fill="#243b53"/>
+  <text x="528" y="138" font-size="12" fill="#2b5d9e">X′</text>
+  <line x1="600" y1="150" x2="650" y2="150" stroke="#243b53" stroke-width="2.2"/>
+  <polygon points="650,115 650,185 730,150" fill="#eef4fb" stroke="#243b53" stroke-width="2.5"/>
+  <text x="675" y="156" font-size="13" text-anchor="middle">−A<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="730" y1="150" x2="750" y2="150" stroke="#243b53" stroke-width="2.2" marker-end="url(#c5c-ar6)"/>
+  <text x="30" y="300" font-size="12.5" fill="#243b53">从输入端看：C<tspan baseline-shift="sub" font-size="9">M</tspan> = (1+A<tspan baseline-shift="sub" font-size="9">2</tspan>)C<tspan baseline-shift="sub" font-size="9">p</tspan>；从输出端看：C<tspan baseline-shift="sub" font-size="9">p</tspan>(1 + 1/A<tspan baseline-shift="sub" font-size="9">2</tspan>) ≈ C<tspan baseline-shift="sub" font-size="9">p</tspan>。</text>
+  <text x="30" y="324" font-size="12.5" fill="#2b5d9e">小 C<tspan baseline-shift="sub" font-size="9">p</tspan> → 大等效电容 C<tspan baseline-shift="sub" font-size="9">M</tspan> → 主极点 f<tspan baseline-shift="sub" font-size="9">1</tspan>′ 大幅降低（积分器式积分电容就是这一原理）。</text>
+</svg>
+</div>
+<p><b>方法三：超前补偿</b>（bb6.5 p.25）。主极点补偿与密勒补偿都是把高频增益压小；超前补偿换一个思路：<b>不动第一转折频率，而是在交界频率附近引入一个零点，让它贡献正相移，抵消一部分原有极点滞后</b>，把相频曲线在 $f_g$ 处抬离 $-180^\circ$ 线。一般超前网络的传递函数与相移为：</p>
+<div class="formula-key"><span class="fname">超前网络提供正相移（bb6.5 p.25）</span>
+$$H_{\text{lead}}(s)=\frac{1+s/\omega_z}{1+s/\omega_p},\qquad \omega_z&lt;\omega_p,$$
+$$\varphi_{\text{lead}}(\omega)=\arctan\frac{\omega}{\omega_z}-\arctan\frac{\omega}{\omega_p}&gt;0\quad(\omega_z&lt;\omega&lt;\omega_p).$$
+把零点 $\omega_z$ 放在 $f_g$ 附近，它就能在交界频率处提供正相移；因不降低第一转折频率，不需要像主极点补偿那样从头压缩带宽。实现上可在反馈电阻上并一只电容（使 $F$ 出现零点），或在运放内部加零点；但零点同时会把高频环路增益抬高，零极点位置要配合，不能只看相位。</div>
+<p class="note"><span class="tag">反馈网络这条路</span>若运放内部不方便加补偿端，也可以改 $F(j\omega)$：在反馈网络里加 RC，让 $F$ 在 $f_g$ 附近产生零点或极点（有损积分器 / 有损微分器，bb6.5 p.18–19），从另一侧破坏自激的幅相条件。原则不变：让环路在附加相移到 $-180^\circ$ 前先跌破 $|AF|=1$，并留出裕量。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(7)</span>例题：三极点波特图求 $F_{\max}$、增益裕量；运放稳定性与补偿</h4>
+<p>两道题覆盖本卡两条主线：P1-七 是同一转折频率的三极点系统，要画波特图、求最大反馈系数，再把一个极点挪到低频后求增益裕量；P6-二-6 是带纯电阻反馈的运放应用电路，先判稳，再用简单电容补偿求最小 $C_p$。两题都按折线法读数。</p>
+<div class="ex" id="ex-P1-七"><div class="ex-hd"><b>例（2014 秋 A 卷 · 画图）</b></div><div class="ex-bd"><div class="stem"><p>一个三级负反馈放大电路的基本放大电路，其电压放大倍数表达式为 $A_v(f)=\dfrac{10^4}{\left(1+\mathrm{j}\dfrac{f}{2\times10^6}\right)^3}$。(1) 试画出 $A_v(f)$ 的幅频波特图与相频波特图；(2) 求电路闭环时能稳定工作的最大反馈系数 $F_{\max}$ 值；(3) 若将其中一个转折频率移到 $f_1=100\text{kHz}$，若 $F_v$ 仍为前面算出的最大反馈系数 $F_{\max}$，试求此时增益裕量为多少？</p></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>(1) 幅频：中频段 $20\lg10^4=80\text{dB}$，$f&gt;2\times10^6\text{Hz}$ 后以 $-60\text{dB/dec}$ 下降；相频：三个相同转折频率 $2\times10^6\text{Hz}$，相位由 $0^\circ$ 经 $-135^\circ$（$2\times10^6\text{Hz}$ 处）趋于 $-270^\circ$；(2) $F_{\max}=10^{-3}$；(3) 相位交界频率 $f_p=2\times10^6\text{Hz}$，$A_v(f_p)=80-20\lg\dfrac{f_p}{10^5}=54\text{dB}$，增益裕量 $=6\text{dB}$（若计入 $f_p$ 处 6dB 波特图误差则 $A_v=48\text{dB}$、裕量 $12\text{dB}$，两答案均算正确）</div></details></div></div>
+<p><b>读题路线</b>：(1) 三个极点在同一个 $f_p$ 上，幅频从 80 dB 起，过 $f_p$ 后以 $-60$ dB/dec 下降；相频在 $f_p$ 处每个极点贡献 $-45^\circ$，总 $-135^\circ$，再往高频走到 $-180^\circ$ 的位置按折线是 $f_p\cdot10^{1/3}$，此处幅频比 80 dB 低 20 dB、即 60 dB，故 $F_{\max}=10^{-60/20}=10^{-3}$。<br>(2) 把其中一个转折频率移到 100 kHz 后，折线相频在 2 MHz 处由 100 kHz 极点贡献 $-90^\circ$、两个 2 MHz 极点各贡献 $-45^\circ$，正好 $-180^\circ$；此处幅频为 $80-20\lg(2\text{M}/100\text{k})=54$ dB，与 $20\lg F_{\max}=-60$ dB 相比，环路增益为 $-6$ dB，故增益裕量 $G_m=6$ dB。</p>
+<div class="ex" id="ex-P6-二-6"><div class="ex-hd"><b>例（模拟卷 2 · 计算）</b></div><div class="ex-bd"><div class="stem"><p>已知一个以纯电阻作为反馈网络的运放应用电路的闭环增益 $A_f=10$，其中集成运算放大器的低频增益为 $10^4$，它的三个转折频率分别为 $f_1=200\text{kHz}$，$f_2=5\text{MHz}$，$f_3=20\text{MHz}$，且产生第一个转折频率电路的输出等效电阻 $R_1=20\text{k}\Omega$。试：（1）分析该运放电路的稳定性；（2）若采用简单电容补偿，求能够保证该电路稳定工作所需的最小补偿电容 $C_p$。</p></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>(1) 不稳定：附加相移达 $-180^\circ$ 处（$f\approx10.2$ MHz）环路增益 $|AF|\approx8&gt;1$，满足自激条件；(2) 简单电容补偿后主极点压到 $f_1'\approx2\times10^4$ Hz，最小补偿电容 $C_p\approx9C_1\approx0.36$ nF</div><div style="color:#8a6d3b;font-size:13.5px;margin-top:6px;">注：卷面 $-180^\circ$ 频率近似取第三个转折频率（20 MHz），得 $f_1'=20$ kHz、$C_p=9C_1=0.36$ nF，answer 与之对齐；按此值实际 PM 仅约 5°（临界）。更严格取法：真实 $f_{-180^\circ}\approx10.2$ MHz 穿越需 $C_p\approx0.76$ nF（PM 22°），$f_2$ 处穿越（PM≈45°）需 $C_p\approx1.5$ nF。三种取法方法链相同，仅安全余量不同。</div></details></div></div>
+<p><b>读题路线</b>：① 闭环增益 $A_f=10$，深度负反馈下 $F_0\approx1/A_f=0.1$，即 $1/F_0=10$（20 dB）；② 把三极点幅频与 20 dB 线放一起，相位到 $-180^\circ$ 的频率约 10 MHz，此处 $|A|\approx77$、$|AF|\approx7.7&gt;1$，所以原电路自激；③ 简单电容补偿先由 $f_1=\dfrac{1}{2\pi R_1C_1}$ 算 $C_1=\dfrac{1}{2\pi\times20\text{k}\Omega\times200\text{kHz}}\approx40$ pF，再把主极点压到 $f_1'\approx2\times10^4$ Hz，由 $C_p=C_1\left(\dfrac{f_1}{f_1'}-1\right)$ 得 $C_p\approx9C_1\approx0.36$ nF。这里按常见折线/工程近似取 $f_1'\approx2\times10^4$ Hz；若题目指定了相位裕量（例如 $45^\circ$），应按 $\varphi_A(f_g')=-180^\circ+\gamma$ 解出 $f_g'$，再用 $f_1'=f_g'/(A_0F_0)$ 反推，$C_p$ 会比这个近似值大。</p>
+<div class="warn"><span class="tag">易错</span>① 把 $f_g$（$|AF|=1$）与 $f_{180}$（相位 $-180^\circ$）混为一谈；② 给 F 时忘记取倒数：判据是 $F_0$ 与 $1/|A(jf_{180})|$ 比，不是 $F_0$ 与 $|A(jf_{180})|$ 比；③ dB 换算弄反：$|A|=40$ dB 对应倍数 100，不是 40；④ 画相频折线时符号弄反——每个极点贡献的是滞后（负相位），频率越高总相位越负；⑤ 补偿只想着"更稳"而忘记带宽代价，或把密勒等效电容 $C_M=(1+A_2)C_p$ 直接当成 $C_p$ 用。</div>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-c5b.html" title="深度负反馈求增益：认组态 → 读 F → Af≈1/F">← 上一知识点</a><a class="pager-home" href="ch5.html">第五章 目录</a><a href="card-c6a.html" title="理想运放运算电路：一条&quot;虚短 + 虚断 + KCL&quot;的流水线">下一知识点 →</a></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

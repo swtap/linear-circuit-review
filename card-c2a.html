@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 1 个知识点 · 共射放大电路：一条完整的做题流水线 · 第二章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch2" data-card="c2a">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="c2a" aria-pressed="false" aria-label="收藏：共射放大电路：一条完整的做题流水线" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch2.html">第二章 基本放大电路</a></div><div class="pos">第二章 · 第 1 / 4 个知识点</div></div></div>
+<div class="kp" id="c2a">
+<h3>共射放大电路：一条完整的做题流水线</h3>
+<p class="lead"><b>一句话：直流搭台、交流唱戏——直流通路定 Q 点，交流通路套小信号模型，增益和电阻全是"欧姆定律 + 受控源"的 KCL。</b>考场上拿到任何一张共射电路图，按这张卡的流水线走：<b>判工作状态求 Q 点 → 画中频交流等效电路 → 算 A<sub>V</sub>/R<sub>i</sub>/R<sub>o</sub> → 检查 Q 点会不会引起失真</b>。四步每一图都干净：图上只留当前这一步需要的元件。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>它是什么：交、直流共存的一张图</h4>
+<div class="figwrap">
+<svg viewBox="0 0 680 334" width="640" role="img" aria-label="基本共射放大电路（定基流偏置）">
+  <defs><marker id="c2a-ar1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- 电源轨 -->
+  <line x1="160" y1="40" x2="360" y2="40" stroke="#243b53" stroke-width="2.5"/>
+  <text x="366" y="45" font-size="13.5" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">CC</tspan></text>
+  <!-- RB 支路 -->
+  <line x1="160" y1="40" x2="160" y2="70" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="152" y="70" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="160" y1="106" x2="160" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="160" y1="180" x2="240" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <text x="146" y="93" font-size="13" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+  <!-- 输入 C1 -->
+  <circle cx="60" cy="180" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="38" y="172" font-size="14" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <line x1="64" y1="180" x2="118" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="118" y1="165" x2="118" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="130" y1="165" x2="130" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <text x="112" y="156" font-size="13">C<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <line x1="130" y1="180" x2="300" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="240" cy="180" r="3" fill="#243b53"/>
+  <!-- 三极管 NPN -->
+  <line x1="300" y1="152" x2="300" y2="208" stroke="#243b53" stroke-width="3.5"/>
+  <text x="276" y="146" font-size="14" font-weight="bold">T</text>
+  <line x1="300" y1="164" x2="355" y2="132" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="355" y1="132" x2="355" y2="106" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="347" y="70" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="355" y1="70" x2="355" y2="40" stroke="#243b53" stroke-width="2.5"/>
+  <text x="369" y="93" font-size="13">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+  <line x1="300" y1="196" x2="355" y2="228" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="346,222 357,229 347,235" fill="#243b53"/>
+  <line x1="355" y1="228" x2="355" y2="270" stroke="#243b53" stroke-width="2.5"/>
+  <!-- 输出 C2 + RL -->
+  <circle cx="355" cy="120" r="3" fill="#243b53"/>
+  <line x1="355" y1="120" x2="433" y2="120" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="433" y1="105" x2="433" y2="135" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="445" y1="105" x2="445" y2="135" stroke="#243b53" stroke-width="2.5"/>
+  <text x="424" y="98" font-size="13">C<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <text x="466" y="110" font-size="13.5" fill="#c0392b" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <line x1="445" y1="120" x2="500" y2="120" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="500" y1="120" x2="500" y2="132" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="492" y="132" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="500" y1="168" x2="500" y2="270" stroke="#243b53" stroke-width="2.5"/>
+  <text x="512" y="155" font-size="13">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <!-- 地 -->
+  <line x1="355" y1="270" x2="500" y2="270" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="345" y1="276" x2="365" y2="276" stroke="#243b53" stroke-width="2"/>
+  <line x1="349" y1="281" x2="361" y2="281" stroke="#243b53" stroke-width="2"/>
+  <line x1="353" y1="286" x2="357" y2="286" stroke="#243b53" stroke-width="2"/>
+  <text x="30" y="296" font-size="12.5" fill="#57606a">直流：R<tspan baseline-shift="sub" font-size="9">B</tspan> 送偏流、R<tspan baseline-shift="sub" font-size="9">C</tspan> 把电流变化变成电压；</text>
+  <text x="30" y="316" font-size="12.5" fill="#57606a">交流：v<tspan baseline-shift="sub" font-size="9">i</tspan> 经 C₁ 驮在 V<tspan baseline-shift="sub" font-size="9">BEQ</tspan> 上 → i<tspan baseline-shift="sub" font-size="9">b</tspan> → i<tspan baseline-shift="sub" font-size="9">c</tspan>=βi<tspan baseline-shift="sub" font-size="9">b</tspan> → R<tspan baseline-shift="sub" font-size="9">C</tspan> 变成 v<tspan baseline-shift="sub" font-size="9">o</tspan>（C₂ 隔直）</text>
+</svg>
+</div>
+<p><b>物理本质一段话</b>：三极管本身不产生能量，它是一只"阀门"——<b>用输入的小信号控制直流电源 V<sub>CC</sub> 送出的能量</b>。直流偏置（R<sub>B</sub>、R<sub>C</sub>）先把管子架在放大区中间的静态工作点 Q 上；交流小信号经 C<sub>1</sub> 叠加在 $V_{BEQ}$ 上，引起 $i_b$ 小幅摆动，$i_c=\beta i_b$ 随之摆动，R<sub>C</sub> 把电流摆动变成大得多的电压摆动，再由 C<sub>2</sub> 去掉直流、只取交流输出。<b>电路里每一点的电压 = 直流分量（Q 点）+ 交流分量（信号）</b>，两套分析各走各的通路，这就是下一节的"第一刀"。</p>
+<p class="note"><span class="tag">电容的角色</span>耦合电容（C<sub>1</sub>、C<sub>2</sub>，10μF 量级）：隔直流、通交流；旁路电容（后面的 C<sub>E</sub>）：让发射极电阻只起直流作用、交流被短路。<b>同一个元件在直流图和交流图里待遇完全不同</b>——这正是"两张通路图"存在的理由。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>第一刀：拆出直流通路，求 Q 点</h4>
+<p><b>画法（bb2.2 p.5）</b>：电容一律<b>开路</b>（隔直），交流信号源<b>置零</b>（电压源短路）。剩下的只有直流电源和电阻：</p>
+<div class="figwrap">
+<svg viewBox="0 0 700 300" width="660" role="img" aria-label="直流通路与交流通路对照">
+  <!-- 左：直流通路 -->
+  <g>
+    <line x1="50" y1="25" x2="180" y2="25" stroke="#243b53" stroke-width="2.5"/>
+    <text x="186" y="30" font-size="13" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+    <line x1="50" y1="25" x2="50" y2="55" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="42" y="55" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="50" y1="91" x2="50" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="50" y1="150" x2="125" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <text x="38" y="78" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+    <line x1="125" y1="132" x2="125" y2="168" stroke="#243b53" stroke-width="3.5"/>
+    <line x1="125" y1="141" x2="175" y2="110" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="175" y1="110" x2="175" y2="91" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="167" y="55" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="175" y1="55" x2="175" y2="25" stroke="#243b53" stroke-width="2.5"/>
+    <text x="189" y="78" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+    <line x1="125" y1="159" x2="175" y2="190" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="167,185 177,191 168,196" fill="#243b53"/>
+    <line x1="175" y1="190" x2="175" y2="222" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="164" y1="228" x2="186" y2="228" stroke="#243b53" stroke-width="2"/>
+    <line x1="168" y1="233" x2="182" y2="233" stroke="#243b53" stroke-width="2"/>
+    <line x1="172" y1="238" x2="178" y2="238" stroke="#243b53" stroke-width="2"/>
+    <text x="12" y="172" font-size="11.5" fill="#8b949e">C₁ 开路</text>
+    <text x="115" y="262" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">直流通路</text>
+    <text x="115" y="280" font-size="11.5" text-anchor="middle" fill="#57606a">电容开路、信号源置零 → 求Q点</text>
+  </g>
+  <!-- 右：交流通路 -->
+  <g transform="translate(370,0)">
+    <circle cx="55" cy="150" r="16" fill="none" stroke="#243b53" stroke-width="2.2"/>
+    <text x="55" y="156" font-size="13" text-anchor="middle">~</text>
+    <text x="28" y="142" font-size="13.5" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+    <line x1="55" y1="166" x2="55" y2="180" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="44" y1="184" x2="66" y2="184" stroke="#243b53" stroke-width="2"/>
+    <line x1="48" y1="189" x2="62" y2="189" stroke="#243b53" stroke-width="2"/>
+    <line x1="52" y1="194" x2="58" y2="194" stroke="#243b53" stroke-width="2"/>
+    <line x1="71" y1="150" x2="215" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="140" y1="150" x2="140" y2="91" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="132" y="55" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="140" y1="55" x2="140" y2="34" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="128" y1="30" x2="152" y2="30" stroke="#243b53" stroke-width="2"/>
+    <line x1="132" y1="25" x2="148" y2="25" stroke="#243b53" stroke-width="2"/>
+    <line x1="136" y1="20" x2="144" y2="20" stroke="#243b53" stroke-width="2"/>
+    <text x="154" y="78" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+    <line x1="215" y1="132" x2="215" y2="168" stroke="#243b53" stroke-width="3.5"/>
+    <line x1="215" y1="141" x2="265" y2="110" stroke="#243b53" stroke-width="2.5"/>
+    <circle cx="265" cy="110" r="3" fill="#243b53"/>
+    <line x1="265" y1="110" x2="265" y2="91" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="257" y="55" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="265" y1="55" x2="265" y2="34" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="253" y1="30" x2="277" y2="30" stroke="#243b53" stroke-width="2"/>
+    <line x1="257" y1="25" x2="273" y2="25" stroke="#243b53" stroke-width="2"/>
+    <line x1="261" y1="20" x2="269" y2="20" stroke="#243b53" stroke-width="2"/>
+    <text x="281" y="78" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+    <line x1="265" y1="110" x2="300" y2="110" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="300" y1="110" x2="300" y2="126" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="292" y="126" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="300" y1="162" x2="300" y2="222" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="289" y1="228" x2="311" y2="228" stroke="#243b53" stroke-width="2"/>
+    <line x1="293" y1="233" x2="307" y2="233" stroke="#243b53" stroke-width="2"/>
+    <line x1="297" y1="238" x2="303" y2="238" stroke="#243b53" stroke-width="2"/>
+    <text x="314" y="148" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+    <line x1="215" y1="159" x2="265" y2="190" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="257,185 267,191 258,196" fill="#243b53"/>
+    <line x1="265" y1="190" x2="265" y2="222" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="254" y1="228" x2="276" y2="228" stroke="#243b53" stroke-width="2"/>
+    <line x1="258" y1="233" x2="272" y2="233" stroke="#243b53" stroke-width="2"/>
+    <line x1="262" y1="238" x2="268" y2="238" stroke="#243b53" stroke-width="2"/>
+    <text x="180" y="262" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">交流通路</text>
+    <text x="180" y="280" font-size="11.5" text-anchor="middle" fill="#57606a">电容短路、V<tspan baseline-shift="sub" font-size="9">CC</tspan>对地 → 三电阻都挂交流地</text>
+  </g>
+</svg>
+</div>
+<p><b>定基流偏置（只有 R<sub>B</sub>）的 Q 点三行式</b>（每行依据：B-E 结用恒压模型 $V_{BEon}=0.7$V，放大区 $I_C=\beta I_B$，C-E 回路 KVL）：</p>
+<div class="formula-key"><span class="fname">定基流 · Q 点</span>$I_{BQ}=\dfrac{V_{CC}-V_{BEon}}{R_B}\ (\mu\text{A}\sim\text{mA 级})\qquad I_{CQ}=\beta I_{BQ}\qquad V_{CEQ}=V_{CC}-I_{CQ}R_C$<br>检验：$V_{CEQ}&gt;0.3$V 为放大（假设成立）；$V_{CEQ}\le 0.3$V 转饱和（改 $V_{CE}=V_{CES}$ 由外电路重算）；$V_{BE}&lt;0.7$V 截止（$I_C=0$）。</div>
+<p><b>它的毛病</b>：$I_{CQ}$ 正比于 β，而 β 随温度升高、随管子离散（bb2.2 p.11–12 实测：β 从 60 变 120，$I_{CQ}$ 从 0.67mA 翻倍到 1.34mA）。<b>改进 = 定基压 + 发射极电阻 R<sub>E</sub></b>（bb2.2 p.13–17）：</p>
+<div class="formula-key"><span class="fname">定基压 + R_E · Q 点</span>条件 $I_B\ll V_{CC}/(R_{B1}+R_{B2})$（分压不被基流撬动，依据：流过分压电阻的电流 ≫ $I_B$）：<br>$V_{BB}\approx V_{CC}\dfrac{R_{B2}}{R_{B1}+R_{B2}}\qquad I_{CQ}\approx I_{EQ}=\dfrac{V_{BB}-V_{BEon}}{R_E}\qquad V_{CEQ}\approx V_{CC}-I_{CQ}(R_C+R_E)$</div>
+<p class="note"><span class="tag">为什么稳</span>分子分母里都<b>没有 β</b>：温度升高 → $I_C$ 想变大 → $V_E=I_E R_E$ 抬高 → $V_{BE}=V_B-V_E$ 被压小 → $I_B$ 自动减小，把 $I_C$ 拽回来（负反馈）。同样 β 翻倍，$I_{CQ}$ 只变 8.9%（bb2.2 p.17）。$R_E$ 越大越稳，代价是动态范围——所以交流通路里常用旁路电容把 $R_E$ 短掉（不牺牲增益）。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(3)</span>第二刀：把放大区的管子换成 h 参数微变等效模型（推导）</h4>
+<p><b>线性化靠两条</b>（bb2.3 p.5）：① Q 点已由直流分析架在<b>放大区</b>；② 输入信号足够小，满足<b>小信号条件</b> $v_{be}\ll V_T\approx 26\,$mV——指数特性 $i_E=I_S\mathrm{e}^{v_{BE}/V_T}$ 在 Q 点附近只能走一小段，<b>曲线局部用切线代替，非线性问题就变成了线性电路问题</b>。对端口取微变（增量），得二端口网络的 h 参数方程（bb2.3 p.6）：</p>
+<div class="formula-key"><span class="fname">h 参数二端口方程（完整）</span>$v_{be}=h_{ie}\,i_b+h_{re}\,v_{ce}\qquad i_c=h_{fe}\,i_b+h_{oe}\,v_{ce}$<br>$h_{ie}$：输出交流短路时的输入电阻；$h_{re}$：输入开路时的反向电压传输系数（输出对输入的内部反馈）；$h_{fe}$：输出短路时的正向电流放大系数（$\approx\beta$）；$h_{oe}$：输入开路时的输出导纳。</div>
+<div class="figwrap">
+<svg viewBox="0 0 740 320" width="700" role="img" aria-label="h参数完整模型到单向化小信号模型">
+  <defs><marker id="c2a-ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <text x="200" y="30" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">① 二端口 h 参数模型（完整）</text>
+  <!-- 输入回路 -->
+  <line x1="60" y1="95" x2="90" y2="95" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="66" y1="95" x2="88" y2="95" stroke="#c0392b" stroke-width="2" marker-end="url(#c2a-ar3)"/>
+  <text x="64" y="83" font-size="12.5" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <rect x="90" y="87" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="110" y="80" font-size="12.5" text-anchor="middle">h<tspan baseline-shift="sub" font-size="9">ie</tspan></text>
+  <line x1="130" y1="95" x2="167" y2="95" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="185" cy="95" r="18" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="185" y="132" font-size="12" text-anchor="middle" fill="#c0392b">h<tspan baseline-shift="sub" font-size="9">re</tspan>·v<tspan baseline-shift="sub" font-size="9">ce</tspan></text>
+  <line x1="174" y1="84" x2="196" y2="106" stroke="#c0392b" stroke-width="2.5"/>
+  <line x1="196" y1="84" x2="174" y2="106" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="185" y="55" font-size="11.5" text-anchor="middle" fill="#c0392b">h<tspan baseline-shift="sub" font-size="9">re</tspan>≈10⁻⁴：内部反馈极小 → 扔</text>
+  <line x1="203" y1="95" x2="400" y2="95" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="250" y1="95" x2="250" y2="215" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="250" y1="215" x2="60" y2="215" stroke="#243b53" stroke-width="2.5"/>
+  <text x="44" y="100" font-size="13">+</text>
+  <text x="44" y="219" font-size="13">−</text>
+  <text x="14" y="160" font-size="13">V<tspan baseline-shift="sub" font-size="9">be</tspan></text>
+  <!-- 受控电流源 -->
+  <circle cx="300" cy="155" r="18" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="300" y1="144" x2="300" y2="167" stroke="#c0392b" stroke-width="2" marker-end="url(#c2a-ar3)"/>
+  <line x1="300" y1="95" x2="300" y2="137" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="300" y1="173" x2="300" y2="215" stroke="#243b53" stroke-width="2.5"/>
+  <text x="276" y="158" font-size="12.5" text-anchor="end" fill="#c0392b" font-weight="bold">h<tspan baseline-shift="sub" font-size="9">fe</tspan>·i<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <!-- rce -->
+  <line x1="360" y1="95" x2="360" y2="133" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="352" y="133" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="360" y1="173" x2="360" y2="215" stroke="#243b53" stroke-width="2.5"/>
+  <text x="376" y="122" font-size="12">r<tspan baseline-shift="sub" font-size="9">ce</tspan>=1/h<tspan baseline-shift="sub" font-size="9">oe</tspan></text>
+  <line x1="349" y1="142" x2="371" y2="164" stroke="#c0392b" stroke-width="2.5"/>
+  <line x1="371" y1="142" x2="349" y2="164" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="360" y="240" font-size="11.5" text-anchor="middle" fill="#c0392b">r<tspan baseline-shift="sub" font-size="9">ce</tspan>≈100kΩ ≫ R<tspan baseline-shift="sub" font-size="9">C</tspan> → 扔</text>
+  <circle cx="300" cy="95" r="3" fill="#243b53"/><circle cx="360" cy="95" r="3" fill="#243b53"/>
+  <circle cx="300" cy="215" r="3" fill="#243b53"/><circle cx="360" cy="215" r="3" fill="#243b53"/>
+  <circle cx="400" cy="95" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <circle cx="400" cy="215" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <line x1="400" y1="95" x2="400" y2="215" stroke="#243b53" stroke-width="0"/>
+  <text x="412" y="100" font-size="13">+</text>
+  <text x="412" y="219" font-size="13">−</text>
+  <text x="428" y="160" font-size="13">V<tspan baseline-shift="sub" font-size="9">ce</tspan></text>
+  <!-- 箭头 -->
+  <line x1="452" y1="158" x2="492" y2="158" stroke="#c0392b" stroke-width="2.5" marker-end="url(#c2a-ar3)"/>
+  <text x="472" y="145" font-size="11.5" text-anchor="middle" fill="#c0392b">扔两项</text>
+  <!-- 右：简化模型 -->
+  <text x="600" y="30" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">② 单向化小信号模型（手工用）</text>
+  <line x1="520" y1="95" x2="680" y2="95" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="526" y1="95" x2="546" y2="95" stroke="#c0392b" stroke-width="2" marker-end="url(#c2a-ar3)"/>
+  <text x="524" y="83" font-size="12.5" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <rect x="550" y="87" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="570" y="80" font-size="12.5" text-anchor="middle">h<tspan baseline-shift="sub" font-size="9">ie</tspan></text>
+  <line x1="520" y1="95" x2="520" y2="215" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="520" y1="215" x2="680" y2="215" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="640" cy="155" r="18" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="640" y1="144" x2="640" y2="167" stroke="#c0392b" stroke-width="2" marker-end="url(#c2a-ar3)"/>
+  <line x1="640" y1="95" x2="640" y2="137" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="640" y1="173" x2="640" y2="215" stroke="#243b53" stroke-width="2.5"/>
+  <text x="662" y="158" font-size="12.5" fill="#c0392b" font-weight="bold">β·i<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <circle cx="640" cy="95" r="3" fill="#243b53"/><circle cx="640" cy="215" r="3" fill="#243b53"/>
+  <circle cx="520" cy="95" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <circle cx="520" cy="215" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <circle cx="680" cy="95" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <circle cx="680" cy="215" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="600" y="250" font-size="11.5" text-anchor="middle" fill="#57606a">端口含义同左图：左＝b–e，右＝c–e</text>
+  <text x="60" y="300" font-size="13.5" fill="#243b53">扔掉两项后：v<tspan baseline-shift="sub" font-size="10">be</tspan> = h<tspan baseline-shift="sub" font-size="10">ie</tspan>·i<tspan baseline-shift="sub" font-size="10">b</tspan>（输入只看 h<tspan baseline-shift="sub" font-size="9">ie</tspan>）；i<tspan baseline-shift="sub" font-size="10">c</tspan> = β·i<tspan baseline-shift="sub" font-size="10">b</tspan>（输出只看受控源）→ 信号只从输入流向输出 = "单向化"</text>
+</svg>
+</div>
+<p><b>两刀近似的依据</b>（每刀都标依据）：① $h_{re}$ 是管子内部反馈，量级 $10^{-4}\sim10^{-3}$，$h_{re}v_{ce}$ 比 $h_{ie}i_b$ 小两个数量级以上 → 扔；② $r_{ce}=1/h_{oe}$ 是集电结反偏电阻，几十~几百 kΩ，而外电路 R<sub>C</sub> 只有 kΩ 量级，并联后几乎全被 R<sub>C</sub> 盖住 → 扔。剩下的模型<b>输入端一个电阻 $h_{ie}$、输出端一个受控电流源 $\beta i_b$，信号单向流动</b>——这就是手工分析用的"微变等效电路"。</p>
+<div class="formula-key"><span class="fname">h_ie 由 Q 点决定（推导）</span>发射结动态电阻：对 $i_E=I_S\mathrm{e}^{v_{BE}/V_T}$ 在 Q 点求导，$r_e=\dfrac{V_T}{I_{EQ}}=\dfrac{26\,\text{mV}}{I_{EQ}}$（室温）；基区体电阻 $r_{bb'}$（几十~几百 Ω）串联在内。从基极看，流过 $r_{bb'}$ 的是 $i_b$、流过 $r_e$ 的是 $i_e=(1+\beta)i_b$，折算：<br>$h_{ie}=r_{bb'}+(1+\beta)\,r_e=r_{bb'}+(1+\beta)\dfrac{26\,\text{mV}}{I_{EQ}}\approx r_{bb'}+\dfrac{\beta\cdot 26\,\text{mV}}{I_{CQ}}$<br>数量级：$I_{CQ}=1$mA、$\beta=100$、$r_{bb'}=200\,\Omega$ → $h_{ie}\approx 0.2+2.6\approx 2.8\,$kΩ。</div>
+<p class="note"><span class="tag">先静后动</span>$h_{ie}$、$r_e$ 全都由 $I_{CQ}$（Q 点）算出来——<b>动态分析的参数藏在静态分析的结果里</b>，所以分析顺序永远是"先静态、后动态"（bb2.3 p.9）。Q 点一变，模型参数跟着变：这也是 Q 点必须稳的第二重理由。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(4)</span>模型怎么用：中频等效电路 → A<sub>V</sub>/R<sub>i</sub>/R<sub>o</sub></h4>
+<p><b>四步流水线</b>：① 直流通路求 Q 点（第(2)节）；② 由 $I_{CQ}$ 算 $h_{ie}$（第(3)节公式）；③ 画<b>中频交流等效电路</b>——电容短路、直流电源对地、管子换成 $h_{ie}+\beta i_b$（$r_{ce}$ 不画）；④ 输入回路用 KVL、输出节点用 KCL，三个指标一次算完：</p>
+<div class="figwrap">
+<svg viewBox="0 0 700 300" width="660" role="img" aria-label="共射中频小信号等效电路">
+  <defs><marker id="c2a-ar4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <circle cx="70" cy="165" r="17" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="70" y="171" font-size="13" text-anchor="middle">~</text>
+  <text x="38" y="158" font-size="13.5" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+  <line x1="70" y1="182" x2="70" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="58" y1="199" x2="82" y2="199" stroke="#243b53" stroke-width="2"/>
+  <line x1="62" y1="204" x2="78" y2="204" stroke="#243b53" stroke-width="2"/>
+  <line x1="66" y1="209" x2="74" y2="209" stroke="#243b53" stroke-width="2"/>
+  <rect x="100" y="157" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="108" y="150" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">s</tspan></text>
+  <line x1="87" y1="165" x2="100" y2="165" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="140" y1="165" x2="230" y2="165" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="185" y1="165" x2="210" y2="165" stroke="#c0392b" stroke-width="2" marker-end="url(#c2a-ar4)"/>
+  <text x="186" y="150" font-size="12.5" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <circle cx="230" cy="165" r="3" fill="#243b53"/>
+  <!-- RB 上接交流地 -->
+  <line x1="230" y1="165" x2="230" y2="105" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="222" y="65" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="230" y1="65" x2="230" y2="56" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="218" y1="52" x2="242" y2="52" stroke="#243b53" stroke-width="2"/>
+  <line x1="222" y1="47" x2="238" y2="47" stroke="#243b53" stroke-width="2"/>
+  <line x1="226" y1="42" x2="234" y2="42" stroke="#243b53" stroke-width="2"/>
+  <text x="244" y="90" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+  <!-- hie -->
+  <line x1="230" y1="165" x2="310" y2="165" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="310" y1="165" x2="310" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="302" y="180" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="310" y1="220" x2="310" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <text x="326" y="205" font-size="12.5">h<tspan baseline-shift="sub" font-size="9">ie</tspan></text>
+  <!-- 底轨 -->
+  <line x1="230" y1="245" x2="560" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="383" y1="251" x2="407" y2="251" stroke="#243b53" stroke-width="2"/>
+  <line x1="387" y1="256" x2="403" y2="256" stroke="#243b53" stroke-width="2"/>
+  <line x1="391" y1="261" x2="399" y2="261" stroke="#243b53" stroke-width="2"/>
+  <!-- R'L 支路 -->
+  <line x1="450" y1="165" x2="450" y2="125" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="442" y="85" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="450" y1="85" x2="450" y2="58" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="438" y1="54" x2="462" y2="54" stroke="#243b53" stroke-width="2"/>
+  <line x1="442" y1="49" x2="458" y2="49" stroke="#243b53" stroke-width="2"/>
+  <line x1="446" y1="44" x2="454" y2="44" stroke="#243b53" stroke-width="2"/>
+  <text x="466" y="112" font-size="12">R′<tspan baseline-shift="sub" font-size="9">L</tspan>=R<tspan baseline-shift="sub" font-size="9">C</tspan>∥R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <!-- 受控源 -->
+  <line x1="450" y1="165" x2="450" y2="183" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="450" cy="200" r="17" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="450" y1="190" x2="450" y2="212" stroke="#c0392b" stroke-width="2" marker-end="url(#c2a-ar4)"/>
+  <line x1="450" y1="217" x2="450" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <text x="474" y="204" font-size="12.5" fill="#c0392b" font-weight="bold">β·I<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <circle cx="450" cy="165" r="3" fill="#243b53"/>
+  <!-- Vi 括弧 -->
+  <line x1="230" y1="172" x2="230" y2="245" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="214" y="170" font-size="12.5">+</text>
+  <text x="214" y="244" font-size="12.5">−</text>
+  <text x="186" y="212" font-size="13" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <!-- Vo 括弧 -->
+  <line x1="453" y1="165" x2="530" y2="165" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="530" cy="165" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <line x1="530" y1="165" x2="530" y2="245" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="540" y="160" font-size="12.5">+</text>
+  <text x="540" y="244" font-size="12.5">−</text>
+  <text x="548" y="210" font-size="13" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <text x="30" y="288" font-size="12.5" fill="#57606a">I<tspan baseline-shift="sub" font-size="9">b</tspan> 路径：V<tspan baseline-shift="sub" font-size="9">s</tspan> → R<tspan baseline-shift="sub" font-size="9">s</tspan> → b → h<tspan baseline-shift="sub" font-size="9">ie</tspan> → e；输出：βI<tspan baseline-shift="sub" font-size="9">b</tspan> 全部灌进 R′<tspan baseline-shift="sub" font-size="9">L</tspan>（方向 c→e，故 V<tspan baseline-shift="sub" font-size="9">o</tspan> 与 I<tspan baseline-shift="sub" font-size="9">b</tspan> 反相）</text>
+</svg>
+</div>
+<div class="formula-key"><span class="fname">共射中频指标（bb2.5 p.6–9）</span>$A_V=\dfrac{V_o}{V_i}=\dfrac{-\beta I_b\,R_C/\!/R_L}{I_b\,h_{ie}}=-\dfrac{\beta\,(R_C/\!/R_L)}{h_{ie}}$（<b>负号＝反相</b>，中频可达数十倍）<br>$A_i=\dfrac{I_o}{I_i}=-\dfrac{\beta\,R_C R_B}{(R_C+R_L)(R_B+h_{ie})}\qquad R_i=R_B/\!/h_{ie}\ (\text{k}\Omega\text{ 级，中})$<br>$R_o$：信号源置零（$V_s$ 短路 → $i_b=0$ → 受控源开路）后从输出端加压求流：$R_o=R_C/\!/r_{ce}\approx R_C$<br>$A_{Vs}=A_V\cdot\dfrac{R_i}{R_i+R_s}$（源内阻分掉一部分：$R_i$ 越小吃掉越多）</div>
+<p><b>发射极串了无旁路的 R<sub>e</sub> 时</b>（两道例题都考）：$R_e$ 上流的是 $i_e=(1+\beta)i_b$，从基极看进去阻值要折算 ×$(1+\beta)$：</p>
+<div class="formula-key"><span class="fname">含 R_e（串联电流负反馈 / 发射极退化）</span>$A_V=-\dfrac{\beta\,(R_C/\!/R_L)}{h_{ie}+(1+\beta)R_e}\qquad R_i'=h_{ie}+(1+\beta)R_e\ (\text{再与}R_B\text{并联})\qquad R_o\approx R_C\ (\text{不变})$<br>代价：增益变小；收益：增益分子分母都 ≈ β·(…)、对 β 几乎不敏感（<b>稳定</b>），$R_i$ 变大（减轻源内阻损耗）。</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(5)</span>检查失真：Q 点太高或太低会怎样</h4>
+<p>Q 点决定了"上下摆动的余地"。沿负载线看（bb2.2 p.9–10）：$v_{CE}$ 往下摆到 $V_{CES}=0.3$V 就被<b>饱和区</b>挡住，往上摆过 $V_{CC}$（$i_C\to 0$）就被<b>截止区</b>挡住——撞到哪个区，波形就在哪一侧被削平：</p>
+<div class="figwrap">
+<svg viewBox="0 0 700 340" width="660" role="img" aria-label="Q点偏高偏低与两种失真波形">
+  <defs><marker id="c2a-ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#57606a"/></marker></defs>
+  <g transform="translate(75,25)">
+    <line x1="0" y1="230" x2="285" y2="230" stroke="#243b53" stroke-width="2" marker-end="url(#c2a-ar5)"/>
+    <line x1="0" y1="230" x2="0" y2="15" stroke="#243b53" stroke-width="2" marker-end="url(#c2a-ar5)"/>
+    <text x="278" y="250" font-size="13">v<tspan baseline-shift="sub" font-size="9">CE</tspan></text>
+    <text x="-34" y="20" font-size="13">i<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+    <line x1="0" y1="40" x2="250" y2="230" stroke="#2b5d9e" stroke-width="2.5"/>
+    <text x="-10" y="45" font-size="11.5" text-anchor="end">V<tspan baseline-shift="sub" font-size="9">CC</tspan>/R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+    <text x="250" y="248" font-size="11.5" text-anchor="middle">V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+    <text x="192" y="132" font-size="12" fill="#2b5d9e">直流负载线</text>
+    <line x1="18" y1="230" x2="18" y2="95" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="24" y="102" font-size="12" fill="#c0392b">饱和区</text>
+    <line x1="60" y1="222" x2="280" y2="222" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="235" y="216" font-size="12" fill="#8b949e">截止区</text>
+    <circle cx="55" cy="82" r="4.5" fill="#c0392b"/>
+    <text x="66" y="76" font-size="12.5" fill="#c0392b" font-weight="bold">Q₁ 偏高→易饱和</text>
+    <circle cx="185" cy="181" r="4.5" fill="#2b5d9e"/>
+    <text x="95" y="208" font-size="12.5" fill="#2b5d9e" font-weight="bold">Q₂ 偏低→易截止</text>
+  </g>
+  <!-- 饱和失真波形 -->
+  <g transform="translate(400,15)">
+    <line x1="0" y1="90" x2="240" y2="90" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <path d="M10,90 Q25,55 40,90 L47,125 L63,125 Q77,55 100,90 L107,125 L123,125 Q137,55 160,90 L167,125 L183,125 Q197,55 220,90" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+    <line x1="0" y1="125" x2="240" y2="125" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="243" y="129" font-size="10.5" fill="#c0392b">V<tspan baseline-shift="sub" font-size="8">CES</tspan></text>
+    <text x="120" y="155" font-size="12.5" text-anchor="middle" fill="#c0392b" font-weight="bold">饱和失真：v<tspan baseline-shift="sub" font-size="9">CE</tspan> 底部被压缩</text>
+  </g>
+  <!-- 截止失真波形 -->
+  <g transform="translate(400,185)">
+    <line x1="0" y1="60" x2="240" y2="60" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <path d="M10,60 L17,28 L33,28 Q47,95 70,60 L77,28 L93,28 Q107,95 130,60 L137,28 L153,28 Q167,95 190,60 L197,28 L213,28" fill="none" stroke="#2b5d9e" stroke-width="2.5"/>
+    <line x1="0" y1="28" x2="240" y2="28" stroke="#2b5d9e" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="243" y="32" font-size="10.5" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="8">CC</tspan></text>
+    <text x="120" y="128" font-size="12.5" text-anchor="middle" fill="#2b5d9e" font-weight="bold">截止失真：v<tspan baseline-shift="sub" font-size="9">CE</tspan> 顶部被限幅</text>
+  </g>
+  <text x="45" y="330" font-size="12.5" fill="#57606a">v<tspan baseline-shift="sub" font-size="9">CE</tspan> = V<tspan baseline-shift="sub" font-size="9">CC</tspan> − i<tspan baseline-shift="sub" font-size="9">C</tspan> R<tspan baseline-shift="sub" font-size="9">C</tspan>：i<tspan baseline-shift="sub" font-size="9">C</tspan> 与 v<tspan baseline-shift="sub" font-size="9">CE</tspan> 反形——饱和时 i<tspan baseline-shift="sub" font-size="9">C</tspan> 顶部被削、v<tspan baseline-shift="sub" font-size="9">CE</tspan> 底部被削；截止时相反</text>
+</svg>
+</div>
+<div class="formula-key"><span class="fname">失真判据与动态范围</span>Q 偏高（$V_{CEQ}$ 小）→ 负摆撞饱和 → <b>饱和失真</b>（$i_C$ 顶部、$v_{CE}$ 底部压缩）；Q 偏低（$V_{CEQ}$ 大）→ 摆动中 $i_b\to 0$ 撞截止 → <b>截止失真</b>（$i_C$ 底部、$v_{CE}$ 顶部限幅）。<br>最大不失真输出（空载）：$V_{om}=\min\{V_{CC}-V_{CEQ},\ V_{CEQ}-V_{CES}\}$，故 $V_{CEQ}$ 最佳位置 $=\dfrac{V_{CC}+V_{CES}}{2}$（两侧余地相等）。带负载后沿<b>交流负载线</b>摆动，动态范围进一步缩小。</div>
+<div class="warn"><span class="tag">易错</span>共射是<b>反相</b>放大器：输入正半周 → $i_b\!\uparrow$ → $i_c\!\uparrow$ → $v_o$ 下降，所以<b>"输出负半周被削"对应饱和失真</b>（别一看削波就条件反射截止）；判完削哪半周，回到 Q 点调：增大 $R_B$ 或减小 $R_C$ → $I_{CQ}\downarrow$、$V_{CEQ}\uparrow$ → Q 远离饱和。PNP 管全部极性反号。最大不失真输出别忘了 $V_{CES}=0.3$V 这一项，且空载/带载要分清（带载用交流负载线算）。</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(6)</span>例题：整条流水线走两遍</h4>
+<p>两道都是"判状态 → 求 Q → 画等效电路 → 算增益"的完整链。注意：<b>第一题的 $R_e=200\,\Omega$ 无旁路</b>（增益必须用含 $R_e$ 的退化公式）；<b>第二题的 $R_E$ 也无旁路</b>，且偏置是 R₁+R₂ 跨接在 c–b 之间的负反馈偏置——交流下 C₂ 把中点接地，R₁ 并入输入端、R₂ 并到 R_C 上，别漏。</p>
+
+<div class="ex" id="ex-P1-二"><div class="ex-hd"><b>例（2014 秋 A 卷 · 计算）</b></div><div class="ex-bd"><div class="stem"><p>观察图示电路，已知晶体管 T 的参数 $\beta=100$，发射结导通电压 $V_{BE(on)}=0.7\text{V}$，饱和压降 $V_{CES}=0.3\text{V}$，$r_b=0\Omega$，$r_c'=\infty$，其它参数如图所示（$V_+=+5\text{V}$，$V_-=-5\text{V}$，$R_B=100\text{k}\Omega$，$R_e=200\Omega$，发射极另经 $R_E$ 与 $C_E$ 接 $-5\text{V}$）。测得电路中的静态电流 $I_{CQ}=0.25\text{mA}$，$V_{CEQ}=3\text{V}$。(1) 试判断晶体管工作状态，并计算电阻 $R_C$ 和 $R_E$；(2) 画出中频交流等效电路，分析该电路的中频电压增益 $A_V$。</p>
+<figure class="fig"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>处于放大状态；$R_C=11.8\text{k}\Omega$，$R_E=16\text{k}\Omega$；$h_{ie}=10.5\text{k}\Omega$，$A_V\approx-38.4$</div></details></div></div>
+<div class="figwrap">
+<svg viewBox="0 0 640 400" width="600" role="img" aria-label="例题P1-二电路重绘">
+  <defs><marker id="c2a-ar6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <circle cx="390" cy="40" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="400" y="45" font-size="13.5" fill="#2b5d9e" font-weight="bold">+5V</text>
+  <line x1="390" y1="44" x2="390" y2="75" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="382" y="75" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="404" y="100" font-size="13">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+  <line x1="390" y1="115" x2="390" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <!-- NPN -->
+  <line x1="340" y1="145" x2="340" y2="215" stroke="#243b53" stroke-width="3.5"/>
+  <text x="314" y="138" font-size="14" font-weight="bold">T</text>
+  <line x1="340" y1="157" x2="390" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="390" cy="130" r="3" fill="#243b53"/>
+  <line x1="390" y1="130" x2="480" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="485" cy="130" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="494" y="136" font-size="14" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <line x1="340" y1="203" x2="390" y2="235" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="381,229 392,236 382,241" fill="#243b53"/>
+  <line x1="390" y1="235" x2="390" y2="255" stroke="#243b53" stroke-width="2.5"/>
+  <!-- Re -->
+  <rect x="382" y="255" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="404" y="280" font-size="13">R<tspan baseline-shift="sub" font-size="9">e</tspan>=200Ω</text>
+  <line x1="390" y1="295" x2="390" y2="310" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="390" cy="310" r="3" fill="#243b53"/>
+  <!-- R_E 与 C2 并联 -->
+  <line x1="390" y1="310" x2="390" y2="318" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="382" y="318" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="404" y="343" font-size="13">R<tspan baseline-shift="sub" font-size="9">E</tspan></text>
+  <line x1="390" y1="358" x2="390" y2="375" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="390" y1="310" x2="470" y2="310" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="470" y1="310" x2="470" y2="325" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="455" y1="328" x2="485" y2="328" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="455" y1="338" x2="485" y2="338" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="470" y1="338" x2="470" y2="375" stroke="#243b53" stroke-width="2.5"/>
+  <text x="492" y="338" font-size="13">C<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="390" y1="375" x2="470" y2="375" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="475" cy="375" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="484" y="380" font-size="13.5" fill="#2b5d9e" font-weight="bold">−5V</text>
+  <!-- 基极：RB 到地 -->
+  <line x1="340" y1="180" x2="155" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="250" cy="180" r="3" fill="#243b53"/>
+  <line x1="250" y1="180" x2="250" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="242" y="195" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="250" y1="235" x2="250" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="238" y1="254" x2="262" y2="254" stroke="#243b53" stroke-width="2"/>
+  <line x1="242" y1="259" x2="258" y2="259" stroke="#243b53" stroke-width="2"/>
+  <line x1="246" y1="264" x2="254" y2="264" stroke="#243b53" stroke-width="2"/>
+  <text x="236" y="220" font-size="13" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">B</tspan>=100kΩ</text>
+  <!-- 输入 C1 -->
+  <circle cx="80" cy="180" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="56" y="172" font-size="14" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <line x1="84" y1="180" x2="143" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="143" y1="165" x2="143" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="155" y1="165" x2="155" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <text x="136" y="156" font-size="13">C<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <text x="30" y="394" font-size="12.5" fill="#57606a">R<tspan baseline-shift="sub" font-size="9">e</tspan>=200Ω 无旁路（交流仍在），R<tspan baseline-shift="sub" font-size="9">E</tspan> 被 C₂ 旁路（只管直流）→ 增益须用含 (1+β)R<tspan baseline-shift="sub" font-size="9">e</tspan> 的退化公式</text>
+</svg>
+</div>
+
+<div class="ex" id="ex-P6-二-2"><div class="ex-hd"><b>例（模拟卷 2 · 计算）</b></div><div class="ex-bd"><div class="stem"><p>在室温下观察图 2 所示放大电路，已知晶体管 T 的参数 $\beta=60$，$V_{BEon}=0.7\text{V}$，$r_b=200\Omega$，$r_{ce}$ 可忽略，且电容 $C_1$ 及 $C_2$ 不影响放大器的中频性能。图中 $V_{CC}=10\text{V}$，$R_C=4.7\text{k}\Omega$，$R_E=1.3\text{k}\Omega$，$R_1=68\text{k}\Omega$，$R_2=36\text{k}\Omega$，$R_s=1\text{k}\Omega$，输入为电压源 $V_s$，输出为 $V_o$。试：（1）分析晶体管 T 的静态工作点 $I_C$ 及 $V_{CE}$；（2）画出中频交流等效电路；（3）计算中频源电压增益 $A_{Vs}$。</p>
+<figure class="fig"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>(1) $I_B\approx19.8\,\mu\text{A}$，$I_C\approx1.19\,\text{mA}$，$V_{CE}\approx2.88\,\text{V}$；(2) 中频交流等效电路：$V_s$—$R_s$—基极，$r_{be}$ 接 b-e，受控源 $\beta\dot I_b$ 由 c 到 e，$R_C$（并联负载）在 c-e 间，$R_E$ 未被旁路；(3) $r_{be}\approx1.54\,\text{k}\Omega$，$A_v\approx-3.09$，$R_i\approx36.7\,\text{k}\Omega$，$A_{Vs}\approx-3.00$</div><div style="color:#8a6d3b;font-size:13.5px;margin-top:6px;">注：原卷图 2 为集电极-基极去耦负反馈偏置（R1=68kΩ、R2=36kΩ 中点经 C2 接地），全部手写结果（19.8μA、2.88V、-3.09、36.7kΩ）与电路图严格自洽。</div></details></div></div>
+<div class="figwrap">
+<svg viewBox="0 0 640 382" width="600" role="img" aria-label="例题P6-二-2电路重绘">
+  <circle cx="500" cy="40" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="510" y="45" font-size="13.5" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">CC</tspan>=10V</text>
+  <line x1="500" y1="44" x2="500" y2="70" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="492" y="70" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="512" y="95" font-size="13">R<tspan baseline-shift="sub" font-size="9">C</tspan>=4.7kΩ</text>
+  <line x1="500" y1="110" x2="500" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="500" cy="110" r="3" fill="#243b53"/>
+  <circle cx="500" cy="140" r="3" fill="#243b53"/>
+  <line x1="500" y1="140" x2="585" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="590" cy="140" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="556" y="128" font-size="14" fill="#c0392b" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <!-- NPN -->
+  <line x1="450" y1="125" x2="450" y2="195" stroke="#243b53" stroke-width="3.5"/>
+  <text x="424" y="192" font-size="14" font-weight="bold">T</text>
+  <line x1="450" y1="137" x2="500" y2="110" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="450" y1="183" x2="500" y2="215" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="491,209 502,216 492,221" fill="#243b53"/>
+  <line x1="500" y1="215" x2="500" y2="230" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="492" y="230" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="512" y="255" font-size="13">R<tspan baseline-shift="sub" font-size="9">E</tspan>=1.3kΩ</text>
+  <line x1="500" y1="270" x2="500" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="488" y1="304" x2="512" y2="304" stroke="#243b53" stroke-width="2"/>
+  <line x1="492" y1="309" x2="508" y2="309" stroke="#243b53" stroke-width="2"/>
+  <line x1="496" y1="314" x2="504" y2="314" stroke="#243b53" stroke-width="2"/>
+  <!-- 基极与反馈网络 -->
+  <line x1="320" y1="160" x2="450" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="350" cy="160" r="3" fill="#243b53"/>
+  <line x1="350" y1="160" x2="314" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="270" y="152" width="44" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="270" y="144" font-size="13">R<tspan baseline-shift="sub" font-size="9">1</tspan>=68kΩ</text>
+  <line x1="270" y1="160" x2="240" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="240" cy="160" r="3" fill="#243b53"/>
+  <line x1="240" y1="160" x2="240" y2="110" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="240" y1="110" x2="284" y2="110" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="284" y="102" width="44" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="284" y="94" font-size="13">R<tspan baseline-shift="sub" font-size="9">2</tspan>=36kΩ</text>
+  <line x1="328" y1="110" x2="500" y2="110" stroke="#243b53" stroke-width="2.5"/>
+  <!-- C2 中点到地 -->
+  <line x1="240" y1="160" x2="240" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="225" y1="198" x2="255" y2="198" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="225" y1="208" x2="255" y2="208" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="240" y1="208" x2="240" y2="228" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="228" y1="232" x2="252" y2="232" stroke="#243b53" stroke-width="2"/>
+  <line x1="232" y1="237" x2="248" y2="237" stroke="#243b53" stroke-width="2"/>
+  <line x1="236" y1="242" x2="244" y2="242" stroke="#243b53" stroke-width="2"/>
+  <text x="262" y="207" font-size="13">C<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <!-- 输入 -->
+  <circle cx="70" cy="260" r="16" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="70" y="266" font-size="13" text-anchor="middle">~</text>
+  <text x="40" y="252" font-size="13.5" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+  <line x1="70" y1="276" x2="70" y2="288" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="58" y1="292" x2="82" y2="292" stroke="#243b53" stroke-width="2"/>
+  <line x1="62" y1="297" x2="78" y2="297" stroke="#243b53" stroke-width="2"/>
+  <line x1="66" y1="302" x2="74" y2="302" stroke="#243b53" stroke-width="2"/>
+  <rect x="100" y="252" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="100" y="244" font-size="13">R<tspan baseline-shift="sub" font-size="9">s</tspan>=1kΩ</text>
+  <line x1="86" y1="260" x2="100" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="140" y1="260" x2="203" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="203" y1="245" x2="203" y2="275" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="215" y1="245" x2="215" y2="275" stroke="#243b53" stroke-width="2.5"/>
+  <text x="196" y="236" font-size="13">C<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <line x1="215" y1="260" x2="320" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="320" y1="260" x2="320" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <text x="30" y="345" font-size="12.5" fill="#57606a">直流：C₂ 开路，R₁+R₂ 串联跨在 c–b 间（负反馈偏置）；</text>
+  <text x="30" y="365" font-size="12.5" fill="#57606a">交流：C₂ 把中点接地 → R₁ 并入输入端、R₂ 并到 R<tspan baseline-shift="sub" font-size="9">C</tspan> 上</text>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-kp5.html" title="章末速查 · 填空结论">← 上一知识点</a><a class="pager-home" href="ch2.html">第二章 目录</a><a href="card-c2b.html" title="三种组态：同一只管子的三种接法">下一知识点 →</a></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

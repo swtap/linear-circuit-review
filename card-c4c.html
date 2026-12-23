@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 3 个知识点 · 共射放大器的 fL/fH 与增益带宽积：电容定上下沿 · 第四章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch4" data-card="c4c">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="c4c" aria-pressed="false" aria-label="收藏：共射放大器的 fL/fH 与增益带宽积：电容定上下沿" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch4.html">第四章 放大电路的频率响应</a></div><div class="pos">第四章 · 第 3 / 3 个知识点</div></div></div>
+<div class="kp" id="c4c">
+<h3>共射放大器的 f<sub>L</sub>/f<sub>H</sub> 与增益带宽积：电容定上下沿</h3>
+<p class="lead"><b>一句话：低频看"大电容串在信号通路上，谁最靠近中频谁说了算"；高频看"结电容被 Miller 放大后挂在输入节点，谁的 R′·C<sub>π</sub>′ 最大谁说了算"。</b>共射放大器的通带是一块"平顶"：中频增益 $A_M$ 不受电容影响；两端各被一组电容削掉——C<sub>1</sub>、C<sub>2</sub>、C<sub>E</sub> 依次在低频打开通道，C<sub>π</sub>、C<sub>μ</sub> 在高频把信号分流。本卡把"每个电容各看多大等效电阻 → 时间常数 → 主拐点 → 合成"这条流水线走通，最后落到 $GBW=|A_M|f_H$ 的取舍。<b>记号</b>：本卡 $f$ 为 Hz、$\omega=2\pi f$ 为 rad/s，课件公式多用 $\omega$。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>它是什么：一条带通曲线，三个大电容管下沿、两个小电容管上沿</h4>
+<div class="figwrap">
+<svg viewBox="0 0 720 350" width="690" role="img" aria-label="共射放大电路中的C1、C2、CE与三段频率响应">
+  <defs><marker id="c4c-ar1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- 电源轨 -->
+  <line x1="110" y1="45" x2="330" y2="45" stroke="#243b53" stroke-width="2.5"/>
+  <text x="337" y="50" font-size="13.5" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">CC</tspan></text>
+  <!-- 信号源与 Rs -->
+  <circle cx="45" cy="215" r="16" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="45" y="221" font-size="13" text-anchor="middle">~</text>
+  <text x="30" y="190" font-size="13.5" fill="#2b5d9e" font-weight="bold" text-anchor="end">V<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+  <line x1="45" y1="231" x2="45" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="45" y1="199" x2="45" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="55" y="182" width="44" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="45" y1="190" x2="55" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <text x="77" y="174" font-size="12.5" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">s</tspan></text>
+  <!-- C1 -->
+  <line x1="99" y1="190" x2="120" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="120" y1="175" x2="120" y2="205" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="132" y1="175" x2="132" y2="205" stroke="#243b53" stroke-width="2.5"/>
+  <text x="126" y="167" font-size="13" text-anchor="middle">C<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <line x1="132" y1="190" x2="175" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <!-- 基极节点 b、RB -->
+  <circle cx="175" cy="190" r="3" fill="#243b53"/>
+  <text x="168" y="214" font-size="12" fill="#2b5d9e" text-anchor="end">b</text>
+  <line x1="175" y1="190" x2="175" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="167" y="100" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="175" y1="100" x2="175" y2="45" stroke="#243b53" stroke-width="2.5"/>
+  <text x="160" y="126" font-size="13" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+  <!-- 三极管 -->
+  <line x1="185" y1="160" x2="185" y2="220" stroke="#243b53" stroke-width="3.5"/>
+  <text x="205" y="143" font-size="14" font-weight="bold">T</text>
+  <line x1="175" y1="190" x2="185" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="185" y1="177" x2="235" y2="147" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="185" y1="203" x2="235" y2="233" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="226,226 237,232 227,238" fill="#243b53"/>
+  <!-- 集电极与 RC -->
+  <line x1="235" y1="147" x2="240" y2="147" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="240" cy="147" r="3" fill="#243b53"/>
+  <text x="249" y="164" font-size="12" fill="#2b5d9e">c</text>
+  <line x1="240" y1="147" x2="240" y2="127" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="232" y="87" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="240" y1="87" x2="240" y2="45" stroke="#243b53" stroke-width="2.5"/>
+  <text x="228" y="112" font-size="13" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+  <!-- 发射极、RE、CE -->
+  <line x1="235" y1="233" x2="240" y2="243" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="240" cy="243" r="3" fill="#243b53"/>
+  <text x="250" y="238" font-size="12" fill="#2b5d9e">e</text>
+  <line x1="240" y1="243" x2="240" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="232" y="250" width="16" height="34" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="240" y1="284" x2="240" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="224" y="273" font-size="13" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">E</tspan></text>
+  <line x1="240" y1="243" x2="300" y2="243" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="300" y1="243" x2="300" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="286" y1="260" x2="314" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="286" y1="270" x2="314" y2="270" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="300" y1="270" x2="300" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="322" y="268" font-size="13">C<tspan baseline-shift="sub" font-size="9">E</tspan></text>
+  <!-- C2 与 RL -->
+  <line x1="240" y1="147" x2="300" y2="147" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="300" y1="132" x2="300" y2="162" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="312" y1="132" x2="312" y2="162" stroke="#243b53" stroke-width="2.5"/>
+  <text x="306" y="124" font-size="13" text-anchor="middle">C<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="312" y1="147" x2="350" y2="147" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="350" cy="147" r="3" fill="#243b53"/>
+  <line x1="350" y1="147" x2="350" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="342" y="160" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="350" y1="200" x2="350" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="360" y="188" font-size="13">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <line x1="350" y1="147" x2="368" y2="147" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="372" cy="147" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="381" y="153" font-size="14" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <!-- 电流方向 -->
+  <line x1="150" y1="190" x2="168" y2="190" stroke="#c0392b" stroke-width="2" marker-end="url(#c4c-ar1)"/>
+  <text x="158" y="180" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <line x1="252" y1="96" x2="252" y2="122" stroke="#c0392b" stroke-width="2" marker-end="url(#c4c-ar1)"/>
+  <text x="258" y="112" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">c</tspan></text>
+  <!-- 地 -->
+  <line x1="20" y1="300" x2="350" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="230" y1="306" x2="250" y2="306" stroke="#243b53" stroke-width="2"/>
+  <line x1="234" y1="311" x2="246" y2="311" stroke="#243b53" stroke-width="2"/>
+  <line x1="238" y1="316" x2="242" y2="316" stroke="#243b53" stroke-width="2"/>
+  <text x="20" y="340" font-size="12.5" fill="#57606a">μF 级大电容 C<tspan baseline-shift="sub" font-size="9">1</tspan>、C<tspan baseline-shift="sub" font-size="9">2</tspan>、C<tspan baseline-shift="sub" font-size="9">E</tspan> 决定下沿；pF 级结电容 C<tspan baseline-shift="sub" font-size="9">π</tspan>、C<tspan baseline-shift="sub" font-size="9">μ</tspan> 决定上沿</text>
+  <!-- 右：Bode 三段 -->
+  <text x="562" y="88" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">|A<tspan baseline-shift="sub" font-size="9">V</tspan>|–f 三段</text>
+  <line x1="430" y1="255" x2="430" y2="100" stroke="#243b53" stroke-width="2"/>
+  <line x1="430" y1="255" x2="700" y2="255" stroke="#243b53" stroke-width="2"/>
+  <text x="424" y="112" font-size="12.5" text-anchor="end">|A<tspan baseline-shift="sub" font-size="9">V</tspan>|</text>
+  <text x="700" y="272" font-size="12.5" text-anchor="end">lg f</text>
+  <line x1="430" y1="163" x2="700" y2="163" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="700" y="158" font-size="11.5" text-anchor="end" fill="#8b949e">−3 dB</text>
+  <polyline points="436,248 452,170 468,143 478,140 638,140 651,146 662,163 678,190 692,248" fill="none" stroke="#2b5d9e" stroke-width="2.6"/>
+  <circle cx="452" cy="163" r="4" fill="#c0392b"/>
+  <circle cx="662" cy="163" r="4" fill="#c0392b"/>
+  <line x1="452" y1="163" x2="452" y2="255" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="662" y1="163" x2="662" y2="255" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="452" y="272" font-size="12.5" text-anchor="middle" fill="#c0392b" font-weight="bold">f<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <text x="662" y="272" font-size="12.5" text-anchor="middle" fill="#c0392b" font-weight="bold">f<tspan baseline-shift="sub" font-size="9">H</tspan></text>
+  <text x="560" y="135" font-size="12" text-anchor="middle" fill="#2b5d9e">A<tspan baseline-shift="sub" font-size="9">M</tspan></text>
+  <text x="432" y="296" font-size="11.5" fill="#57606a">低频端</text>
+  <text x="556" y="296" font-size="11.5" text-anchor="middle" fill="#57606a">中频通带</text>
+  <text x="698" y="296" font-size="11.5" text-anchor="end" fill="#57606a">高频端</text>
+</svg>
+</div>
+<p><b>三个频段怎么切</b>（bb4.2 p.2–3）：放大器的增益函数 $A_V(\mathrm j\omega)=V_o/V_i$ 在 $f_L$、$f_H$ 处各掉 3 dB，即 $|A_V(\mathrm j2\pi f_L)|=|A_V(\mathrm j2\pi f_H)|=|A_M|/\sqrt2$。</p>
+<div class="formula-key"><span class="fname">三段近似 / 通带指标</span>
+中频段：C<sub>1</sub>、C<sub>2</sub>、C<sub>E</sub> 视为<b>短路</b>，C<sub>π</sub>、C<sub>μ</sub> 视为<b>开路</b> → 只算 $A_M$（本卡沿用 h 参数：$A_M=-\beta(R_C/\!/R_L)/h_{ie}$）。<br>
+低频段：C<sub>π</sub>、C<sub>μ</sub> 仍开路，C<sub>1</sub>、C<sub>2</sub>、C<sub>E</sub> 保留 → 求 $f_L$。&nbsp;&nbsp;高频段：C<sub>1</sub>、C<sub>2</sub>、C<sub>E</sub> 短路，C<sub>π</sub>、C<sub>μ</sub> 保留 → 求 $f_H$。<br>
+通带宽度 $B=f_H-f_L$；$f_H\gg f_L$ 时 $B\approx f_H$。课件用 $\omega_L$、$\omega_h$，换 Hz 除以 $2\pi$。
+</div>
+<p class="note"><span class="tag">为什么能"拆开算"</span>μF 级的耦合/旁路电容与 pF 级的结电容差了 $10^6$ 量级：低频段里结电容小到开路，高频段里耦合/旁路电容已经近似短路。所以一个三阶网络被拆成"低频三个一阶因子 + 高频两个一阶因子"，每个电容只跟它看到的<b>一个</b>等效电阻组成 RC（bb4.4 p.2 的"依次单独考察，再综合比较"）。这正是本卡全部推导的出发点。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>低频：让 C<sub>1</sub>、C<sub>2</sub>、C<sub>E</sub> 逐个单独上场，各自只看见一个电阻</h4>
+<p><b>先建低频模型</b>：C<sub>π</sub>、C<sub>μ</sub> 开路；把管子换成不含结电容的 h 参数模型（输入 $h_{ie}$、输出受控源 $\beta i_b$，$r_{ce}$ 忽略）；C<sub>1</sub>、C<sub>2</sub>、C<sub>E</sub> 保留。信号源置零求"电容看到的电阻"时，电压源 $V_s$ 短路、直流电源 $V_{CC}$ 对地，于是 $R_s$ 与 $R_B$ 都接地（bb4.2 p.5）。<b>规则</b>：单独看第 $i$ 个电容时，其余电容短路；把信号源置零，从该电容两端看进去的电阻记为 $R_i$，则 $\tau_i=R_iC_i$、$f_{li}=1/(2\pi R_iC_i)$（课件写 $\omega_{li}=1/(R_iC_i)$）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 760 350" width="715" role="img" aria-label="共射放大电路低频等效：C1、C2、CE各看到的等效电阻">
+  <defs><marker id="c4c-ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- 交流地：RB 上端 -->
+  <line x1="165" y1="115" x2="165" y2="70" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="152" y1="68" x2="178" y2="68" stroke="#243b53" stroke-width="2"/>
+  <line x1="156" y1="63" x2="174" y2="63" stroke="#243b53" stroke-width="2"/>
+  <line x1="160" y1="58" x2="170" y2="58" stroke="#243b53" stroke-width="2"/>
+  <line x1="165" y1="173" x2="165" y2="115" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="157" y="75" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="148" y="100" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+  <!-- 源、Rs、C1 -->
+  <circle cx="40" cy="205" r="16" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="40" y="211" font-size="13" text-anchor="middle">~</text>
+  <text x="28" y="182" font-size="13" fill="#2b5d9e" font-weight="bold" text-anchor="end">V<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+  <line x1="40" y1="221" x2="40" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="40" y1="189" x2="40" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="50" y="177" width="42" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="40" y1="185" x2="50" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <text x="71" y="170" font-size="12.5" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">s</tspan></text>
+  <line x1="92" y1="185" x2="112" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="112" y1="170" x2="112" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="124" y1="170" x2="124" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <text x="118" y="162" font-size="13" text-anchor="middle">C<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <line x1="124" y1="185" x2="165" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="165" cy="185" r="3" fill="#243b53"/>
+  <text x="172" y="180" font-size="12" fill="#2b5d9e">b</text>
+  <!-- hie -->
+  <line x1="165" y1="188" x2="165" y2="198" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="157" y="198" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="165" y1="228" x2="165" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <text x="176" y="218" font-size="12.5">h<tspan baseline-shift="sub" font-size="9">ie</tspan></text>
+  <!-- 发射极轨 -->
+  <line x1="165" y1="240" x2="380" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="165" cy="240" r="3" fill="#243b53"/>
+  <text x="174" y="232" font-size="12" fill="#2b5d9e">e</text>
+  <!-- RE -->
+  <line x1="240" y1="240" x2="240" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="232" y="250" width="16" height="32" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="240" y1="282" x2="240" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="262" y="272" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">E</tspan></text>
+  <!-- CE -->
+  <line x1="315" y1="240" x2="315" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="300" y1="260" x2="330" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="300" y1="270" x2="330" y2="270" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="315" y1="270" x2="315" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="336" y="268" font-size="12.5">C<tspan baseline-shift="sub" font-size="9">E</tspan></text>
+  <!-- 受控源 βib -->
+  <line x1="380" y1="185" x2="380" y2="196" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="380" cy="213" r="17" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="380" y1="203" x2="380" y2="225" stroke="#c0392b" stroke-width="2" marker-end="url(#c4c-ar2)"/>
+  <line x1="380" y1="230" x2="380" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <text x="402" y="218" font-size="12.5" fill="#c0392b" font-weight="bold">βi<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <circle cx="380" cy="185" r="3" fill="#243b53"/>
+  <text x="386" y="178" font-size="12" fill="#2b5d9e">c</text>
+  <!-- RC 到交流地 -->
+  <line x1="380" y1="185" x2="380" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="372" y="130" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="380" y1="130" x2="380" y2="70" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="367" y1="68" x2="393" y2="68" stroke="#243b53" stroke-width="2"/>
+  <line x1="371" y1="63" x2="389" y2="63" stroke="#243b53" stroke-width="2"/>
+  <line x1="375" y1="58" x2="385" y2="58" stroke="#243b53" stroke-width="2"/>
+  <text x="392" y="155" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+  <!-- C2 与 RL -->
+  <line x1="380" y1="185" x2="455" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="455" y1="170" x2="455" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="467" y1="170" x2="467" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <text x="461" y="162" font-size="13" text-anchor="middle">C<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="467" y1="185" x2="500" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="500" cy="185" r="3" fill="#243b53"/>
+  <line x1="500" y1="185" x2="500" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="492" y="195" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="500" y1="235" x2="500" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="512" y="218" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <line x1="500" y1="185" x2="520" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="524" cy="185" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="533" y="191" font-size="14" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <!-- 电流方向 -->
+  <line x1="135" y1="185" x2="153" y2="185" stroke="#c0392b" stroke-width="2" marker-end="url(#c4c-ar2)"/>
+  <text x="144" y="176" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <!-- 地 -->
+  <line x1="20" y1="300" x2="540" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="230" y1="306" x2="250" y2="306" stroke="#243b53" stroke-width="2"/>
+  <line x1="234" y1="311" x2="246" y2="311" stroke="#243b53" stroke-width="2"/>
+  <line x1="238" y1="316" x2="242" y2="316" stroke="#243b53" stroke-width="2"/>
+  <text x="20" y="336" font-size="12" fill="#57606a">保留 C<tspan baseline-shift="sub" font-size="9">1</tspan>、C<tspan baseline-shift="sub" font-size="9">2</tspan>、C<tspan baseline-shift="sub" font-size="9">E</tspan>；C<tspan baseline-shift="sub" font-size="9">π</tspan>、C<tspan baseline-shift="sub" font-size="9">μ</tspan> 开路、r<tspan baseline-shift="sub" font-size="9">ce</tspan> 忽略（bb4.2 p.5）</text>
+  <!-- 右侧图例 -->
+  <text x="668" y="82" font-size="13.5" text-anchor="middle" font-weight="bold" fill="#243b53">每个电容各看多大电阻</text>
+  <text x="575" y="128" font-size="12.5" fill="#2b5d9e">R<tspan baseline-shift="sub" font-size="9">1</tspan> = R<tspan baseline-shift="sub" font-size="9">s</tspan> + R<tspan baseline-shift="sub" font-size="9">i</tspan>，R<tspan baseline-shift="sub" font-size="9">i</tspan> = R<tspan baseline-shift="sub" font-size="9">B</tspan>∥h<tspan baseline-shift="sub" font-size="9">ie</tspan></text>
+  <text x="575" y="162" font-size="12.5" fill="#2b5d9e">R<tspan baseline-shift="sub" font-size="9">2</tspan> = R<tspan baseline-shift="sub" font-size="9">o</tspan> + R<tspan baseline-shift="sub" font-size="9">L</tspan> ≈ R<tspan baseline-shift="sub" font-size="9">C</tspan> + R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <text x="575" y="196" font-size="12.5" fill="#2b5d9e">R<tspan baseline-shift="sub" font-size="9">3</tspan> = R<tspan baseline-shift="sub" font-size="9">E</tspan>∥[(h<tspan baseline-shift="sub" font-size="9">ie</tspan>+R<tspan baseline-shift="sub" font-size="9">s</tspan>′)/(1+β)]</text>
+  <text x="575" y="232" font-size="11.5" fill="#57606a">R<tspan baseline-shift="sub" font-size="8.5">s</tspan>′ = R<tspan baseline-shift="sub" font-size="8.5">s</tspan>∥R<tspan baseline-shift="sub" font-size="8.5">B</tspan>（信号源置零）</text>
+  <text x="575" y="258" font-size="11.5" fill="#57606a">f<tspan baseline-shift="sub" font-size="8.5">l</tspan><tspan baseline-shift="sub" font-size="8.5">i</tspan> = 1/(2π R<tspan baseline-shift="sub" font-size="8.5">i</tspan>C<tspan baseline-shift="sub" font-size="8.5">i</tspan>)</text>
+</svg>
+</div>
+<div class="formula-key"><span class="fname">三个电容各自的时间常数（单独考察 → 其余电容短路）</span>
+<b>C<sub>1</sub>（输入耦合）</b>：$R_1=R_s+R_i=R_s+(R_B/\!/h_{ie})$ → $\tau_1=R_1C_1$，$f_{l1}=\dfrac{1}{2\pi C_1(R_s+R_B/\!/h_{ie})}$。<br>
+<b>C<sub>2</sub>（输出耦合）</b>：受控电流源是理想电流源（内阻 $\infty$），$C_2$ 向左看 $R_C$、向右看 $R_L$，二者串联 → $R_2=R_o+R_L\approx R_C+R_L$，$f_{l2}=\dfrac{1}{2\pi C_2(R_C+R_L)}$（bb4.4 p.4）。<br>
+<b>C<sub>E</sub>（射极旁路）</b>：$R_3=R_E/\!/\dfrac{h_{ie}+R_s'}{1+\beta}\approx R_E/\!/\dfrac{h_{ie}+R_s/\!/R_B}{1+\beta}$，$f_{l3}=\dfrac{1}{2\pi R_3C_E}$（bb4.4 p.5；课件把 $V_i$ 取在基极，$R_s$、$R_B$ 不计入，相应项只剩 $h_{ie}$）。<br>
+其中 $R_B=R_{B1}/\!/R_{B2}$（分压偏置时）；$r_{ce}$ 忽略，$R_o\approx R_C$。
+</div>
+<p><b>C<sub>1</sub> 为什么不是只看 $h_{ie}$？</b>用源电压 $V_s$ 作输入时，$C_1$ 串在源内阻与放大级输入之间，回路总电阻是"源内阻 + 放大级输入电阻"$=R_s+(R_B/\!/h_{ie})$。课件 bb4.4 p.3 把 $V_i$ 取在 $R_s$ <b>之后</b>（$C_1$ 之前），又用了 $R_B\gg h_{ie}$，于是 $R_i\approx h_{ie}$、$\omega_{l1}\approx1/(h_{ie}C_1)$——<b>两者不矛盾，只是参考端口不同</b>：算源电压增益就把 $R_s$ 加进去，只算放大器输入到输出就不加。</p>
+<p><b>C<sub>E</sub> 为什么是"$r_e$ 折算"？</b>从发射极看进去，基极一侧的电阻（$h_{ie}+R_s'=r_{bb'}+(1+\beta)r_e+R_s'$）里流的是 $i_b$，而发射极里流的是 $i_e=(1+\beta)i_b$——<b>电流大 $(1+\beta)$ 倍，折算回发射极的电阻就小 $(1+\beta)$ 倍</b>：$(h_{ie}+R_s')/(1+\beta)\approx r_e+(r_{bb'}+R_s')/(1+\beta)$，量级只有几十 Ω。它再与 $R_E$ 并联，就是 $C_E$ 看到的 $R_3$（bb4.4 p.5）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 720 350" width="690" role="img" aria-label="射极旁路电容CE看到的等效电阻：基极侧电阻折算到发射极">
+  <defs><marker id="c4c-ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- 面板 A -->
+  <text x="180" y="26" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">① 实际电路：从 e 看进去</text>
+  <line x1="167" y1="48" x2="193" y2="48" stroke="#243b53" stroke-width="2"/>
+  <line x1="171" y1="43" x2="189" y2="43" stroke="#243b53" stroke-width="2"/>
+  <line x1="175" y1="38" x2="185" y2="38" stroke="#243b53" stroke-width="2"/>
+  <line x1="180" y1="48" x2="180" y2="70" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="172" y="70" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="180" y1="106" x2="180" y2="118" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="180" cy="118" r="3" fill="#243b53"/>
+  <rect x="172" y="122" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="180" y1="158" x2="180" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="180" cy="200" r="3" fill="#243b53"/>
+  <text x="188" y="218" font-size="12" fill="#2b5d9e">e</text>
+  <text x="160" y="94" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">s</tspan>′</text>
+  <text x="160" y="146" font-size="12.5" text-anchor="end">h<tspan baseline-shift="sub" font-size="9">ie</tspan></text>
+  <text x="146" y="72" font-size="11.5" text-anchor="end" fill="#57606a">b</text>
+  <!-- 分叉：RE、CE -->
+  <line x1="100" y1="200" x2="265" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="100" y1="200" x2="100" y2="212" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="92" y="212" width="16" height="34" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="100" y1="246" x2="100" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <text x="76" y="234" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">E</tspan></text>
+  <line x1="265" y1="200" x2="265" y2="222" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="250" y1="222" x2="280" y2="222" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="250" y1="232" x2="280" y2="232" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="265" y1="232" x2="265" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <text x="287" y="230" font-size="12.5">C<tspan baseline-shift="sub" font-size="9">E</tspan></text>
+  <!-- i_b 与 i_e -->
+  <line x1="196" y1="192" x2="196" y2="166" stroke="#c0392b" stroke-width="2" marker-end="url(#c4c-ar3)"/>
+  <text x="204" y="170" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <line x1="238" y1="200" x2="202" y2="200" stroke="#c0392b" stroke-width="2" marker-end="url(#c4c-ar3)"/>
+  <text x="218" y="192" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">e</tspan></text>
+  <!-- 地 A -->
+  <line x1="30" y1="280" x2="330" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="170" y1="286" x2="190" y2="286" stroke="#243b53" stroke-width="2"/>
+  <line x1="174" y1="291" x2="186" y2="291" stroke="#243b53" stroke-width="2"/>
+  <line x1="178" y1="296" x2="182" y2="296" stroke="#243b53" stroke-width="2"/>
+  <text x="180" y="322" font-size="13" text-anchor="middle" fill="#2b5d9e" font-weight="bold">R<tspan baseline-shift="sub" font-size="9">ref</tspan> = (h<tspan baseline-shift="sub" font-size="9">ie</tspan> + R<tspan baseline-shift="sub" font-size="9">s</tspan>′)/(1 + β)</text>
+  <!-- 中间箭头 -->
+  <line x1="345" y1="160" x2="415" y2="160" stroke="#c0392b" stroke-width="2.5" marker-end="url(#c4c-ar3)"/>
+  <text x="380" y="148" font-size="12" text-anchor="middle" fill="#c0392b">÷(1+β)</text>
+  <!-- 面板 B -->
+  <text x="560" y="26" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">② 折算到发射极的等效</text>
+  <line x1="470" y1="100" x2="660" y2="100" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="560" cy="100" r="3" fill="#243b53"/>
+  <text x="570" y="92" font-size="12" fill="#2b5d9e">e</text>
+  <!-- RE -->
+  <line x1="470" y1="100" x2="470" y2="138" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="462" y="138" width="16" height="38" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="470" y1="176" x2="470" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <text x="450" y="162" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">E</tspan></text>
+  <!-- Rref -->
+  <line x1="560" y1="100" x2="560" y2="138" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="552" y="138" width="16" height="38" fill="#fff" stroke="#243b53" stroke-width="2" stroke-dasharray="5 3"/>
+  <line x1="560" y1="176" x2="560" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <text x="540" y="162" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">ref</tspan></text>
+  <!-- CE -->
+  <line x1="660" y1="100" x2="660" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="645" y1="150" x2="675" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="645" y1="160" x2="675" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="660" y1="160" x2="660" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <text x="682" y="158" font-size="12.5">C<tspan baseline-shift="sub" font-size="9">E</tspan></text>
+  <!-- 地 B -->
+  <line x1="430" y1="280" x2="700" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="540" y1="286" x2="560" y2="286" stroke="#243b53" stroke-width="2"/>
+  <line x1="544" y1="291" x2="556" y2="291" stroke="#243b53" stroke-width="2"/>
+  <line x1="548" y1="296" x2="552" y2="296" stroke="#243b53" stroke-width="2"/>
+  <text x="560" y="322" font-size="13" text-anchor="middle" fill="#2b5d9e" font-weight="bold">R<tspan baseline-shift="sub" font-size="9">3</tspan> = R<tspan baseline-shift="sub" font-size="9">E</tspan> ∥ R<tspan baseline-shift="sub" font-size="9">ref</tspan>，  ω<tspan baseline-shift="sub" font-size="9">l3</tspan> = 1/(R<tspan baseline-shift="sub" font-size="9">3</tspan>C<tspan baseline-shift="sub" font-size="9">E</tspan>)</text>
+</svg>
+</div>
+<p class="note"><span class="tag">与课件对齐</span>bb4.4 p.5 取 $V_i$ 为基极电压（$R_s$、$R_B$ 不计入），得
+$\omega_{l3}=\dfrac{h_{ie}+(1+\beta)R_E}{h_{ie}R_EC_E}=\dfrac{1}{C_E\left(R_E/\!/\dfrac{h_{ie}}{1+\beta}\right)}\approx\dfrac{1+\beta}{h_{ie}C_E}=\dfrac{1}{C_E\left(r_e+\dfrac{r_{bb'}}{1+\beta}\right)/\!/R_E}$；
+计入源内阻时只要把 $h_{ie}$ 换成 $h_{ie}+R_s/\!/R_B$。分子里的 $1+\mathrm j\omega R_EC_E$ 还带一个零点 $\omega_z=1/(R_EC_E)<\omega_{l3}$：它落在更低频，只说"下沿由极点 $\omega_{l3}$ 定"时按极点记。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(3)</span>f<sub>L</sub> 谁说了算：取"最靠近中频"的那个低频拐点（最大的 $\omega_l$），通常是 C<sub>E</sub></h4>
+<p>三个一阶高通因子相乘，$|A_V|$ 在中频是 $|A_M|$；往低频走，增益依次被三个拐点"分级"拉下来。若其中一个拐点远高于另外两个（$\omega_{l3}\gg\omega_{l1},\omega_{l2}$），那么在它附近另两个因子早已接近 1，总增益的 $-3$ dB 点就由它决定——这就是<b>主拐点近似</b>：$f_L\approx\max(f_{l1},f_{l2},f_{l3})$，等价地"取最大的 $\omega_l$"。</p>
+<div class="formula-key"><span class="fname">f_L 的主拐点与合成</span>
+<b>主拐点（常用）</b>：$f_L\approx\max(f_{l1},f_{l2},f_{l3})$，条件是大者比其余大一个量级以上（bb4.5 p.6、p.9）。<br>
+<b>C<sub>E</sub> 提供主拐点</b>：$f_L\approx f_{l3}=\dfrac{1}{2\pi R_3 C_E}$，$R_3=R_E/\!/\dfrac{h_{ie}+R_s/\!/R_B}{1+\beta}$。课件 bb4.4 p.6 取 $C_1=C_2=C_E$、$h_{ie}\sim R_C+R_L$，得 $\omega_{l3}\gg\omega_{l1},\omega_{l2}$ → <b>C<sub>E</sub> 对低频特性影响最大</b>；一般直接取 $C_E>C_1,C_2$。<br>
+<b>无主拐点（三者可比）</b>：$\omega_l\approx\sqrt{\omega_{l1}^2+\omega_{l2}^2+\omega_{l3}^2}$（bb4.5 p.9）；严格值解 $|A_V(\mathrm j\omega)|=|A_M|/\sqrt2$。<br>
+<b>若没有旁路电容 C<sub>E</sub></b>：$R_E$ 保留在交流通路里，$R_E$ 上不再有低频极点（只抬高输入电阻、降低增益），$R_i=R_B/\!/[h_{ie}+(1+\beta)R_E]$；此时 $f_L\approx\max(f_{l1},f_{l2})$。
+</div>
+<p><b>为什么 C<sub>E</sub> 这么"霸道"？</b>因为它看到的 $R_3$ 实在太小：$\approx r_e+(r_{bb'}+R_s')/(1+\beta)$，只有几十 Ω，比 $R_1$、$R_2$ 的 kΩ 级小两个数量级。即使 $C_E$ 取得比 $C_1$、$C_2$ 大 10 倍，$R_3C_E$ 仍往往最小、$f_{l3}$ 仍最大——它就成了主拐点。要改善下沿，最直接的办法就是<b>增大 $C_E$</b>；其他途径：直接耦合（去掉耦合电容）、引入负反馈（bb4.4 p.6）。</p>
+<div class="formula-key"><span class="fname">一组数算给你看（数量级感）</span>
+$R_s=1\,\mathrm{k\Omega}$，$R_B=100\,\mathrm{k\Omega}$，$h_{ie}=2.6\,\mathrm{k\Omega}$，$\beta=100$，$R_C=R_L=3\,\mathrm{k\Omega}$，$R_E=2\,\mathrm{k\Omega}$，$C_1=C_2=10\,\mathrm{\mu F}$，$C_E=100\,\mathrm{\mu F}$。<br>
+$R_i=R_B/\!/h_{ie}\approx2.53\,\mathrm{k\Omega}$ → $R_1\approx3.53\,\mathrm{k\Omega}$ → $f_{l1}\approx4.5\,\mathrm{Hz}$；$R_2=6\,\mathrm{k\Omega}$ → $f_{l2}\approx2.7\,\mathrm{Hz}$；<br>
+$R_s'=R_s/\!/R_B\approx0.99\,\mathrm{k\Omega}$ → $R_3=2\,\mathrm{k\Omega}/\!/\dfrac{2.6+0.99}{101}\,\mathrm{k\Omega}\approx35\,\Omega$ → $f_{l3}\approx45.6\,\mathrm{Hz}$。<br>
+$\Rightarrow$ C<sub>E</sub> 的主拐点比 $C_1$、$C_2$ 高一个量级，$f_L\approx46\,\mathrm{Hz}$。若 $C_E$ 只用 $10\,\mathrm{\mu F}$，$f_{l3}$ 就升到约 $456\,\mathrm{Hz}$——这就是为什么旁路电容常取到几十~几百 μF。
+</div>
+<div class="warn"><span class="tag">主拐点方向别记反</span>低频端取<b>最大</b>的 $\omega_{li}$（即时间常数 $\tau_i$ <b>最小</b>、最靠近中频的那一个）；高频端取<b>最小</b>的 $\omega_{hi}$（即 $\tau_i$ <b>最大</b>）。一句话：<b>主极点 = 最靠近中频的极点</b>，低端、高端各取一侧。若三个拐点相差不多，不能只取一个，必须用合成式（低频 $\omega_l\approx\sqrt{\sum\omega_{li}^2}$，高频 $\frac1{\omega_h}\approx\sqrt{\sum\frac1{\omega_{hi}^2}}$，bb4.5 p.7、p.9）。</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(4)</span>高频：Miller 后的 C<sub>π</sub>′ 挂到输入，f<sub>H</sub> 由 R′·C<sub>π</sub>′ 决定</h4>
+<p><b>换高频模型</b>：C<sub>1</sub>、C<sub>2</sub>、C<sub>E</sub> 已近似短路；管子换成混合 π 模型：$r_b$（基区体电阻）、$(1+\beta_0)r_e$（b′–e 间电阻）、$C_\pi$、$C_\mu$、受控源 $g_mV$，$r_{ce}$ 忽略（bb4.2 p.7–8）。<b>麻烦</b>：$C_\mu$ 跨在输入与输出之间，模型不是单向的。用 <b>Miller 定理</b>把它拆成输入端 $C_{\pi}'$ 与输出端 $C_o$：$C_{\pi}'=C_\pi+(1+g_mR_L')C_\mu$；课件取 $g_mR_L'\gg1$，略去 $C_\mu$ 系数里的 1，记 $C_{\pi}'\approx C_\pi+g_mR_L'C_\mu=DC_\pi$，$D=1+\omega_T R_L'C_\mu$，$C_o=C_\mu$，$R_L'=R_C/\!/R_L$（bb4.2 p.15–17，bb4.4 p.7）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 780 350" width="720" role="img" aria-label="共射放大电路高频等效：Miller单向化后的Cπ′、Co与R′">
+  <defs><marker id="c4c-ar4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- 源、Rs -->
+  <circle cx="40" cy="215" r="16" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="40" y="221" font-size="13" text-anchor="middle">~</text>
+  <text x="28" y="190" font-size="13" fill="#2b5d9e" font-weight="bold" text-anchor="end">V<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+  <line x1="40" y1="231" x2="40" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="40" y1="199" x2="40" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="50" y="182" width="42" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="40" y1="190" x2="50" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <text x="71" y="174" font-size="12.5" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">s</tspan></text>
+  <line x1="92" y1="190" x2="160" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="160" cy="190" r="3" fill="#243b53"/>
+  <text x="150" y="206" font-size="12" fill="#2b5d9e">b</text>
+  <!-- RB 到交流地 -->
+  <line x1="160" y1="187" x2="160" y2="115" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="152" y="75" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="160" y1="75" x2="160" y2="55" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="147" y1="53" x2="173" y2="53" stroke="#243b53" stroke-width="2"/>
+  <line x1="151" y1="48" x2="169" y2="48" stroke="#243b53" stroke-width="2"/>
+  <line x1="155" y1="43" x2="165" y2="43" stroke="#243b53" stroke-width="2"/>
+  <text x="144" y="100" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+  <!-- rb -->
+  <rect x="186" y="182" width="44" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="230" y1="190" x2="240" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <text x="208" y="214" font-size="12.5" text-anchor="middle">r<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <line x1="160" y1="190" x2="186" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="184" y1="168" x2="214" y2="168" stroke="#c0392b" stroke-width="2" marker-end="url(#c4c-ar4)"/>
+  <text x="199" y="160" font-size="12" text-anchor="middle" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <circle cx="240" cy="190" r="3" fill="#243b53"/>
+  <text x="246" y="180" font-size="12" fill="#2b5d9e">b′</text>
+  <!-- (1+β)re -->
+  <line x1="240" y1="190" x2="240" y2="212" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="232" y="212" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="240" y1="252" x2="240" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="224" y="236" font-size="12" text-anchor="end">(1+β<tspan baseline-shift="sub" font-size="9">0</tspan>)r<tspan baseline-shift="sub" font-size="9">e</tspan></text>
+  <!-- Ci -->
+  <line x1="240" y1="190" x2="305" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="305" y1="190" x2="305" y2="212" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="291" y1="212" x2="319" y2="212" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="291" y1="222" x2="319" y2="222" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="305" y1="222" x2="305" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="325" y="220" font-size="12">C<tspan baseline-shift="sub" font-size="9">i</tspan> = C<tspan baseline-shift="sub" font-size="9">π</tspan>′</text>
+  <!-- V 标注 -->
+  <text x="252" y="214" font-size="12" fill="#2b5d9e">+</text>
+  <text x="252" y="296" font-size="12" fill="#2b5d9e">−</text>
+  <text x="262" y="262" font-size="12.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">b′e</tspan></text>
+  <!-- gm V -->
+  <line x1="400" y1="190" x2="400" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="400" cy="217" r="17" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="400" y1="207" x2="400" y2="229" stroke="#c0392b" stroke-width="2" marker-end="url(#c4c-ar4)"/>
+  <line x1="400" y1="234" x2="400" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="400" cy="190" r="3" fill="#243b53"/>
+  <text x="420" y="222" font-size="12.5" fill="#c0392b" font-weight="bold">g<tspan baseline-shift="sub" font-size="9">m</tspan>·v<tspan baseline-shift="sub" font-size="9">b′e</tspan></text>
+  <!-- 输出节点 c 向右 -->
+  <line x1="400" y1="190" x2="660" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <text x="410" y="180" font-size="12" fill="#2b5d9e">c</text>
+  <!-- Co -->
+  <line x1="480" y1="190" x2="480" y2="212" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="466" y1="212" x2="494" y2="212" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="466" y1="222" x2="494" y2="222" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="480" y1="222" x2="480" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="480" y="180" font-size="12" text-anchor="middle">C<tspan baseline-shift="sub" font-size="9">o</tspan> = C<tspan baseline-shift="sub" font-size="9">μ</tspan></text>
+  <!-- RC、RL -->
+  <line x1="540" y1="190" x2="540" y2="212" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="532" y="212" width="16" height="38" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="540" y1="250" x2="540" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="526" y="236" font-size="12" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+  <line x1="620" y1="190" x2="620" y2="212" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="612" y="212" width="16" height="38" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="620" y1="250" x2="620" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="630" y="236" font-size="12">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <line x1="620" y1="190" x2="655" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="659" cy="190" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="668" y="196" font-size="14" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <!-- 地 -->
+  <line x1="20" y1="300" x2="700" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="20" y="334" font-size="12" fill="#57606a">高频：C<tspan baseline-shift="sub" font-size="9">1</tspan>、C<tspan baseline-shift="sub" font-size="9">2</tspan>、C<tspan baseline-shift="sub" font-size="9">E</tspan> 短路；Miller 把 C<tspan baseline-shift="sub" font-size="9">μ</tspan> 拆成 C<tspan baseline-shift="sub" font-size="9">i</tspan>=C<tspan baseline-shift="sub" font-size="9">π</tspan>′ 与 C<tspan baseline-shift="sub" font-size="9">o</tspan>=C<tspan baseline-shift="sub" font-size="9">μ</tspan>；e 为交流地</text>
+  <!-- 图例 -->
+  <text x="660" y="86" font-size="13" text-anchor="middle" font-weight="bold" fill="#243b53">高频模型（Miller 后）</text>
+  <text x="560" y="120" font-size="12" fill="#2b5d9e">R′ = (r<tspan baseline-shift="sub" font-size="9">b</tspan> + R<tspan baseline-shift="sub" font-size="9">s</tspan>∥R<tspan baseline-shift="sub" font-size="9">B</tspan>) ∥ (1+β<tspan baseline-shift="sub" font-size="9">0</tspan>)r<tspan baseline-shift="sub" font-size="9">e</tspan></text>
+  <text x="560" y="148" font-size="12" fill="#2b5d9e">C<tspan baseline-shift="sub" font-size="9">π</tspan>′ = D C<tspan baseline-shift="sub" font-size="9">π</tspan>，D = 1+ω<tspan baseline-shift="sub" font-size="9">T</tspan>R<tspan baseline-shift="sub" font-size="9">L</tspan>′C<tspan baseline-shift="sub" font-size="9">μ</tspan></text>
+  <text x="560" y="176" font-size="12" fill="#2b5d9e">R<tspan baseline-shift="sub" font-size="9">L</tspan>′ = R<tspan baseline-shift="sub" font-size="9">C</tspan>∥R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+</svg>
+</div>
+<div class="formula-key"><span class="fname">高频主极点（bb4.4 p.8、bb4.2 p.16–17）</span>
+$C_{\pi}'=C_\pi+(1+g_mR_L')C_\mu\approx C_\pi+g_mR_L'C_\mu=DC_\pi$，$D=1+\omega_TR_L'C_\mu$（$g_mR_L'\gg1$），$C_o=C_\mu$；<br>
+$R'=(1+\beta_0)r_e/\!/(r_b+R_s/\!/R_B)$ → $f_H\approx\dfrac{1}{2\pi R'C_{\pi}'}$。<br>
+课件原式（$V_i$ 取 $R_s$ 之后、不含 $R_B$）：$\omega_h=\dfrac{r_b+\beta_0r_e}{\beta_0r_br_eC_{\pi}'}=\dfrac{\omega_T}{D\beta_0}\left(1+\dfrac{\beta_0r_e}{r_b}\right)$；把 $r_b$ 换成 $r_b+R_s/\!/R_B$ 即与上面的 $R'$ 口径一致。<br>
+输出侧极点 $f_{Ho}=\dfrac{1}{2\pi(R_C/\!/R_L)C_\mu}$，通常远高于 $f_H$，所以<b>上沿由输入侧 Miller 极点定</b>。<br>
+完整高频增益（bb4.4 p.8）：$A_V(\mathrm j\omega)=-\dfrac{\beta_0R_L'}{r_b+\beta_0r_e+\mathrm j\omega\beta_0r_br_eC_{\pi}'}\cdot\dfrac{1}{1+\mathrm j\omega C_\mu R_L'}$。
+</div>
+<p><b>负载 R<sub>L</sub> 降到高频怎么动？</b>$R_L'=R_C/\!/R_L$ 减小 → Miller 因子 $D=1+\omega_TR_L'C_\mu$ 减小 → $C_{\pi}'=DC_\pi$ 减小 → $f_H$ 升高（输出极点也随 $R_L'$ 减小而升高）；代价是中频增益 $|A_M|=\beta R_L'/h_{ie}$ 下降。这正是 bb4.4 p.9 说的"降低负载 $R_L$，密勒因子 $D$ 减小，带宽增大，但中频电压增益下降"。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(5)</span>增益带宽积：一条双曲线，管子定了就只能沿它换</h4>
+<p><b>定义</b>：把中频增益与高频带宽乘起来，得到衡量"增益—带宽综合性能"的指标——<b>增益带宽积</b>。课件用角频率定义 $GBP=|A_{v0}|\omega_h$，换成 Hz 就是 $GBW=|A_M|f_H$（bb4.4 p.9）。它是 P6-一-4 第 1 空的答案，也是设计时"拿增益换带宽"的定量依据。</p>
+<div class="formula-key"><span class="fname">GBP / GBW 的定义与共射结果（bb4.4 p.9）</span>
+$GBW=|A_M|f_H=\dfrac{|A_{v0}|\omega_h}{2\pi}$，$\;GBP=|A_{v0}|\omega_h$。<br>
+共射：$GBP=\underbrace{\dfrac{\beta_0R_L'}{h_{ie}}}_{|A_{v0}|}\cdot\underbrace{\dfrac{\omega_\beta h_{ie}}{Dr_b}}_{\omega_h}\approx\dfrac{1}{r_bC_\mu}$，其中 $\omega_\beta=\dfrac{1}{\beta_0r_e(C_\pi+C_\mu)}$、$\omega_T=\beta_0\omega_\beta=\dfrac{1}{r_eC_\pi}$（bb4.2 p.12、bb4.4 p.9）。换 Hz：$GBW\approx\dfrac{1}{2\pi r_bC_\mu}$。<br>
+<b>等价写法（把 D 展开）</b>：$GBP=\dfrac{R_L'\omega_T}{D r_b}$，$D=1+\omega_TR_L'C_\mu$ → $D\gg1$ 时 $GBP\approx\dfrac{1}{r_bC_\mu}$。
+</div>
+<p><b>它说明两件事</b>（bb4.4 p.9）：① <b>选管最重要</b>——$r_b$、$C_\mu$ 小的管子，整条 GBW 线更高（$GBP\approx1/(r_bC_\mu)$ 与外部电阻几乎无关）；② <b>选定管子后，增益与带宽此消彼长</b>——降低 $R_L'$，$A_M=g_mR_L'$ 下降，但 $D$ 减小使 $C_\pi'$ 减小、$f_H$ 升高，乘积近似不变。下图把这句话画成一条 $-1$ 斜线。</p>
+<div class="figwrap">
+<svg viewBox="0 0 720 340" width="690" role="img" aria-label="增益带宽积：log-log坐标下增益与带宽的反比直线">
+  <defs><marker id="c4c-ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <text x="380" y="28" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">增益带宽积：log–log 上是一条 −1 斜线</text>
+  <!-- 图例 -->
+  <line x1="100" y1="58" x2="122" y2="58" stroke="#2b5d9e" stroke-width="2.5"/>
+  <text x="128" y="62" font-size="12" fill="#2b5d9e">GBW = 10⁸ Hz（r<tspan baseline-shift="sub" font-size="9">b</tspan>C<tspan baseline-shift="sub" font-size="9">μ</tspan> 小）</text>
+  <line x1="330" y1="58" x2="352" y2="58" stroke="#8b949e" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="358" y="62" font-size="12" fill="#57606a">GBW = 3×10⁷ Hz（r<tspan baseline-shift="sub" font-size="9">b</tspan>C<tspan baseline-shift="sub" font-size="9">μ</tspan> 大）</text>
+  <!-- 坐标轴 -->
+  <line x1="80" y1="285" x2="700" y2="285" stroke="#243b53" stroke-width="2"/>
+  <line x1="80" y1="285" x2="80" y2="85" stroke="#243b53" stroke-width="2"/>
+  <text x="74" y="96" font-size="12.5" text-anchor="end">|A<tspan baseline-shift="sub" font-size="9">M</tspan>|</text>
+  <text x="700" y="328" font-size="12.5" text-anchor="end">f<tspan baseline-shift="sub" font-size="9">H</tspan> / Hz（对数）</text>
+  <!-- 刻度 -->
+  <line x1="110" y1="285" x2="110" y2="292" stroke="#243b53" stroke-width="1.5"/>
+  <line x1="293" y1="285" x2="293" y2="292" stroke="#243b53" stroke-width="1.5"/>
+  <line x1="476" y1="285" x2="476" y2="292" stroke="#243b53" stroke-width="1.5"/>
+  <line x1="659" y1="285" x2="659" y2="292" stroke="#243b53" stroke-width="1.5"/>
+  <text x="110" y="306" font-size="11.5" text-anchor="middle">10⁵</text>
+  <text x="293" y="306" font-size="11.5" text-anchor="middle">10⁶</text>
+  <text x="476" y="306" font-size="11.5" text-anchor="middle">10⁷</text>
+  <text x="659" y="306" font-size="11.5" text-anchor="middle">10⁸</text>
+  <line x1="72" y1="275" x2="80" y2="275" stroke="#243b53" stroke-width="1.5"/>
+  <line x1="72" y1="220" x2="80" y2="220" stroke="#243b53" stroke-width="1.5"/>
+  <line x1="72" y1="165" x2="80" y2="165" stroke="#243b53" stroke-width="1.5"/>
+  <line x1="72" y1="110" x2="80" y2="110" stroke="#243b53" stroke-width="1.5"/>
+  <text x="68" y="279" font-size="11.5" text-anchor="end">1</text>
+  <text x="68" y="224" font-size="11.5" text-anchor="end">10</text>
+  <text x="68" y="169" font-size="11.5" text-anchor="end">10²</text>
+  <text x="68" y="114" font-size="11.5" text-anchor="end">10³</text>
+  <!-- GBW 曲线 -->
+  <line x1="110" y1="110" x2="659" y2="275" stroke="#2b5d9e" stroke-width="2.6"/>
+  <line x1="110" y1="139" x2="563" y2="275" stroke="#8b949e" stroke-width="2.2" stroke-dasharray="7 4"/>
+  <text x="700" y="130" font-size="11.5" text-anchor="end" fill="#57606a">斜率 −1：A<tspan baseline-shift="sub" font-size="9">M</tspan>·f<tspan baseline-shift="sub" font-size="9">H</tspan> 不变</text>
+  <!-- 工作点 -->
+  <circle cx="293" cy="165" r="5" fill="#2b5d9e"/>
+  <circle cx="476" cy="220" r="5" fill="#2b5d9e"/>
+  <text x="302" y="155" font-size="12" fill="#2b5d9e" font-weight="bold">高增益 · 窄带宽</text>
+  <text x="486" y="243" font-size="12" fill="#2b5d9e" font-weight="bold">低增益 · 宽带宽</text>
+  <line x1="334" y1="178" x2="442" y2="210" stroke="#c0392b" stroke-width="2" marker-end="url(#c4c-ar5)"/>
+  <text x="388" y="180" font-size="12" fill="#c0392b">R<tspan baseline-shift="sub" font-size="9">L</tspan>′↓</text>
+</svg>
+</div>
+<p class="note"><span class="tag">两种粗估不要混</span>① <b>只看输出极点</b>（忽略输入侧 Miller 极点）：$f_H\approx1/(2\pi R_L'C_\mu)$，于是 $|A_M|f_H\approx g_m/(2\pi C_\mu)$——它把 $R_L'$ 约掉，是一个<b>偏乐观的上界</b>。② <b>共射的实际 GBW</b>（课件 bb4.4 p.9）：输入侧 Miller 极点主导，$GBW\approx1/(2\pi r_bC_\mu)$。两者都正比于 $1/C_\mu$（说明集电结电容是高频瓶颈），但差一个"谁在限制带宽"：前者是输出极点，后者是 Miller 后的输入极点。<br>
+另外别把 <b>$f_T$</b> 与 GBW 混了：$f_T\approx g_m/[2\pi(C_\pi+C_\mu)]\approx g_m/(2\pi C_\pi)=1/(2\pi r_eC_\pi)$ 是管子电流增益降为单位增益的频点（bb4.2 p.12）；$GBW$ 是"电压增益 × 带宽"的乘积，受 $r_bC_\mu$ 限制。$f_T$ 高的管子通常 $C_\pi$ 小；而 GBW 还要看 $r_b$。</p>
+<p style="margin-top:14px;"><b>多级预告（4.5，下一讲细讲）</b>：把每一级看成单拐点系统，级联后总增益是各级之积，而通带要"每一级都通过"——低频端由<b>最大</b>的那个下限拐点卡住，高频端由<b>最小</b>的那个上限拐点卡住；没有主拐点时按平方和合成（bb4.5 p.4–9）。所以级数越多，总增益越大、带宽越窄，增益—带宽矛盾更突出（bb4.5 p.10）。</p>
+<div class="formula-key"><span class="fname">多级：f_L 取最大、f_H 取最小（bb4.5 p.5–9）</span>
+总增益 $A_V(\mathrm j\omega)=\prod_{i=1}^{n}A_{Vi}(\mathrm j\omega)$。<br>
+低频：有主拐点 $f_L\approx\max(f_{l1},\dots,f_{ln})$；无主拐点 $\omega_l\approx\sqrt{\omega_{l1}^2+\cdots+\omega_{ln}^2}$。<br>
+高频：有主拐点 $f_H\approx\min(f_{h1},\dots,f_{hn})$；无主拐点 $\dfrac{1}{\omega_h}\approx\sqrt{\sum_i\dfrac{1}{\omega_{hi}^2}}$（工程上有时再粗一步记 $\dfrac{1}{f_H}\approx\sum_i\dfrac{1}{f_{hi}}$，更保守）。<br>
+$n$ 级完全相同：$\omega_h=\omega_{h0}\sqrt{2^{1/n}-1}$，收缩因子 $n=2$ 为 0.64、$n=3$ 为 0.51、$n=4$ 为 0.44（bb4.5 p.5）。<br>
+<b>组合电路解矛盾</b>：共射-共基（CE-CB）用共基隔断负载对 CE 高频特性的影响；共集-共射（CC-CE）用共集隔断信号源内阻的影响；两者中频增益/输入输出电阻仍近似单级 CE，但密勒因子 $D$ 降低、带宽扩展（bb4.5 p.11–12、p.18、p.22）。
+</div>
+<div class="figwrap">
+<svg viewBox="0 0 720 335" width="690" role="img" aria-label="多级级联带宽收缩：单级与两级幅频特性对比">
+  <defs><marker id="c4c-ar6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <text x="380" y="30" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">多级级联：增益变大、通带收缩</text>
+  <line x1="80" y1="270" x2="700" y2="270" stroke="#243b53" stroke-width="2"/>
+  <line x1="80" y1="270" x2="80" y2="80" stroke="#243b53" stroke-width="2"/>
+  <text x="74" y="92" font-size="12.5" text-anchor="end">|A|</text>
+  <text x="700" y="296" font-size="12.5" text-anchor="end">lg f</text>
+  <!-- 单级虚线 -->
+  <polyline points="90,255 160,170 590,170 680,255" fill="none" stroke="#8b949e" stroke-width="2.2" stroke-dasharray="7 4"/>
+  <!-- 两级实线 -->
+  <polyline points="90,255 240,130 480,130 680,255" fill="none" stroke="#2b5d9e" stroke-width="2.6"/>
+  <line x1="160" y1="170" x2="160" y2="270" stroke="#8b949e" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="590" y1="170" x2="590" y2="270" stroke="#8b949e" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="240" y1="130" x2="240" y2="270" stroke="#2b5d9e" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="480" y1="130" x2="480" y2="270" stroke="#2b5d9e" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="160" y="290" font-size="11.5" text-anchor="middle" fill="#57606a">f<tspan baseline-shift="sub" font-size="8.5">L1</tspan></text>
+  <text x="240" y="290" font-size="11.5" text-anchor="middle" fill="#2b5d9e" font-weight="bold">f<tspan baseline-shift="sub" font-size="8.5">L2</tspan></text>
+  <text x="480" y="290" font-size="11.5" text-anchor="middle" fill="#2b5d9e" font-weight="bold">f<tspan baseline-shift="sub" font-size="8.5">H2</tspan></text>
+  <text x="590" y="290" font-size="11.5" text-anchor="middle" fill="#57606a">f<tspan baseline-shift="sub" font-size="8.5">H1</tspan></text>
+  <text x="300" y="164" font-size="12" fill="#57606a">单级（虚线）</text>
+  <text x="300" y="122" font-size="12" fill="#2b5d9e" font-weight="bold">两级级联（实线）</text>
+  <line x1="170" y1="205" x2="232" y2="205" stroke="#c0392b" stroke-width="2" marker-end="url(#c4c-ar6)"/>
+  <text x="200" y="222" font-size="11.5" text-anchor="middle" fill="#c0392b">f<tspan baseline-shift="sub" font-size="8.5">L</tspan> 上移</text>
+  <line x1="580" y1="205" x2="490" y2="205" stroke="#c0392b" stroke-width="2" marker-end="url(#c4c-ar6)"/>
+  <text x="536" y="222" font-size="11.5" text-anchor="middle" fill="#c0392b">f<tspan baseline-shift="sub" font-size="8.5">H</tspan> 左移</text>
+  <text x="380" y="322" font-size="12" text-anchor="middle" fill="#57606a">总中频增益升高，但下沿抬高、上沿压低 → 通带宽度收缩</text>
+</svg>
+</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(6)</span>例题：两道填空，考的就是"谁主沉浮"与"GBW 是什么"</h4>
+<p><b>P2-一-4</b> 两空都在这条链上：第一空问三个电容里谁对 $\omega_L$ 影响最大——先写出三个电容各自看到的等效电阻，再比较 $f_{li}=1/(2\pi R_iC_i)$；第二空问 $R_L$ 降低时 $\omega_h$ 怎么变——沿 Miller 因子 $D$ 的链条推。<b>P6-一-4</b> 考定义与"用组合电路隔断负载/源内阻"的思路。</p>
+<div class="ex" id="ex-P2-一-4"><div class="ex-hd"><b>例（2016–17 秋 A 卷 · 填空）</b></div><div class="ex-bd"><div class="stem"><p>图 1-1 所示放大电路中，电容 ________（C1、C2、Ce）对电路 3dB 下截止频率 $\omega_L$ 影响最大；当负载 $R_L$ 阻值降低时，电路的 3dB 上截止频率 $\omega_h$ 一般会 ________（增加、降低、基本不变）。</p>
+<figure class="fig"><img src="data:image/webp;base64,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" style="max-height:44mm"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>Ce；增加</div></details></div></div>
+<p class="note"><span class="tag">P2-一-4 思路</span>① 三个电容各自看：C<sub>1</sub> 见 $R_s+R_i$，C<sub>2</sub> 见 $R_C+R_L$，C<sub>E</sub> 见 $R_E/\!/[(h_{ie}+R_s')/(1+\beta)]\approx r_e+\cdots$（几十 Ω）。C<sub>E</sub> 的等效电阻最小，其拐点 $f_{l3}$ 最高、最靠近中频 → <b>主拐点由 C<sub>E</sub> 提供</b>（即使 C<sub>E</sub> 比 C<sub>1</sub>、C<sub>2</sub> 大，也不改变这一结论；工程上还要刻意把 C<sub>E</sub> 取得更大来把下沿压低）。② $R_L\downarrow$ → $R_L'=R_C/\!/R_L\downarrow$ → Miller 因子 $D=1+\omega_TR_L'C_\mu\downarrow$ → $C_\pi'=DC_\pi\downarrow$ → 输入侧极点 $f_H\approx1/(2\pi R'C_\pi')$ 升高。</p>
+<div class="ex" id="ex-P6-一-4"><div class="ex-hd"><b>例（模拟卷 2 · 填空）</b></div><div class="ex-bd"><div class="stem"><p>$\underline{\qquad}$ 是衡量放大器增益与带宽性能的综合指标，因此在保持中频电压增益不变的前提下，为了避免负载对单级共发放大器高频特性的影响，可以使用 $\underline{\qquad}$ 组合电路。</p></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>（1）增益带宽积（$GBW=|A_{vM}|\,f_H$）（2）多级（放大）组合电路</div><div style="color:#8a6d3b;font-size:13.5px;margin-top:6px;">注：第 2 空按卷面取「多级放大」；更具体的工程答案是共射-共基（cascode）或共集-共射组合，二者不矛盾。</div></details></div></div>
+<p class="note"><span class="tag">P6-一-4 思路</span>第 1 空：把中频增益与带宽相乘的综合指标就是<b>增益带宽积</b>，$GBW=|A_{vM}|f_H$。第 2 空：保持单级共射的中频增益不变，又要避免负载（以及信号源内阻）对高频特性的影响，就用<b>多级放大组合电路</b>——具体工程形式是共射-共基（CE-CB，共基隔断负载）或共集-共射（CC-CE，共集隔断源内阻）；它们仍等效为一个多管单级 CE，但密勒因子 $D$ 降低、带宽扩展（bb4.5 p.11–12、p.18、p.22）。</p>
+<div class="warn"><span class="tag">最后检查 · 五条</span>
+① 比较 $R_iC_i$ 时记得：$R_B=R_{B1}/\!/R_{B2}$、$R_s'=R_s/\!/R_B$；C<sub>1</sub> 用源电压口径要加 $R_s$。<br>
+② 主拐点方向：低频取<b>最大</b> $\omega_{li}$（C<sub>E</sub> 常胜出），高频取<b>最小</b> $\omega_{hi}$（C<sub>π</sub>′ 侧）；别把"最大时间常数"用到低频端。<br>
+③ 没有旁路 C<sub>E</sub> 时，别硬造 $C_E$ 极点：$R_E$ 只降增益、抬 $R_i$，下限由 C<sub>1</sub>、C<sub>2</sub> 比较得出。<br>
+④ $R_L\downarrow$ 时 $A_M\downarrow$、$f_H\uparrow$；固定管子（$D\gg1$）时 $GBW$ 近似不变，这是"增益换带宽"的定量版。<br>
+⑤ 分清 $GBW$ 与 $f_T$：前者是电压增益×带宽（受 $r_bC_\mu$ 限），后者是管子电流增益的单位频点（$\approx g_m/(2\pi C_\pi)$）。
+</div>
+<div class="note"><span class="tag">一条流水线收束</span>拿到共射频响题：<b>①低频</b>画 h 参数模型 → 三个电容各看一个 $R_i$ → 算三个 $f_{li}$ → 取最大（C<sub>E</sub>）为主拐点；<b>②高频</b>画 Miller 后的模型 → $C_\pi'=DC_\pi$、$R'=(1+\beta)r_e/\!/(r_b+R_s/\!/R_B)$ → $f_H\approx1/(2\pi R'C_\pi')$；<b>③综合</b> $GBW=|A_M|f_H\approx1/(2\pi r_bC_\mu)$，增益与带宽此消彼长；<b>④多级</b> $f_L$ 取最大、$f_H$ 取最小。</div>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-c4b.html" title="晶体管的高频模型：混合 π → 密勒单向化 → fT / fβ">← 上一知识点</a><a class="pager-home" href="ch4.html">第四章 目录</a><a href="card-c5a.html" title="反馈放大电路：判极性、认组态、看性能">下一知识点 →</a></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

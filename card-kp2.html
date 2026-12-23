@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 3 个知识点 · 第二只阀门：BJT（双极型三极管）—— 是什么 · 第一章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch1" data-card="kp2">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="kp2" aria-pressed="false" aria-label="收藏：第二只阀门：BJT（双极型三极管）—— 是什么" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch1.html">第一章 常用半导体器件</a></div><div class="pos">第一章 · 第 3 / 6 个知识点</div></div></div>
+<div class="kp" id="kp2">
+<h3>第二只阀门：BJT（双极型三极管）—— 是什么</h3>
+<p class="lead"><b>一句话：两片 N 型半导体夹一片极薄的 P 型半导体（NPN），靠"基极小电流"撬动"集电极大电流"的受控阀门。</b>它=两个背靠背的 PN 结，但薄基区让它获得了单独的 PN 结没有的能力——<b>电流放大</b>。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>结构与电流从哪来</h4>
+<div class="figwrap">
+<svg viewBox="0 0 680 210" width="640" role="img" aria-label="NPN 结构与符号">
+  <defs><marker id="ar4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+  <marker id="ar4b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e8b6f"/></marker></defs>
+  <rect x="40" y="60" width="120" height="100" fill="#fde3d0" stroke="#c0392b" stroke-width="2"/>
+  <rect x="160" y="60" width="36" height="100" fill="#f5e6cf" stroke="#b8860b" stroke-width="2"/>
+  <rect x="196" y="60" width="150" height="100" fill="#d6e6f7" stroke="#2b5d9e" stroke-width="2"/>
+  <text x="100" y="100" font-size="14" text-anchor="middle" fill="#c0392b" font-weight="bold">N（发射区）</text>
+  <text x="100" y="120" font-size="11.5" text-anchor="middle">高掺杂</text>
+  <text x="178" y="105" font-size="11" text-anchor="middle" fill="#7a5c1e" transform="rotate(90 178 105)">基区极薄</text>
+  <text x="271" y="100" font-size="14" text-anchor="middle" fill="#2b5d9e" font-weight="bold">N（集电区）</text>
+  <text x="271" y="120" font-size="11.5" text-anchor="middle">面积大</text>
+  <text x="40" y="45" font-size="12.5" fill="#57606a">E 发射极</text>
+  <text x="163" y="45" font-size="12.5" fill="#57606a">B 基极</text>
+  <text x="320" y="45" font-size="12.5" fill="#57606a">C 集电极</text>
+  <text x="40" y="185" font-size="12.5" fill="#57606a">E 结正偏（发射载流子）＋ C 结反偏（收集载流子）＝ 放大偏置</text>
+  <g transform="translate(470,30)">
+    <line x1="0" y1="60" x2="60" y2="60" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="60" y1="20" x2="60" y2="100" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="60" y1="45" x2="120" y2="20" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="60" y1="75" x2="120" y2="100" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="112,96 120,100 113,105" fill="#243b53"/>
+    <text x="-16" y="46" font-size="13" text-anchor="end">B</text>
+    <text x="128" y="18" font-size="13">C</text>
+    <text x="128" y="106" font-size="13">E</text>
+    <line x1="185" y1="20" x2="145" y2="20" stroke="#c0392b" stroke-width="2" marker-end="url(#ar4)"/>
+    <text x="182" y="12" font-size="12.5" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+    <text x="182" y="36" font-size="11.5" fill="#c0392b" text-anchor="end">（流入 C）</text>
+    <line x1="-40" y1="60" x2="-4" y2="60" stroke="#c0392b" stroke-width="2" marker-end="url(#ar4)"/>
+    <text x="-64" y="64" font-size="12.5" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+    <line x1="132" y1="100" x2="172" y2="100" stroke="#2e8b6f" stroke-width="2" marker-end="url(#ar4b)"/>
+    <text x="178" y="104" font-size="12.5" fill="#2e8b6f">I<tspan baseline-shift="sub" font-size="9">E</tspan></text>
+    <text x="-40" y="135" font-size="12.5" fill="#57606a">NPN 符号：箭头 = 电流真实方向（E 流出）</text>
+  </g>
+</svg>
+</div>
+<p><b>放大偏置下发生了什么</b>（本质一句话）：E 结正偏不断向薄基区"发射"电子；基区<b>极薄</b>，电子还没来得及复合就扩散到 C 结边界，被反偏的 C 结"收集"走。于是发射多少、几乎收多少——<b>$I_C$ 由 $I_B$（复合掉的少数）按固定比例决定</b>：</p>
+<div class="formula-key"><span class="fname">电流关系（推导）</span>基区复合率恒定 $\Rightarrow$ $\dfrac{I_C}{I_B}=\beta\ (\text{约}50\sim300)$，$I_E=I_B+I_C=(1+\beta)I_B$</div>
+<p class="note"><span class="tag">对比</span>二极管只有"通/断"两态；BJT 因为有了<b>第三个端子 B</b>，多出一档"控制"——$I_B$ 是旋钮，$I_C$ 是水流。这就是"受控源"的来历。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>三个工作区：把 C 结、E 结的偏置状态枚举一遍</h4>
+<div class="figwrap">
+<svg viewBox="0 0 640 280" width="600" role="img" aria-label="共射输出特性三个工作区">
+  <defs><marker id="ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#57606a"/></marker></defs>
+  <line x1="80" y1="230" x2="600" y2="230" stroke="#243b53" stroke-width="2" marker-end="url(#ar5)"/>
+  <line x1="80" y1="230" x2="80" y2="20" stroke="#243b53" stroke-width="2" marker-end="url(#ar5)"/>
+  <text x="590" y="252" font-size="14">v<tspan baseline-shift="sub" font-size="10">CE</tspan></text>
+  <text x="52" y="30" font-size="14">i<tspan baseline-shift="sub" font-size="10">C</tspan></text>
+  <path d="M80,230 L150,230 L168,60" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+  <path d="M80,230 L160,230 L175,120 L600,118" fill="none" stroke="#2b5d9e" stroke-width="2.5"/>
+  <path d="M80,230 L168,230 L185,180 L600,178" fill="none" stroke="#2b5d9e" stroke-width="2.5" transform="translate(0,0)"/>
+  <path d="M80,230 L176,230 L200,215 L600,214" fill="none" stroke="#2b5d9e" stroke-width="2.5" transform="translate(0,0)"/>
+  <line x1="80" y1="230" x2="600" y2="230" stroke="none"/>
+  <path d="M80,230 L600,229" fill="none" stroke="#8b949e" stroke-width="2" transform="translate(0,1)"/>
+  <line x1="170" y1="230" x2="170" y2="55" stroke="#2e8b6f" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="176" y="45" font-size="12.5" fill="#2e8b6f">v<tspan baseline-shift="sub" font-size="9">CE</tspan> = v<tspan baseline-shift="sub" font-size="9">BE</tspan>（分界）</text>
+  <text x="88" y="80" font-size="13" fill="#c0392b" font-weight="bold">饱和区</text>
+  <text x="88" y="98" font-size="11.5" fill="#c0392b">双结正偏</text>
+  <text x="300" y="150" font-size="13" fill="#2b5d9e" font-weight="bold">线性放大区</text>
+  <text x="300" y="168" font-size="11.5" fill="#2b5d9e">水平线族：i<tspan baseline-shift="sub" font-size="9">C</tspan> 只由 i<tspan baseline-shift="sub" font-size="9">B</tspan> 决定</text>
+  <text x="240" y="255" font-size="12.5" fill="#57606a">i<tspan baseline-shift="sub" font-size="9">B</tspan> = 0 → 截止区（贴横轴）</text>
+  <text x="130" y="248" font-size="11.5">0.3V</text>
+  <text x="480" y="95" font-size="11.5" fill="#57606a">i<tspan baseline-shift="sub" font-size="9">B</tspan> 增大 ↑</text>
+</svg>
+</div>
+<div class="formula-key"><span class="fname">判区口诀（先看 E 结，再看 V_CE）</span>E 结反偏/零偏 → <b>截止</b>；E 结正偏且 $V_{CE}&gt;V_{BE}$ → <b>放大</b>；E 结正偏且 $V_{CE}\le V_{BE}$（工程上 $V_{CE}\approx V_{CES}=0.3\,$V）→ <b>饱和</b></div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(3)</span>模型怎么用：判工作区三步法</h4>
+<p>放大区的 BJT 换成等效模型（推导：E 结用恒压模型 $V_{BEon}=0.7$V——同二极管第(2)节；C 极电流由电流关系式 $I_C=\beta I_B$ 直接给出——受控源）：</p>
+<div class="figwrap">
+<svg viewBox="0 0 640 245" width="600" role="img" aria-label="BJT 直流等效模型">
+  <defs><marker id="ar6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <circle cx="80" cy="45" r="16" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="80" y="50" font-size="12" text-anchor="middle">+</text>
+  <text x="52" y="30" font-size="13" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">BB</tspan></text>
+  <line x1="80" y1="61" x2="80" y2="95" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="72" y="95" width="16" height="34" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="44" y="117" font-size="13">R<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+  <line x1="80" y1="129" x2="80" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="80" y1="170" x2="230" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="96" y1="45" x2="230" y2="45" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="230" y1="45" x2="230" y2="95" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="222" y1="95" x2="238" y2="95" stroke="#243b53" stroke-width="2"/>
+  <line x1="226" y1="103" x2="234" y2="103" stroke="#243b53" stroke-width="2"/>
+  <line x1="230" y1="103" x2="230" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="230" y1="170" x2="230" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <text x="242" y="100" font-size="13">V<tspan baseline-shift="sub" font-size="9">BEon</tspan> = 0.7V</text>
+  <text x="200" y="188" font-size="12.5">E</text>
+  <text x="200" y="40" font-size="12.5">B</text>
+  <g transform="translate(420,20)">
+    <line x1="60" y1="0" x2="60" y2="30" stroke="#243b53" stroke-width="2.5"/>
+    <text x="70" y="16" font-size="13" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+    <line x1="60" y1="30" x2="60" y2="52" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="44" y="52" width="32" height="18" fill="#fff" stroke="#243b53" stroke-width="2" transform="rotate(0)"/>
+    <text x="80" y="66" font-size="13">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+    <line x1="60" y1="70" x2="60" y2="105" stroke="#243b53" stroke-width="2.5"/>
+    <circle cx="60" cy="130" r="24" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+    <line x1="60" y1="112" x2="60" y2="148" stroke="#c0392b" stroke-width="2" marker-end="url(#ar6)"/>
+    <text x="92" y="136" font-size="13.5" fill="#c0392b" font-weight="bold">βI<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+    <text x="60" y="216" font-size="13" text-anchor="middle">受控电流源（放大区）</text>
+    <line x1="60" y1="154" x2="60" y2="182" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="30" y1="182" x2="90" y2="182" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="40" y1="174" x2="40" y2="190" stroke="#243b53" stroke-width="2"/><line x1="50" y1="179" x2="50" y2="185" stroke="#243b53" stroke-width="2"/><line x1="60" y1="174" x2="60" y2="190" stroke="#243b53" stroke-width="2"/>
+  </g>
+  <text x="320" y="120" font-size="16" fill="#57606a">⟹</text>
+</svg>
+</div>
+<p><b>三步法</b>（每一步都有依据）：</p>
+<p><b>① 假设放大</b>：B–E 回路取 $V_{BE}=0.7$V，解出 $I_B$。</p>
+<p><b>② 放大区算输出</b>：$I_C=\beta I_B$，$V_{CE}=V_{CC}-I_C R_C$。</p>
+<p><b>③ 检验假设</b>：$V_{CE}&gt;0.3$V → 假设成立；$V_{CE}\le0.3$V → 实际饱和，改用 $V_{CE}=V_{CES}$ 由外电路重算 $I_C$（此时 $I_C$ 与 β 无关）；$V_{BE}&lt;0.7$V → 截止，$I_C=0$。</p>
+<div class="warn"><span class="tag">易错</span>饱和后再用 $\beta I_B$ 算 $I_C$ 是头号丢分点；PNP 管电位、电流全部反号（$V_E&gt;V_B&gt;V_C$）；"判区"永远回到<b>两个结的偏置状态</b>，不要背结论。</div>
+</div>
+
+<div class="figwrap">
+<svg viewBox="0 0 620 270" width="570" role="img" aria-label="开关三位置判区电路">
+  <defs><marker id="arB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <line x1="100" y1="40" x2="520" y2="40" stroke="#243b53" stroke-width="2.5"/>
+  <text x="526" y="45" font-size="13.5" fill="#2b5d9e" font-weight="bold">+12V</text>
+  <!-- 三条基极支路 -->
+  <line x1="120" y1="40" x2="120" y2="72" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="111" y="72" width="18" height="34" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="133" y="94" font-size="12.5">40k</text>
+  <line x1="120" y1="106" x2="120" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="120" cy="150" r="3" fill="#243b53"/>
+  <text x="96" y="168" font-size="12.5" fill="#2b5d9e" font-weight="bold">位置1</text>
+  <line x1="220" y1="40" x2="220" y2="72" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="211" y="72" width="18" height="34" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="233" y="94" font-size="12.5">400k</text>
+  <line x1="220" y1="106" x2="220" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="220" cy="150" r="3" fill="#243b53"/>
+  <text x="198" y="168" font-size="12.5" fill="#2b5d9e" font-weight="bold">位置2</text>
+  <line x1="320" y1="40" x2="320" y2="72" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="311" y="72" width="18" height="34" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="333" y="94" font-size="12.5">39k</text>
+  <line x1="320" y1="106" x2="320" y2="122" stroke="#243b53" stroke-width="2.5"/>
+  <g transform="translate(320,136)">
+    <line x1="0" y1="-14" x2="0" y2="-6" stroke="#243b53" stroke-width="2"/>
+    <line x1="-7" y1="-6" x2="7" y2="-6" stroke="#243b53" stroke-width="2"/>
+    <line x1="-4" y1="0" x2="4" y2="0" stroke="#243b53" stroke-width="2"/>
+    <line x1="-10" y1="6" x2="10" y2="6" stroke="#243b53" stroke-width="2"/>
+    <line x1="-6" y1="12" x2="6" y2="12" stroke="#243b53" stroke-width="2"/>
+    <text x="14" y="-4" font-size="12.5">12V（反向支路）</text>
+  </g>
+  <line x1="320" y1="148" x2="320" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="320" cy="150" r="3" fill="#243b53"/>
+  <text x="298" y="168" font-size="12.5" fill="#2b5d9e" font-weight="bold">位置3</text>
+  <!-- 选择线与开关 -->
+  <line x1="110" y1="150" x2="440" y2="150" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="60" y="154" font-size="13" fill="#57606a">S</text>
+  <!-- 基极到 BJT -->
+  <polyline points="440,150 440,150" fill="none" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="440" y1="150" x2="440" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <!-- NPN 符号 -->
+  <line x1="430" y1="178" x2="430" y2="212" stroke="#243b53" stroke-width="3"/>
+  <line x1="440" y1="185" x2="430" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="430" y1="190" x2="465" y2="168" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="430" y1="200" x2="465" y2="222" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="459,218 465,222 458,226" fill="#243b53"/>
+  <text x="412" y="180" font-size="12.5">B</text>
+  <text x="470" y="164" font-size="12.5">C</text>
+  <text x="470" y="232" font-size="12.5">E</text>
+  <!-- 集电极 3k -->
+  <line x1="465" y1="168" x2="500" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="500" y1="150" x2="500" y2="126" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="491" y="92" width="18" height="34" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="513" y="114" font-size="12.5">3k</text>
+  <line x1="500" y1="92" x2="500" y2="40" stroke="#243b53" stroke-width="2.5"/>
+  <!-- 发射极到地 -->
+  <line x1="465" y1="222" x2="500" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="500" y1="240" x2="500" y2="252" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="380" y1="252" x2="540" y2="252" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="445" y1="244" x2="445" y2="260" stroke="#243b53" stroke-width="2"/><line x1="455" y1="249" x2="455" y2="255" stroke="#243b53" stroke-width="2"/><line x1="465" y1="244" x2="465" y2="260" stroke="#243b53" stroke-width="2"/>
+  <text x="548" y="256" font-size="12.5" fill="#57606a">地</text>
+  <text x="40" y="230" font-size="12.5" fill="#57606a">S 打到 1 / 2 / 3，基极回路不同 → 用三步法分别判工作区、求 I<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+</svg>
+</div>
+
+<div class="ex" id="ex-P3-二"><div class="ex-hd"><b>例（2019 春回忆版 · 计算）</b></div><div class="ex-bd"><div class="stem"><p>已知 BJT 的 $\beta=80$，$V_{BE}=0.7\text{V}$，饱和时 $V_{BC}=0.4\text{V}$。试分析当开关 S 分别置于 1、2、3 个位置时，BJT 工作在哪个区域，并求出集电极电流 $I_C$。</p>
+<p>图（第 1 页）：电源 $V_{CC}=12\text{V}$；集电极经 $3\text{k}\Omega$ 接 $V_{CC}$；发射极接地；基极由开关 S 选择：位置 1 经 $40\text{k}\Omega$ 接 $V_{CC}$，位置 2 经 $400\text{k}\Omega$ 接 $V_{CC}$，位置 3 经一只未标注阻值的电阻接 $-12\text{V}$。</p>
+<figure class="fig"><img src="data:image/webp;base64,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" style="max-height:58mm"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>位置 1：饱和区，$I_C=\frac{12-0.3}{3}\approx3.9\ \text{mA}$；位置 2：放大区，$I_C=\beta\frac{12-0.7}{400}\approx2.26\ \text{mA}$；位置 3：截止区，$I_C\approx0$</div><div style="color:#8a6d3b;font-size:13.5px;margin-top:6px;">注：位置 3 支路电阻未标注，接 $-12\ \text{V}$，取值不影响工作区结论。</div></details></div></div>
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-kp1.html" title="第一只阀门：二极管 —— 是什么">← 上一知识点</a><a class="pager-home" href="ch1.html">第一章 目录</a><a href="card-kp3.html" title="第三只阀门：FET（场效应管）—— 用电压控制电流">下一知识点 →</a></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

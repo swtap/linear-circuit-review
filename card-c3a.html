@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 1 个知识点 · 电流源电路：镜像 / 比例 / 微电流——输出电流与内阻 · 第三章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch3" data-card="c3a">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="c3a" aria-pressed="false" aria-label="收藏：电流源电路：镜像 / 比例 / 微电流——输出电流与内阻" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch3.html">第三章 集成运算放大器</a></div><div class="pos">第三章 · 第 1 / 3 个知识点</div></div></div>
+<div class="kp" id="c3a">
+<h3>电流源电路：镜像 / 比例 / 微电流——输出电流与内阻</h3>
+<p class="lead"><b>一句话：集成运放里不靠大电阻凑偏置，而是先造一个基准电流 $I_R$，再用一对匹配的管子"照镜子"。</b>BJT 在放大区、MOS 在饱和区，集电极/漏极电流基本只由 $V_{BE}$、$V_{GS}$ 决定、几乎不随负载变——这就是恒流；把输出端电压的变化折算成电流变化，就得到有限的内阻 $r_{ce}$、$r_o$。整张卡只做三件事：<b>认电路（镜像 / 比例 / 微电流）→ 列基准电流与电流关系 → 写出 $I_O$ 与 $R_o$</b>；所有电流源都是"先定基准，再镜像"。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>它是什么：一只"交流内阻极大的恒流二端网络"</h4>
+<p>电流源接在电路里，两端电压 $V$ 在允许范围（合规电压）内变化时，它输出的电流 $I_O$ 基本不变。衡量它只需两个数（bb3.3 p.3）：<b>标称电流 $I_O$</b> 与 <b>交流内阻 $R_o=\dfrac{\Delta V}{\Delta I}$</b>（理想为 $\infty$，交流工作时等效开路）。实现途径（bb3.3 p.4）：<b>BJT 偏置在放大区</b>，固定 $V_{BE}$ 就把 $I_C$ 固定；<b>FET 偏置在饱和电流区</b>，固定 $V_{GS}$ 就把 $I_D$ 固定。</p>
+<p>把两者的端口伏安特性画在同一张 $I$–$V$ 图上就清楚了：电阻是过原点、斜率为 $1/R$ 的直线（内阻小）；电流源在合规范围内是高度为 $I_O$ 的水平线，斜率 $1/r_o$ 极小（内阻大）。所以<b>做题时把电流源当"电流不变、电压可变"的元件</b>；只有求内阻或求交流增益时，才把它换成一个 $r_o$ 的小信号电阻（第 (6) 节）。</p>
+<div class="note"><span class="tag">为什么用电流源代替电阻</span><b>① 恒流</b>：静态电流由 $I_R$ 定，几乎不随负载电压、电源电压变；<b>② 大内阻</b>：$R_o$ 可达 $r_{ce}$ 量级（几十 kΩ~MΩ），作有源负载时电压增益 $A_v\approx-g_m(R_o\parallel R_L)$ 远高于用 $R_C$ 的场合，而直流压降只要一个 $V_{CEsat}$ 左右——这是"大电阻做不到"的；<b>③ 省面积</b>：芯片上做一只管子比做一只几百 kΩ 的大电阻省得多；<b>④ 可复制</b>：一个基准电流可镜像出多路偏置，同片匹配、温漂一致（bb3.3 p.10；bb3.2 p.3：μA741 内部处处是电流源偏置和有源负载）。<b>镜像的局限</b>：输出只能等于 $I_R$，不能随意改大小——所以才需要后面的比例电流源和微电流源（bb3.3 p.10）。</div>
+<p><b>基准电流怎么来</b>（bb3.3 p.6）：最常用的就是"一个电阻 + 一只二极管接法的管子"——电阻上端接 $V_{CC}$，下端接 T1 的集电极（同时短接基极），则 $I_R=(V_{CC}-V_{BE})/R$；T1 的 $V_{BE}$ 同时给镜像管当偏置。这个电阻还有温度补偿作用（bb3.3 p.7）：温度升高使 $I_O$ 想增大 → $I_R$ 增大 → R 上压降增大 → 节点电压 $V_{BE}=V_{CC}-I_RR$ 降低 → $I_O$ 被拉回。更稳的基准源（拓展，bb3.3 p.5）进一步消掉电源、温度影响：与电源无关的 $I_R=\frac{2}{\mu_nC_{ox}(W/L)R_S^2}\left(1-\frac{1}{\sqrt K}\right)^2$；与绝对温度成正比的 $I_R=\frac{V_T}{R_E}\ln N$。做直流计算时默认用简单基准 $I_R=(V_{CC}-V_{BE})/R$，除非题面另给。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>BJT 基本镜像电流源：一只 R 定基准，两只管子照镜子</h4>
+<p><b>电路</b>（bb3.3 p.6）：T1、T2 参数匹配（同片、同温、同 $I_S$、同 $\beta$），发射极都接地，基极并在一起；T1 的集电极与基极短接（二极管接法），R 从 $V_{CC}$ 接到这个"集-基"节点；T2 的集电极就是输出端，电流 $I_O$ 从外电路流入 T2 集电极。</p>
+<div class="figwrap">
+<svg viewBox="0 0 680 360" width="650" role="img" aria-label="BJT 基本镜像电流源电路">
+  <defs><marker id="c3a-ar1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- 电源轨 -->
+  <line x1="110" y1="40" x2="440" y2="40" stroke="#243b53" stroke-width="2.5"/>
+  <text x="446" y="45" font-size="13.5" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">CC</tspan></text>
+  <!-- R 与基准电流 -->
+  <line x1="150" y1="40" x2="150" y2="82" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="141" y="82" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="150" y1="122" x2="150" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <text x="166" y="100" font-size="13">R</text>
+  <line x1="150" y1="126" x2="150" y2="146" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar1)"/>
+  <text x="128" y="142" font-size="12.5" text-anchor="end" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">R</tspan></text>
+  <circle cx="150" cy="150" r="3" fill="#243b53"/>
+  <!-- T1：二极管接法 -->
+  <line x1="150" y1="150" x2="150" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="150" y1="190" x2="210" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="210" y1="160" x2="210" y2="220" stroke="#243b53" stroke-width="3.5"/>
+  <line x1="210" y1="172" x2="260" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="260" y1="140" x2="150" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="210" y1="208" x2="260" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="251,234 262,241 252,246" fill="#243b53"/>
+  <line x1="260" y1="240" x2="260" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="172" y="228" font-size="14" font-weight="bold">T1</text>
+  <text x="196" y="250" font-size="11.5" fill="#57606a">集-基短接</text>
+  <!-- T2 -->
+  <line x1="210" y1="190" x2="390" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="390" y1="160" x2="390" y2="220" stroke="#243b53" stroke-width="3.5"/>
+  <line x1="390" y1="172" x2="440" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="440" y1="140" x2="440" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="440" y1="92" x2="440" y2="116" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar1)"/>
+  <text x="452" y="108" font-size="13.5" fill="#c0392b" font-weight="bold">I<tspan baseline-shift="sub" font-size="10">O</tspan></text>
+  <line x1="390" y1="208" x2="440" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="431,234 442,241 432,246" fill="#243b53"/>
+  <line x1="440" y1="240" x2="440" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="356" y="152" font-size="14" font-weight="bold">T2</text>
+  <text x="455" y="160" font-size="11.5" fill="#57606a">V<tspan baseline-shift="sub" font-size="9">CE2</tspan>=V<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <!-- 电流标注 -->
+  <line x1="150" y1="158" x2="150" y2="178" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar1)"/>
+  <text x="158" y="174" font-size="11" fill="#c0392b">2I<tspan baseline-shift="sub" font-size="8">B</tspan></text>
+  <line x1="330" y1="190" x2="360" y2="190" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar1)"/>
+  <text x="328" y="182" font-size="11.5" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">B2</tspan></text>
+  <line x1="178" y1="140" x2="200" y2="140" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar1)"/>
+  <text x="180" y="132" font-size="11" fill="#c0392b">I<tspan baseline-shift="sub" font-size="8">C1</tspan>=I<tspan baseline-shift="sub" font-size="8">O</tspan></text>
+  <text x="124" y="184" font-size="11.5" text-anchor="end" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">BE</tspan></text>
+  <!-- 地 -->
+  <line x1="260" y1="300" x2="440" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="340" y1="300" x2="340" y2="308" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="330" y1="308" x2="350" y2="308" stroke="#243b53" stroke-width="2"/>
+  <line x1="334" y1="313" x2="346" y2="313" stroke="#243b53" stroke-width="2"/>
+  <line x1="338" y1="318" x2="342" y2="318" stroke="#243b53" stroke-width="2"/>
+  <text x="60" y="344" font-size="12.5" fill="#57606a">两管 V<tspan baseline-shift="sub" font-size="9">BE</tspan> 相同、参数匹配 → I<tspan baseline-shift="sub" font-size="9">C1</tspan>≈I<tspan baseline-shift="sub" font-size="9">C2</tspan>；节点 KCL：I<tspan baseline-shift="sub" font-size="9">R</tspan> = I<tspan baseline-shift="sub" font-size="9">C1</tspan> + I<tspan baseline-shift="sub" font-size="9">B1</tspan> + I<tspan baseline-shift="sub" font-size="9">B2</tspan> = I<tspan baseline-shift="sub" font-size="9">O</tspan> + 2I<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+</svg>
+</div>
+<p><b>简化成模型（按顺序用三个事实）</b>：① T1 二极管接法，$V_{CE1}=V_{BE}$，它必在放大区（$V_{CE}=V_{BE}\approx0.7\text{V}$ 大于 $V_{CES}$）；② 两管 $V_{BE}$ 相同、参数匹配，忽略 Early 时 $I_{C1}=I_{C2}=I_O$；③ 公共基极节点 KCL：$I_R=I_{C1}+I_{B1}+I_{B2}=I_O+2I_O/\beta$。</p>
+<div class="formula-key"><span class="fname">BJT 基本镜像（bb3.3 p.6–7）</span>
+基准：$I_R=\dfrac{V_{CC}-V_{BE}}{R}$（忽略基流对 R 的分流；严格说 $I_R$ 是 R 上的电流）<br>
+输出：$I_O=I_{C2}=\dfrac{I_R}{1+\dfrac{2}{\beta}}\approx I_R$ （$\beta\gg2$，$I_B=I_O/\beta$）<br>
+含 Early 的精度：$\dfrac{I_O}{I_R}=\dfrac{1}{1+2/\beta}\cdot\dfrac{1+V_{CE2}/V_A}{1+V_{CE1}/V_A}$，其中 $V_{CE1}=V_{BE}$、$V_{CE2}=V_O$<br>
+输出内阻：$R_o\approx r_{ce2}=\dfrac{V_A+V_{CE2Q}}{I_{C2Q}}\approx\dfrac{V_A}{I_O}$（$V_A$ 典型 50–300 V，bb1.3 p.30）
+</div>
+<p><b>内阻从哪来</b>：Early 效应使 $I_C=I_Se^{V_{BE}/V_T}\left(1+\dfrac{V_{CE}}{V_A}\right)$（bb1.3 p.30）——输出端电压 $V_O=V_{CE2}$ 一变，$I_O$ 就按 $(1+V_{CE2}/V_A)$ 变，所以输出不是理想恒流。对上式在 Q 点求导得 $\dfrac{\partial I_C}{\partial V_{CE}}=\dfrac{I_{CQ}}{V_A+V_{CEQ}}$，取倒数就是 $r_{ce}=\dfrac{V_A+V_{CEQ}}{I_{CQ}}$。求镜像的 $R_o$ 时把基准源置零、输出端加测试电压：T1 二极管把公共基极钳在约 $1/g_{m1}$ 的低阻节点，T2 基极交流近似接地，于是从 T2 集电极看进去就是 $r_{ce2}$。可见 <b>$I_O$ 越小，$r_{ce}$ 越大</b>：同样 $V_A$ 下，1mA 对应 100kΩ 量级，10μA 对应 10MΩ 量级。</p>
+<p><b>使用前提</b>：必须 (i) T1、T2 参数匹配且同温；(ii) 两管都在放大区（输出端电压 $V_O$ 不能太低，至少给 T2 留出 $V_{CEsat}$）；(iii) 忽略 Early 时才有严格"镜像"，考虑 Early 后 $I_O$ 会随 $V_O$ 缓慢变化。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(3)</span>把 β 的影响压下去：改进型与反馈型镜像</h4>
+<p>基本镜像的误差来自"两只管子的基极电流都要从 R 里分走"（$2I_B$）。改进思路（bb3.3 p.8–9）：让基极电流不再由 $I_R$ 供给，而由第三只管子 T3 的发射极"代供"——这样 $I_R$ 几乎全部流进 T1 集电极，输出电流与 $I_R$ 只差一个 $\beta^{-2}$ 量级的小项。</p>
+<div class="figwrap">
+<svg viewBox="0 0 800 420" width="760" role="img" aria-label="改进型与反馈型镜像电流源电路">
+  <defs><marker id="c3a-ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- 左：改进型 -->
+  <g>
+    <text x="190" y="26" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">改进型：T3 射随器供基流</text>
+    <line x1="60" y1="48" x2="330" y2="48" stroke="#243b53" stroke-width="2.5"/>
+    <text x="336" y="53" font-size="13" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">CC</tspan></text>
+    <line x1="100" y1="48" x2="100" y2="80" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="91" y="80" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="100" y1="120" x2="100" y2="170" stroke="#243b53" stroke-width="2.5"/>
+    <text x="116" y="104" font-size="13">R</text>
+    <line x1="100" y1="126" x2="100" y2="150" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar2)"/>
+    <text x="88" y="146" font-size="12" text-anchor="end" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">R</tspan></text>
+    <circle cx="100" cy="170" r="3" fill="#243b53"/>
+    <text x="24" y="164" font-size="11.5" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">A</tspan>≈2V<tspan baseline-shift="sub" font-size="9">BE</tspan></text>
+    <!-- T3 -->
+    <line x1="100" y1="170" x2="220" y2="170" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="220" y1="150" x2="220" y2="220" stroke="#243b53" stroke-width="3.5"/>
+    <line x1="220" y1="160" x2="270" y2="130" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="270" y1="130" x2="270" y2="48" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="220" y1="208" x2="270" y2="240" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="261,234 272,241 262,246" fill="#243b53"/>
+    <line x1="270" y1="240" x2="270" y2="300" stroke="#243b53" stroke-width="2.5"/>
+    <text x="196" y="148" font-size="14" font-weight="bold">T3</text>
+    <circle cx="270" cy="300" r="3" fill="#243b53"/>
+    <!-- T1：集电极接节点 A，基极接公共基极 -->
+    <line x1="120" y1="267" x2="170" y2="236" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="170" y1="236" x2="170" y2="170" stroke="#243b53" stroke-width="2.5"/>
+    <circle cx="170" cy="170" r="3" fill="#243b53"/>
+    <line x1="120" y1="255" x2="120" y2="325" stroke="#243b53" stroke-width="3.5"/>
+    <text x="88" y="258" font-size="14" font-weight="bold">T1</text>
+    <!-- 公共基极 -->
+    <line x1="120" y1="300" x2="340" y2="300" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="340" y1="255" x2="340" y2="325" stroke="#243b53" stroke-width="3.5"/>
+    <text x="322" y="248" font-size="14" font-weight="bold">T2</text>
+    <text x="176" y="318" font-size="11.5" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">BE</tspan></text>
+    <!-- 发射极 -->
+    <line x1="120" y1="313" x2="170" y2="345" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="161,339 172,346 162,351" fill="#243b53"/>
+    <line x1="170" y1="345" x2="170" y2="370" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="340" y1="313" x2="390" y2="345" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="381,339 392,346 382,351" fill="#243b53"/>
+    <line x1="390" y1="345" x2="390" y2="370" stroke="#243b53" stroke-width="2.5"/>
+    <!-- T2 集电极输出 -->
+    <line x1="340" y1="267" x2="390" y2="236" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="390" y1="236" x2="390" y2="100" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="390" y1="112" x2="390" y2="136" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar2)"/>
+    <text x="402" y="118" font-size="13" fill="#c0392b" font-weight="bold">I<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+    <!-- 电流标注 -->
+    <line x1="170" y1="186" x2="170" y2="206" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar2)"/>
+    <text x="150" y="200" font-size="11" text-anchor="end" fill="#c0392b">I<tspan baseline-shift="sub" font-size="8">C1</tspan></text>
+    <line x1="190" y1="170" x2="206" y2="170" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar2)"/>
+    <text x="196" y="160" font-size="11" fill="#c0392b">I<tspan baseline-shift="sub" font-size="8">B3</tspan></text>
+    <!-- 地 -->
+    <line x1="170" y1="370" x2="390" y2="370" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="280" y1="370" x2="280" y2="378" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="270" y1="378" x2="290" y2="378" stroke="#243b53" stroke-width="2"/>
+    <line x1="274" y1="383" x2="286" y2="383" stroke="#243b53" stroke-width="2"/>
+    <line x1="278" y1="388" x2="282" y2="388" stroke="#243b53" stroke-width="2"/>
+    <text x="100" y="408" font-size="12" fill="#57606a">改进型：T3 射随供基流 → 基流误差降到 2/[β(1+β)] 量级</text>
+  </g>
+  <!-- 右：反馈型 -->
+  <g transform="translate(400,0)">
+    <text x="190" y="26" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">反馈型：输出从 T3 集电极取出</text>
+    <line x1="50" y1="48" x2="150" y2="48" stroke="#243b53" stroke-width="2.5"/>
+    <text x="156" y="53" font-size="13" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">CC</tspan></text>
+    <line x1="100" y1="48" x2="100" y2="80" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="91" y="80" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="100" y1="120" x2="100" y2="170" stroke="#243b53" stroke-width="2.5"/>
+    <text x="116" y="104" font-size="13">R</text>
+    <line x1="100" y1="126" x2="100" y2="150" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar2)"/>
+    <text x="88" y="146" font-size="12" text-anchor="end" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">R</tspan></text>
+    <circle cx="100" cy="170" r="3" fill="#243b53"/>
+    <text x="24" y="164" font-size="11.5" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">A</tspan>≈2V<tspan baseline-shift="sub" font-size="9">BE</tspan></text>
+    <!-- T3（发射极接公共基极，集电极输出） -->
+    <line x1="100" y1="170" x2="220" y2="170" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="220" y1="150" x2="220" y2="220" stroke="#243b53" stroke-width="3.5"/>
+    <line x1="220" y1="160" x2="270" y2="130" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="270" y1="130" x2="270" y2="80" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="220" y1="208" x2="270" y2="240" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="261,234 272,241 262,246" fill="#243b53"/>
+    <line x1="270" y1="240" x2="270" y2="300" stroke="#243b53" stroke-width="2.5"/>
+    <text x="196" y="148" font-size="14" font-weight="bold">T3</text>
+    <line x1="270" y1="90" x2="270" y2="114" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar2)"/>
+    <text x="282" y="98" font-size="13" fill="#c0392b" font-weight="bold">I<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+    <circle cx="270" cy="80" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+    <circle cx="270" cy="300" r="3" fill="#243b53"/>
+    <!-- T1：集电极接节点 A -->
+    <line x1="120" y1="267" x2="170" y2="236" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="170" y1="236" x2="170" y2="170" stroke="#243b53" stroke-width="2.5"/>
+    <circle cx="170" cy="170" r="3" fill="#243b53"/>
+    <line x1="120" y1="255" x2="120" y2="325" stroke="#243b53" stroke-width="3.5"/>
+    <text x="88" y="258" font-size="14" font-weight="bold">T1</text>
+    <!-- 公共基极与 T2（二极管接法） -->
+    <line x1="120" y1="300" x2="340" y2="300" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="340" y1="255" x2="340" y2="325" stroke="#243b53" stroke-width="3.5"/>
+    <text x="322" y="248" font-size="14" font-weight="bold">T2</text>
+    <circle cx="340" cy="300" r="3" fill="#243b53"/>
+    <line x1="340" y1="267" x2="390" y2="236" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="390" y1="236" x2="390" y2="300" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="390" y1="300" x2="340" y2="300" stroke="#243b53" stroke-width="2.5"/>
+    <!-- 发射极 -->
+    <line x1="120" y1="313" x2="170" y2="345" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="161,339 172,346 162,351" fill="#243b53"/>
+    <line x1="170" y1="345" x2="170" y2="370" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="340" y1="313" x2="390" y2="345" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="381,339 392,346 382,351" fill="#243b53"/>
+    <line x1="390" y1="345" x2="390" y2="370" stroke="#243b53" stroke-width="2.5"/>
+    <!-- 电流标注 -->
+    <line x1="170" y1="186" x2="170" y2="206" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar2)"/>
+    <text x="150" y="200" font-size="11" text-anchor="end" fill="#c0392b">I<tspan baseline-shift="sub" font-size="8">C1</tspan></text>
+    <line x1="190" y1="170" x2="206" y2="170" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar2)"/>
+    <text x="196" y="160" font-size="11" fill="#c0392b">I<tspan baseline-shift="sub" font-size="8">B3</tspan></text>
+    <!-- 地 -->
+    <line x1="170" y1="370" x2="390" y2="370" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="280" y1="370" x2="280" y2="378" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="270" y1="378" x2="290" y2="378" stroke="#243b53" stroke-width="2"/>
+    <line x1="274" y1="383" x2="286" y2="383" stroke="#243b53" stroke-width="2"/>
+    <line x1="278" y1="388" x2="282" y2="388" stroke="#243b53" stroke-width="2"/>
+    <text x="100" y="408" font-size="12" fill="#57606a">反馈型：T2 二极管接法，负反馈使 r<tspan baseline-shift="sub" font-size="8">o</tspan> 升到约 (β/2)r<tspan baseline-shift="sub" font-size="8">c</tspan>′</text>
+  </g>
+</svg>
+</div>
+<div class="formula-key"><span class="fname">加一只 T3 的两种接法（bb3.3 p.8–9）</span>
+<b>改进型</b>（T3 射极跟随器供基流，输出从 T2 集电极取）：基准 $I_R=\dfrac{V_{CC}-2V_{BE}}{R}$；$I_O=I_R\dfrac{1}{1+\dfrac{2}{\beta(1+\beta)}}\approx I_R$。<br>
+<b>反馈型</b>（T2 二极管接法，输出从 T3 集电极取）：同样 $I_R=\dfrac{V_{CC}-2V_{BE}}{R}$；$I_O=I_R\dfrac{1}{1+\dfrac{2}{\beta(\beta+2)}}\approx I_R$；输出电阻 $r_o\approx\dfrac{\beta}{2}r_c'$（课件记法，$r_c'$ 为同类基本型的输出电阻，量级同 $r_{ce}$）。<br>
+两者都把基流误差从 $2/\beta$ 降到 $2/[\beta(\beta+1)]$ 量级：$\beta=100$ 时改进型误差约 0.02%，反馈型约 0.02%，而基本型约 2%。
+</div>
+<p><b>为什么 R 下端节点是 $2V_{BE}$</b>：两种接法里 T3 的发射极都接公共基极节点，该节点由 T1/T2 的 $V_{BE}$ 定在约 $0.7$V；而 R 下端（T3 基极、T1 集电极）比 T3 发射极高一个 T3 的 $V_{BE}$，所以约为 $2V_{BE}$。因此 $I_R=(V_{CC}-2V_{BE})/R$，别写成 $V_{CC}-V_{BE}$。</p>
+<p class="note"><span class="tag">怎么选</span><b>基本型</b>最简单，但 β 小时误差大、输出电阻只到 $r_{ce}$；<b>改进型</b>把 β 误差压得很低（代价是 T3 的集电极必须接电源，多一路电流）；<b>反馈型</b>用负反馈把输出电阻提到约 $\beta/2$ 倍，代价是多一只管子、两级 $V_{BE}$。若题目画了第三只管子，先看它接成"射随供电"还是"输出管"，再套对应公式。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(4)</span>比例与微电流：在发射极串电阻，改造电流大小</h4>
+<p>镜像只能复制 $I_R$。要别的电流，就在发射极串电阻（bb3.3 p.11–14）：两边都串（$R_{e1}$、$R_{e2}$）→ 按电阻比得到比例电流；只在输出管串 $R_{e2}$ → 用 $V_T\ln(I_R/I_O)$ 把电流压到微安级（Widlar 微电流源）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 820 390" width="760" role="img" aria-label="比例电流源与微电流源电路">
+  <defs><marker id="c3a-ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- 左：比例 -->
+  <g>
+    <text x="190" y="26" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">比例：两侧都串 R<tspan baseline-shift="sub" font-size="10">e1</tspan>、R<tspan baseline-shift="sub" font-size="10">e2</tspan></text>
+    <line x1="50" y1="42" x2="340" y2="42" stroke="#243b53" stroke-width="2.5"/>
+    <text x="346" y="47" font-size="13" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">CC</tspan></text>
+    <line x1="110" y1="42" x2="110" y2="78" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="101" y="78" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="110" y1="118" x2="110" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <text x="126" y="102" font-size="13">R</text>
+    <line x1="110" y1="124" x2="110" y2="146" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar3)"/>
+    <text x="98" y="140" font-size="12" text-anchor="end" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">R</tspan></text>
+    <circle cx="110" cy="150" r="3" fill="#243b53"/>
+    <!-- T1：二极管接法 -->
+    <line x1="110" y1="150" x2="110" y2="200" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="110" y1="200" x2="170" y2="200" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="170" y1="170" x2="170" y2="230" stroke="#243b53" stroke-width="3.5"/>
+    <line x1="170" y1="182" x2="220" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="220" y1="150" x2="110" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="170" y1="218" x2="220" y2="250" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="211,244 222,251 212,256" fill="#243b53"/>
+    <text x="132" y="228" font-size="14" font-weight="bold">T1</text>
+    <!-- Re1 -->
+    <rect x="211" y="250" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="220" y1="290" x2="220" y2="330" stroke="#243b53" stroke-width="2.5"/>
+    <text x="238" y="272" font-size="12">R<tspan baseline-shift="sub" font-size="9">e1</tspan></text>
+    <!-- T2 -->
+    <line x1="170" y1="200" x2="320" y2="200" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="320" y1="170" x2="320" y2="230" stroke="#243b53" stroke-width="3.5"/>
+    <line x1="320" y1="182" x2="370" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="370" y1="150" x2="370" y2="92" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="370" y1="102" x2="370" y2="126" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar3)"/>
+    <text x="382" y="108" font-size="13" fill="#c0392b" font-weight="bold">I<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+    <line x1="320" y1="218" x2="370" y2="250" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="361,244 372,251 362,256" fill="#243b53"/>
+    <text x="286" y="162" font-size="14" font-weight="bold">T2</text>
+    <!-- Re2 -->
+    <rect x="361" y="250" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="370" y1="290" x2="370" y2="330" stroke="#243b53" stroke-width="2.5"/>
+    <text x="388" y="272" font-size="12">R<tspan baseline-shift="sub" font-size="9">e2</tspan></text>
+    <!-- 地 -->
+    <line x1="220" y1="330" x2="370" y2="330" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="295" y1="330" x2="295" y2="338" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="285" y1="338" x2="305" y2="338" stroke="#243b53" stroke-width="2"/>
+    <line x1="289" y1="343" x2="301" y2="343" stroke="#243b53" stroke-width="2"/>
+    <line x1="293" y1="348" x2="297" y2="348" stroke="#243b53" stroke-width="2"/>
+    <text x="100" y="372" font-size="12" fill="#57606a">比例：两管发射极各串 R<tspan baseline-shift="sub" font-size="8">e</tspan>，电流比≈电阻反比</text>
+  </g>
+  <!-- 右：微电流 -->
+  <g transform="translate(390,0)">
+    <text x="190" y="26" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">微电流：只在输出管串 R<tspan baseline-shift="sub" font-size="10">e2</tspan></text>
+    <line x1="50" y1="42" x2="340" y2="42" stroke="#243b53" stroke-width="2.5"/>
+    <text x="346" y="47" font-size="13" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">CC</tspan></text>
+    <line x1="110" y1="42" x2="110" y2="78" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="101" y="78" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="110" y1="118" x2="110" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <text x="126" y="102" font-size="13">R</text>
+    <line x1="110" y1="124" x2="110" y2="146" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar3)"/>
+    <text x="98" y="140" font-size="12" text-anchor="end" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">R</tspan></text>
+    <circle cx="110" cy="150" r="3" fill="#243b53"/>
+    <!-- T1：二极管接法，发射极直接接地 -->
+    <line x1="110" y1="150" x2="110" y2="200" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="110" y1="200" x2="170" y2="200" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="170" y1="170" x2="170" y2="230" stroke="#243b53" stroke-width="3.5"/>
+    <line x1="170" y1="182" x2="220" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="220" y1="150" x2="110" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="170" y1="218" x2="220" y2="250" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="211,244 222,251 212,256" fill="#243b53"/>
+    <line x1="220" y1="250" x2="220" y2="330" stroke="#243b53" stroke-width="2.5"/>
+    <text x="132" y="228" font-size="14" font-weight="bold">T1</text>
+    <text x="238" y="272" font-size="12" fill="#57606a">R<tspan baseline-shift="sub" font-size="9">e1</tspan>=0</text>
+    <!-- T2 -->
+    <line x1="170" y1="200" x2="320" y2="200" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="320" y1="170" x2="320" y2="230" stroke="#243b53" stroke-width="3.5"/>
+    <line x1="320" y1="182" x2="370" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="370" y1="150" x2="370" y2="92" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="370" y1="102" x2="370" y2="126" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar3)"/>
+    <text x="382" y="108" font-size="13" fill="#c0392b" font-weight="bold">I<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+    <line x1="320" y1="218" x2="370" y2="250" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="361,244 372,251 362,256" fill="#243b53"/>
+    <text x="286" y="162" font-size="14" font-weight="bold">T2</text>
+    <!-- Re2 -->
+    <rect x="361" y="250" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="370" y1="290" x2="370" y2="330" stroke="#243b53" stroke-width="2.5"/>
+    <text x="388" y="272" font-size="12">R<tspan baseline-shift="sub" font-size="9">e2</tspan></text>
+    <!-- 地 -->
+    <line x1="220" y1="330" x2="370" y2="330" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="295" y1="330" x2="295" y2="338" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="285" y1="338" x2="305" y2="338" stroke="#243b53" stroke-width="2"/>
+    <line x1="289" y1="343" x2="301" y2="343" stroke="#243b53" stroke-width="2"/>
+    <line x1="293" y1="348" x2="297" y2="348" stroke="#243b53" stroke-width="2"/>
+    <text x="100" y="372" font-size="12" fill="#57606a">微电流：只串 R<tspan baseline-shift="sub" font-size="8">e2</tspan> → I<tspan baseline-shift="sub" font-size="8">O</tspan>R<tspan baseline-shift="sub" font-size="8">e2</tspan>=V<tspan baseline-shift="sub" font-size="8">T</tspan>ln(I<tspan baseline-shift="sub" font-size="8">R</tspan>/I<tspan baseline-shift="sub" font-size="8">O</tspan>)</text>
+  </g>
+</svg>
+</div>
+<p><b>推导（两只管子基极同电位）</b>：沿两个基极-发射极回路列 KVL：$V_{BE1}+I_RR_{e1}=V_{BE2}+I_OR_{e2}$，移项得 $I_OR_{e2}-I_RR_{e1}=V_{BE1}-V_{BE2}$。再用发射结指数关系（匹配管、$\beta\gg1$ 时 $I_{E1}\approx I_R$、$I_{E2}\approx I_O$）：$V_{BE1}-V_{BE2}=V_T\ln\dfrac{I_R}{I_O}$。</p>
+<div class="formula-key"><span class="fname">比例 / 微电流（bb3.3 p.11–14）</span>
+<b>比例电流源</b>：$I_OR_{e2}-I_RR_{e1}=V_T\ln\dfrac{I_R}{I_O}$。当 $\dfrac{1}{10}&lt;\dfrac{I_R}{I_O}&lt;10$ 时，$\left|V_T\ln\dfrac{I_R}{I_O}\right|&lt;26\,\text{mV}\times\ln10\approx60\,\text{mV}$；只要 $I_RR_{e1}$、$I_OR_{e2}$ 远大于 60mV，就可略去对数项：$I_O\approx I_R\dfrac{R_{e1}}{R_{e2}}$。<br>
+基准支路（含 $R_{e1}$）：$I_R\approx\dfrac{V_{CC}-V_{BE1}}{R+R_{e1}}$（忽略基流；$R_{e1}=0$ 时退回 $\dfrac{V_{CC}-V_{BE}}{R}$）。<br>
+<b>微电流源</b>（$R_{e1}=0$，只在输出管串 $R_{e2}$）：$I_OR_{e2}=V_T\ln\dfrac{I_R}{I_O}$，即 $I_O=\dfrac{V_T}{R_{e2}}\ln\dfrac{I_R}{I_O}$（超越方程，迭代求解；由结构可知 $I_O&lt;I_R$，$R_{e2}$ 越大 $I_O$ 越小）。<br>
+<b>输出电阻</b>：$R_o\approx r_{ce2}\big[1+g_{m2}(R_{e2}\parallel r_{\pi2})\big]$（推导见第 (6) 节；$R_{e2}\ll r_{\pi2}$ 时 $\approx r_{ce2}(1+g_{m2}R_{e2})$）。
+</div>
+<p><b>照着代数字</b>：① 比例——$I_R=1$mA、$R_{e1}=1$kΩ、$R_{e2}=2$kΩ，则 $I_O\approx I_RR_{e1}/R_{e2}=0.5$mA；校验对数项 $V_T\ln2\approx18$mV，相对 $I_RR_{e1}=1$V 可忽略。② 微电流——$I_R=1$mA、$R_{e2}=1$kΩ，解 $I_O=26\,\mu\text{A}\cdot\ln(1000/I_O[\mu\text{A}])$ 得 $I_O\approx69\,\mu$A；若目标 $10\,\mu$A，取 $R_{e2}\approx\dfrac{26\,\text{mV}\cdot\ln100}{10\,\mu\text{A}}\approx12$kΩ。</p>
+<p class="note"><span class="tag">多路输出（bb3.3 p.15–16）</span>同一个 $I_R$ 可同时驱动"微电流 + 镜像 + 两路比例"：某 15V 电路（$V_{BE}=0.7$V、$\beta\gg1$）把 R 支路与 T1 的 1kΩ 发射极电阻串起来，写 KVL 得 $15-I_RR_1-0.7-0.7-I_R\times1\text{k}\Omega=0$ → $R_1=12.6$kΩ；共同的 $V_{BE}$ 让各管发射极同电位，于是 $I_R\times1\text{k}\Omega=I_2R_2=I_3R_3$，取 $I_2=1$mA、$I_3=0.5$mA 得 $R_2=1$kΩ、$R_3=2$kΩ。这类题的抓手仍是"同 $V_{BE}$ → 发射极电阻上的电压相同 → 电流按电阻反比分配"。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(5)</span>换成 MOS 管：栅极不取电流，镜像更"干净"</h4>
+<p>把 BJT 换成 MOS（bb1.4 p.27–28）：饱和区仍是平方律，但栅极电流为零，所以镜像管没有 $2I_B$ 的分流误差；同时可以用 $W/L$ 直接设计电流比（同一 $V_{GS}$ 下 $I_D\propto W/L$）。代价是沟道长度调制 $\lambda$ 让输出端也有有限内阻 $r_o$。</p>
+<p><b>结构对应</b>：NMOS 镜像就是"源极都接地、T1 栅漏短接、R 从 $V_{DD}$ 接到公共栅极节点、T2 漏极输出"；PMOS 则源极接 $V_{DD}$、R 从公共栅极节点接地（本章例题）。栅极不取电流，所以没有 $2I_B$ 分流项。</p>
+<p><b>模型</b>：所有 MOS 都只需两把尺子——转移特性与输出特性。本课程约定（bb1.4 p.28）：$I_D=K(V_{GS}-V_T)^2$，$K=\dfrac{\mu C_{ox}W}{2L}$；饱和条件：N 沟道 $V_{GS}&gt;V_T$ 且 $V_{DS}\ge V_{GS}-V_T$，P 沟道 $V_{GS}&lt;V_T$ 且 $V_{DS}\le V_{GS}-V_T$（带符号写法，P 沟道 $V_T&lt;0$）。</p>
+<div class="formula-key"><span class="fname">MOS 镜像（bb1.4 p.27–28）</span>
+NMOS 镜像：$I_R=\dfrac{V_{DD}-V_{GS}}{R}$（栅流为 0），$I_O=I_R$（两管匹配、忽略沟长调制）；PMOS 对偶：源极接 $V_{DD}$，$I_R=\dfrac{V_{DD}-V_{SG}}{R}$，$I_O=I_R$。<br>
+考虑沟道长度调制：$I_D=K(V_{GS}-V_T)^2(1+\lambda V_{DS})$，故 $\dfrac{I_O}{I_R}=\dfrac{1+\lambda V_{DS2}}{1+\lambda V_{DS1}}$；输出电阻 $R_o\approx r_{o2}=\dfrac{1}{\lambda I_O}$。<br>
+尺寸比：若 $(W/L)_2=n(W/L)_1$ 且其余匹配，则 $I_O=nI_R$（同一 $V_{GS}$）。
+</div>
+<p><b>二极管接法为什么一定饱和</b>：栅漏短接使 $V_{DS}=V_{GS}$。对增强型 NMOS（$V_T&gt;0$），$V_{DS}=V_{GS}&gt;V_{GS}-V_T$，满足饱和条件；对增强型 PMOS（$V_T&lt;0$），$V_{DS}=V_{GS}&lt;V_{GS}-V_T$，同样满足。所以镜像里的参考管只要导通就工作在饱和区——这正是这类题要证的结论。</p>
+<div class="warn"><span class="tag">K 的两种写法</span>本课程与本章例题都把 $K$ 写成已经含 $1/2$ 的形式：$I_D=K(V_{GS}-V_T)^2$，$K=\frac{\mu C_{ox}W}{2L}$。有些教材把 $K$ 定义为 $\mu C_{ox}W/L$，此时 $I_D=\frac12K(V_{GS}-V_T)^2$——代入前一定先看清 $K$ 的定义，两套公式不能混用。P 沟道若全程带符号写：$V_T=-0.7$V 是负数，方程 $I_D=K(V_{GS}-V_T)^2$ 里代 $V_{GS}&lt;0$、$V_T&lt;0$ 即可；也可以换成 $V_{SG}$、$|V_T|$ 写 $I_D=K(V_{SG}-|V_T|)^2$。</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(6)</span>内阻：Early 效应 / 沟道长度调制 → $r_{ce}$ / $r_o$ → $R_o$</h4>
+<p>电流源"稳不稳"最终归结为一个数：从输出端看进去的交流内阻 $R_o$。它不是额外接的电阻，而是器件输出伏安特性不水平造成的——BJT 的 $i_C$–$v_{CE}$ 曲线因 Early 效应略上翘，MOS 的 $i_D$–$v_{DS}$ 曲线因沟道长度调制略上翘；上翘越平缓，$R_o$ 越大。</p>
+<div class="figwrap">
+<svg viewBox="0 0 760 360" width="730" role="img" aria-label="Early 效应与沟道长度调制决定输出内阻">
+  <defs><marker id="c3a-ar4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#57606a"/></marker></defs>
+  <!-- 左：BJT -->
+  <text x="190" y="28" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">BJT：Early 效应（基区宽度调制）</text>
+  <line x1="30" y1="270" x2="380" y2="270" stroke="#243b53" stroke-width="2" marker-end="url(#c3a-ar4)"/>
+  <line x1="100" y1="270" x2="100" y2="55" stroke="#243b53" stroke-width="2" marker-end="url(#c3a-ar4)"/>
+  <text x="386" y="276" font-size="13">v<tspan baseline-shift="sub" font-size="9">CE</tspan></text>
+  <text x="80" y="52" font-size="13">i<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+  <text x="22" y="290" font-size="11.5" fill="#57606a">−V<tspan baseline-shift="sub" font-size="9">A</tspan></text>
+  <line x1="30" y1="270" x2="100" y2="270" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="30" y1="270" x2="100" y2="256" stroke="#2b5d9e" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="100" y1="256" x2="370" y2="202" stroke="#2b5d9e" stroke-width="2.2"/>
+  <line x1="30" y1="270" x2="100" y2="249" stroke="#2b5d9e" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="100" y1="249" x2="370" y2="168" stroke="#2b5d9e" stroke-width="2.2"/>
+  <line x1="30" y1="270" x2="100" y2="242" stroke="#2b5d9e" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="100" y1="242" x2="370" y2="134" stroke="#2b5d9e" stroke-width="2.2"/>
+  <text x="376" y="202" font-size="11" fill="#2b5d9e">i<tspan baseline-shift="sub" font-size="8">B1</tspan></text>
+  <text x="376" y="172" font-size="11" fill="#2b5d9e">i<tspan baseline-shift="sub" font-size="8">B2</tspan></text>
+  <text x="376" y="138" font-size="11" fill="#2b5d9e">i<tspan baseline-shift="sub" font-size="8">B3</tspan></text>
+  <circle cx="230" cy="210" r="4" fill="#c0392b"/>
+  <text x="236" y="206" font-size="12" fill="#c0392b" font-weight="bold">Q</text>
+  <line x1="230" y1="210" x2="300" y2="210" stroke="#8b949e" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="300" y1="210" x2="300" y2="189" stroke="#8b949e" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="252" y="226" font-size="11" fill="#57606a">ΔV<tspan baseline-shift="sub" font-size="8">CE</tspan></text>
+  <text x="306" y="200" font-size="11" fill="#57606a">ΔI<tspan baseline-shift="sub" font-size="8">C</tspan></text>
+  <text x="40" y="312" font-size="12" fill="#243b53">斜率 = 1/r<tspan baseline-shift="sub" font-size="9">ce</tspan>；Q 点处 r<tspan baseline-shift="sub" font-size="9">ce</tspan> = (V<tspan baseline-shift="sub" font-size="9">A</tspan>+V<tspan baseline-shift="sub" font-size="9">CEQ</tspan>)/I<tspan baseline-shift="sub" font-size="9">CQ</tspan> ≈ V<tspan baseline-shift="sub" font-size="9">A</tspan>/I<tspan baseline-shift="sub" font-size="9">CQ</tspan></text>
+  <text x="40" y="336" font-size="11.5" fill="#57606a">外推交于 −V<tspan baseline-shift="sub" font-size="8">A</tspan>；V<tspan baseline-shift="sub" font-size="8">A</tspan> 典型 50–300V（bb1.3 p.30）</text>
+  <!-- 右：MOS -->
+  <text x="600" y="28" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">MOS：沟道长度调制 λ</text>
+  <line x1="420" y1="270" x2="745" y2="270" stroke="#243b53" stroke-width="2" marker-end="url(#c3a-ar4)"/>
+  <line x1="490" y1="270" x2="490" y2="55" stroke="#243b53" stroke-width="2" marker-end="url(#c3a-ar4)"/>
+  <text x="744" y="292" font-size="13" text-anchor="end">v<tspan baseline-shift="sub" font-size="9">DS</tspan></text>
+  <text x="470" y="52" font-size="13">i<tspan baseline-shift="sub" font-size="9">D</tspan></text>
+  <text x="408" y="290" font-size="11.5" fill="#57606a">−1/λ</text>
+  <line x1="420" y1="270" x2="490" y2="270" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="420" y1="270" x2="490" y2="256" stroke="#2b5d9e" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="490" y1="256" x2="735" y2="207" stroke="#2b5d9e" stroke-width="2.2"/>
+  <line x1="420" y1="270" x2="490" y2="249" stroke="#2b5d9e" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="490" y1="249" x2="735" y2="176" stroke="#2b5d9e" stroke-width="2.2"/>
+  <line x1="420" y1="270" x2="490" y2="242" stroke="#2b5d9e" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="490" y1="242" x2="735" y2="144" stroke="#2b5d9e" stroke-width="2.2"/>
+  <text x="742" y="207" font-size="11" fill="#2b5d9e">i<tspan baseline-shift="sub" font-size="8">D1</tspan></text>
+  <text x="742" y="180" font-size="11" fill="#2b5d9e">i<tspan baseline-shift="sub" font-size="8">D2</tspan></text>
+  <text x="742" y="148" font-size="11" fill="#2b5d9e">i<tspan baseline-shift="sub" font-size="8">D3</tspan></text>
+  <circle cx="620" cy="210" r="4" fill="#c0392b"/>
+  <text x="626" y="206" font-size="12" fill="#c0392b" font-weight="bold">Q</text>
+  <line x1="620" y1="210" x2="690" y2="210" stroke="#8b949e" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="690" y1="210" x2="690" y2="189" stroke="#8b949e" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="642" y="226" font-size="11" fill="#57606a">ΔV<tspan baseline-shift="sub" font-size="8">DS</tspan></text>
+  <text x="696" y="200" font-size="11" fill="#57606a">ΔI<tspan baseline-shift="sub" font-size="8">D</tspan></text>
+  <text x="430" y="312" font-size="12" fill="#243b53">斜率 = λI<tspan baseline-shift="sub" font-size="9">D</tspan> = 1/r<tspan baseline-shift="sub" font-size="9">o</tspan>；r<tspan baseline-shift="sub" font-size="9">o</tspan> ≈ 1/(λI<tspan baseline-shift="sub" font-size="9">DQ</tspan>)</text>
+  <text x="430" y="336" font-size="11.5" fill="#57606a">i<tspan baseline-shift="sub" font-size="8">D</tspan> = K(v<tspan baseline-shift="sub" font-size="8">GS</tspan>−V<tspan baseline-shift="sub" font-size="8">T</tspan>)<tspan baseline-shift="super" font-size="8">2</tspan>(1+λv<tspan baseline-shift="sub" font-size="8">DS</tspan>)（bb1.4 p.27）</text>
+  <text x="190" y="356" font-size="10.5" text-anchor="middle" fill="#8b949e">（为看清斜率，图中斜率已夸大）</text>
+</svg>
+</div>
+<div class="formula-key"><span class="fname">输出内阻的统一算法</span>
+BJT：$r_{ce}=\dfrac{V_A+V_{CEQ}}{I_{CQ}}\approx\dfrac{V_A}{I_{CQ}}$（$V_A$ 为 Early 电压）；MOS：$r_o\approx\dfrac{1}{\lambda I_{DQ}}$。<br>
+基本镜像：$R_o\approx r_{ce2}$（BJT）/ $r_{o2}$（MOS）。<br>
+带发射极（源极）退化电阻（比例、微电流）：$R_o\approx r_{ce2}\big[1+g_{m2}(R_{e2}\parallel r_{\pi2})\big]$（BJT）$+\,R_{e2}\parallel r_{\pi2}$；MOS 对偶 $R_o\approx r_{o2}(1+g_{m2}R_{s2})$。<br>
+反馈型：$r_o\approx\dfrac{\beta}{2}r_c'$（bb3.3 p.9）。<br>
+其中 $g_{m2}=\dfrac{I_{OQ}}{V_T}$、$r_{\pi2}=\dfrac{\beta}{g_{m2}}$（BJT）；MOS 的 $g_{m2}=2K(V_{GS}-V_T)=2\sqrt{KI_{DQ}}$（本课程 $I_D=K(V_{GS}-V_T)^2$ 约定，bb1.4 p.28）。
+</div>
+<p><b>怎么求 $R_o$</b>：把独立源置零，在输出端加测试电压 $v_x$，求流入输出端的电流 $i_x$，则 $R_o=v_x/i_x$。对基本镜像，T1 二极管把公共基极（栅极）钳成低阻节点，T2 的基极/栅极交流近似接地，输出端只看得到 T2 自己的 $r_{ce2}$/$r_{o2}$；对比例、微电流，T2 发射极多了 $R_{e2}$，它就是电流串联负反馈——$i_x$ 在 $R_{e2}$ 上产生压降，反过来减小 $v_\pi$，使同样的 $v_x$ 只能产生更小的 $i_x$，故 $R_o$ 被抬高约 $1+g_{m2}R_{e2}$ 倍（把 $R_{e2}$ 与 $r_{\pi2}$ 并联是考虑基极分流）。</p>
+<p><b>数量级</b>：$V_A=100$V、$I_O=1$mA 时 $r_{ce}\approx100$kΩ；输出管带 $R_{e2}$ 退化（如 1kΩ）时 $g_mR_{e2}$ 在几十倍量级，$R_o$ 可被抬到 MΩ 级；$I_O$ 降到 10μA 时 $r_{ce}$ 先升到 10MΩ 量级，$R_o$ 更高。小电流 + 发射极退化能给出极高的交流内阻，但 $R_{e2}$ 上要留直流压降，输出端可用的合规电压范围会变小。</p>
+<p class="note"><span class="tag">有源负载</span>把放大级的 $R_C$ 换成电流源（bb3.3 p.10；bb3.2 p.3）：直流工作点由电流源设定，输出管只需留一个 $V_{CEsat}$ 的压降，不必像大 $R_C$ 那样吃掉大量电源电压；而交流内阻是 $r_o$ 量级，所以空载电压增益可写成 $A_v\approx-g_m r_o$，比电阻负载大得多。注意：求交流增益时电流源要换成 $r_o$，不能当理想开路；同时放大器自身的 $r_o$ 也和负载电流源内阻并联。</p>
+<p class="note"><span class="tag">电流源设计的两把尺</span>由以上推导可直接回答"电流源设计要考虑什么"：一是<b>输出电流的大小与稳定性</b>（$I_O$ 由 $I_R$ 定，且尽量少受电源、温度、$\beta$、工艺离散影响）；二是<b>输出交流内阻 $R_o$ 要足够大</b>（作有源负载提高增益，作偏置提高共模抑制）。工程上还要兼顾合规电压（输出摆幅）、功耗与芯片面积。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(7)</span>例题：直流计算 + 设计指标</h4>
+<p>第一题是 <b>MOS 镜像的直流计算</b>：先判断并证明参考管处于饱和区，再由 $I_R=100\mu$A 反推 R；第二题是 <b>电流源设计指标</b>：按"电流大小 → 稳定性 → 内阻"三句话答。重绘电路里 T1、T2 均为 P 沟道增强型：源极都接 $+3$V，栅极相连并接到 T1 漏极，R 从 T1 漏极接地，T2 漏极输出 $I_O$。</p>
+
+<div class="ex" id="ex-P2-二-2"><div class="ex-hd"><b>例（2016–17 秋 A 卷 · 计算）</b></div><div class="ex-bd"><div class="stem"><p>镜像电流源电路如图 2-2，T1、T2 为 P 沟道增强型 MOS 管，两管参数匹配，开启电压 $V_T=-0.7\text{V}$，$K=1\text{mA/V}^2$，$r_{ds}=\infty$。1) 叙述 MOS 管工作于饱和区的条件，并证明 T1 管工作于饱和区。2) 若要 $I_R=100\mu\text{A}$，电阻 R 应取多大？</p>
+<figure class="fig"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>1) 饱和条件：$V_{GS}&lt;V_T$（即 $V_{GS}&lt;-0.7\text{V}$）且 $V_{DS}\le V_{GS}-V_T$；T1 因 $V_{DS}=V_{GS}$ 恒满足该式，必工作于饱和区。2) $R\approx19.8\text{k}\Omega\approx20\text{k}\Omega$</div></details></div></div>
+<div class="figwrap">
+<svg viewBox="0 0 660 400" width="620" role="img" aria-label="例题P2-二-2电路重绘">
+  <defs><marker id="c3a-ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- +3V 电源轨 -->
+  <circle cx="105" cy="60" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <line x1="109" y1="60" x2="420" y2="60" stroke="#243b53" stroke-width="2.5"/>
+  <text x="54" y="53" font-size="13.5" fill="#2b5d9e" font-weight="bold">+3V</text>
+  <!-- T1（PMOS，源极在上） -->
+  <line x1="180" y1="60" x2="180" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="173,96 187,96 180,112" fill="#243b53"/>
+  <line x1="180" y1="130" x2="180" y2="220" stroke="#243b53" stroke-width="3"/>
+  <line x1="195" y1="145" x2="195" y2="205" stroke="#243b53" stroke-width="3.5"/>
+  <line x1="195" y1="175" x2="355" y2="175" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="260" y1="175" x2="260" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="260" cy="175" r="3" fill="#243b53"/>
+  <line x1="180" y1="220" x2="180" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="180" cy="280" r="3" fill="#243b53"/>
+  <line x1="260" y1="280" x2="180" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <text x="140" y="200" font-size="14" font-weight="bold">T1</text>
+  <text x="128" y="290" font-size="11.5" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">G</tspan></text>
+  <!-- R 与 I_R -->
+  <line x1="180" y1="280" x2="180" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="171" y="300" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="180" y1="340" x2="180" y2="370" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="180" y1="346" x2="180" y2="362" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar5)"/>
+  <text x="163" y="356" font-size="12" text-anchor="end" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">R</tspan></text>
+  <text x="200" y="324" font-size="13">R = ?</text>
+  <line x1="170" y1="374" x2="190" y2="374" stroke="#243b53" stroke-width="2"/>
+  <line x1="174" y1="379" x2="186" y2="379" stroke="#243b53" stroke-width="2"/>
+  <line x1="178" y1="384" x2="182" y2="384" stroke="#243b53" stroke-width="2"/>
+  <!-- T2（PMOS 镜像输出） -->
+  <line x1="370" y1="60" x2="370" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="363,96 377,96 370,112" fill="#243b53"/>
+  <line x1="370" y1="130" x2="370" y2="220" stroke="#243b53" stroke-width="3"/>
+  <line x1="355" y1="145" x2="355" y2="205" stroke="#243b53" stroke-width="3.5"/>
+  <line x1="370" y1="220" x2="370" y2="330" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="370" y1="248" x2="370" y2="272" stroke="#c0392b" stroke-width="2" marker-end="url(#c3a-ar5)"/>
+  <text x="384" y="260" font-size="13.5" fill="#c0392b" font-weight="bold">I<tspan baseline-shift="sub" font-size="10">O</tspan></text>
+  <circle cx="370" cy="330" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="330" y="200" font-size="14" font-weight="bold">T2</text>
+  <text x="36" y="234" font-size="11.5" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">GS</tspan> = V<tspan baseline-shift="sub" font-size="9">G</tspan> − 3V</text>
+  <text x="40" y="260" font-size="11.5" fill="#57606a">T1 栅漏短接</text>
+  <text x="40" y="280" font-size="11.5" fill="#57606a">V<tspan baseline-shift="sub" font-size="8">DS</tspan> = V<tspan baseline-shift="sub" font-size="8">GS</tspan></text>
+  <text x="210" y="352" font-size="11.5" fill="#57606a">两管匹配：V<tspan baseline-shift="sub" font-size="8">T</tspan> = −0.7V，K = 1mA/V<tspan baseline-shift="super" font-size="8">2</tspan>，r<tspan baseline-shift="sub" font-size="8">ds</tspan> = ∞</text>
+  <text x="40" y="394" font-size="11.5" fill="#57606a">PMOS 源极接 +3V、漏极在下；栅极公共节点同时是 T1 漏极，经 R 接地</text>
+</svg>
+</div>
+<p class="note"><span class="tag">复盘</span>① 二极管接法使 $V_{DS}=V_{GS}$；对 P 沟道（$V_T&lt;0$），$V_{GS}&lt;V_T$ 时 $V_{DS}=V_{GS}&lt;V_{GS}-V_T$，所以 T1 只要导通就必在饱和区。② 两管匹配、忽略沟长调制：$I_O=I_R=100\mu$A。③ 代入 $I_D=K(V_{GS}-V_T)^2$：$(V_{GS}+0.7)^2=0.1$ → $V_{GS}+0.7=\pm0.316$V，取满足 $V_{GS}&lt;-0.7$V 的 $V_{GS}\approx-1.016$V（另一根 $-0.384$V 不导通，舍去）；于是 $V_G=3+V_{GS}\approx1.984$V，$R=V_G/I_R\approx19.8\text{k}\Omega$。<b>别把 $V_T=-0.7$V 当成 +0.7V 代。</b></p>
+
+<div class="ex" id="ex-P5-一-6"><div class="ex-hd"><b>例（期末卷（参考答案版） · 填空）</b></div><div class="ex-bd"><div class="stem"><p>设计电流源电路时，除了考虑合适的输出电流大小外，还需要考虑的主要设计指标有 ________（至少回答 2 个指标）。</p></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>输出电流的稳定性、提高（提升）等效输出交流阻抗（即 $r_o$ 要大）</div></details></div></div>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-c2d.html" title="多级放大电路：增益怎么&quot;攒&quot;，耦合付什么代价">← 上一知识点</a><a class="pager-home" href="ch3.html">第三章 目录</a><a href="card-c3b.html" title="差分放大电路：半电路法、双端/单端 Ad/Ac 与 CMRR">下一知识点 →</a></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

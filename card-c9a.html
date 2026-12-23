@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 1 个知识点 · 直流电源：从交流到稳定直流的一条链 · 第九章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch9" data-card="c9a">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="c9a" aria-pressed="false" aria-label="收藏：直流电源：从交流到稳定直流的一条链" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch9.html">第九章 直流电源</a></div><div class="pos">第九章 · 第 1 / 1 个知识点</div></div></div>
+<div class="kp" id="c9a">
+<h3>直流电源：从交流到稳定直流的一条链</h3>
+<p class="lead"><b>一句话：变压把电压降到合适值，整流把双向交流变成单向脉动，滤波用电容把脉动抹平，稳压再用反馈把输出电压钉住。</b>拿到一张电源电路图，先按这四步把它拆开；每一步只盯两个量：<b>输出平均电压</b>和<b>二极管承受的最大反压</b>。这张卡先把三种整流的系数、每管电流和选管公式摆清，再给出一套“节点电压 / 最大反压”的通用算法，最后用一道串联型稳压例题把“稳压”这一环落到具体电路上。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>它是什么：四环节各干一件事</h4>
+<div class="figwrap">
+<svg viewBox="0 0 760 305" width="740" role="img" aria-label="直流电源四环节框图">
+  <defs><marker id="c9a-ar1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2b5d9e"/></marker></defs>
+  <!-- 输入 -->
+  <line x1="4" y1="99" x2="38" y2="99" stroke="#2b5d9e" stroke-width="2" marker-end="url(#c9a-ar1)"/>
+  <text x="6" y="86" font-size="12" fill="#57606a">~220 V</text>
+  <!-- 五个方框 -->
+  <rect x="40" y="70" width="110" height="58" rx="5" fill="#eef3fa" stroke="#243b53" stroke-width="2"/>
+  <text x="95" y="97" font-size="15" font-weight="bold" text-anchor="middle" fill="#243b53">变压</text>
+  <text x="95" y="117" font-size="11.5" text-anchor="middle" fill="#57606a">220 V → U<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <rect x="190" y="70" width="110" height="58" rx="5" fill="#eef3fa" stroke="#243b53" stroke-width="2"/>
+  <text x="245" y="97" font-size="15" font-weight="bold" text-anchor="middle" fill="#243b53">整流</text>
+  <text x="245" y="117" font-size="11.5" text-anchor="middle" fill="#57606a">单向脉动</text>
+  <rect x="340" y="70" width="110" height="58" rx="5" fill="#eef3fa" stroke="#243b53" stroke-width="2"/>
+  <text x="395" y="97" font-size="15" font-weight="bold" text-anchor="middle" fill="#243b53">滤波</text>
+  <text x="395" y="117" font-size="11.5" text-anchor="middle" fill="#57606a">电容储能</text>
+  <rect x="490" y="70" width="110" height="58" rx="5" fill="#eef3fa" stroke="#243b53" stroke-width="2"/>
+  <text x="545" y="97" font-size="15" font-weight="bold" text-anchor="middle" fill="#243b53">稳压</text>
+  <text x="545" y="117" font-size="11.5" text-anchor="middle" fill="#57606a">反馈钉住</text>
+  <rect x="640" y="70" width="110" height="58" rx="5" fill="#eef3fa" stroke="#243b53" stroke-width="2"/>
+  <text x="695" y="97" font-size="15" font-weight="bold" text-anchor="middle" fill="#243b53">负载</text>
+  <text x="695" y="117" font-size="11.5" text-anchor="middle" fill="#57606a">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <!-- 级间箭头与电压标注 -->
+  <line x1="150" y1="99" x2="188" y2="99" stroke="#2b5d9e" stroke-width="2" marker-end="url(#c9a-ar1)"/>
+  <line x1="300" y1="99" x2="338" y2="99" stroke="#2b5d9e" stroke-width="2" marker-end="url(#c9a-ar1)"/>
+  <line x1="450" y1="99" x2="488" y2="99" stroke="#2b5d9e" stroke-width="2" marker-end="url(#c9a-ar1)"/>
+  <line x1="600" y1="99" x2="638" y2="99" stroke="#2b5d9e" stroke-width="2" marker-end="url(#c9a-ar1)"/>
+  <text x="169" y="88" font-size="12.5" text-anchor="middle" fill="#2b5d9e">u<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <text x="319" y="88" font-size="12.5" text-anchor="middle" fill="#2b5d9e">u<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <text x="469" y="88" font-size="12.5" text-anchor="middle" fill="#2b5d9e">u<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+  <text x="619" y="88" font-size="12.5" text-anchor="middle" fill="#2b5d9e">U<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <!-- 各级输出波形 -->
+  <line x1="40" y1="200" x2="150" y2="200" stroke="#8b949e" stroke-width="2"/>
+  <path d="M40,200 Q67,162 95,200 Q122,238 150,200" fill="none" stroke="#2b5d9e" stroke-width="2.5"/>
+  <text x="95" y="238" font-size="12.5" text-anchor="middle" fill="#2b5d9e">U<tspan baseline-shift="sub" font-size="9">2</tspan>~（正弦）</text>
+  <text x="95" y="253" font-size="11.5" text-anchor="middle" fill="#57606a">副边交流</text>
+  <line x1="190" y1="200" x2="300" y2="200" stroke="#8b949e" stroke-width="2"/>
+  <path d="M190,200 Q217,162 245,200 Q272,162 300,200" fill="none" stroke="#2b5d9e" stroke-width="2.5"/>
+  <text x="245" y="238" font-size="12.5" text-anchor="middle" fill="#2b5d9e">u<tspan baseline-shift="sub" font-size="9">p</tspan>（单向脉动）</text>
+  <text x="245" y="253" font-size="11.5" text-anchor="middle" fill="#57606a">只有正方向</text>
+  <line x1="340" y1="200" x2="450" y2="200" stroke="#8b949e" stroke-width="2"/>
+  <path d="M340,196 Q352,187 364,195 Q376,203 388,194 Q400,186 412,195 Q424,203 436,194 Q444,189 450,195" fill="none" stroke="#2b5d9e" stroke-width="2.5"/>
+  <text x="395" y="238" font-size="12.5" text-anchor="middle" fill="#2b5d9e">u<tspan baseline-shift="sub" font-size="9">C</tspan>（小纹波）</text>
+  <text x="395" y="253" font-size="11.5" text-anchor="middle" fill="#57606a">电容充放电</text>
+  <line x1="490" y1="200" x2="600" y2="200" stroke="#8b949e" stroke-width="2"/>
+  <line x1="490" y1="194" x2="600" y2="194" stroke="#c0392b" stroke-width="3"/>
+  <text x="545" y="238" font-size="12.5" text-anchor="middle" fill="#c0392b">U<tspan baseline-shift="sub" font-size="9">O</tspan>（稳定直流）</text>
+  <text x="545" y="253" font-size="11.5" text-anchor="middle" fill="#57606a">基本不随 V<tspan baseline-shift="sub" font-size="9">I</tspan>、R<tspan baseline-shift="sub" font-size="9">L</tspan> 变</text>
+  <text x="40" y="287" font-size="12.5" fill="#57606a">每一级只改变波形或幅值，不产生能量：交流 → 单向脉动 → 平滑直流 → 稳定直流（bb9.2 p.3）</text>
+</svg>
+<div class="figcap">图 1　直流电源的四环节：变压 → 整流 → 滤波 → 稳压 → 负载</div>
+</div>
+<p><b>物理本质</b>：能量全部来自电网，后三级不产生能量，只做“整形”——<b>整流</b>靠二极管的单向导电，把负半周“翻”到正半周或直接删掉；<b>滤波</b>靠电容储能，电压高时充电、电压低时放电，把脉动变成带小纹波的直流；<b>稳压</b>靠负反馈，把输出电压与基准比较，自动调整调整管的压降，使 $U_O$ 基本不随 $V_I$ 和负载变化。后半段（滤波、稳压）的输入都是前一级送来的“粗糙直流”，所以画图时每一步都要先问：<b>这一级看到的是交流、脉动，还是已经平滑的直流？</b></p>
+<p class="note"><span class="tag">先把峰值摆出来</span>副边电压有效值 $U_2$ 与峰值 $V_P$ 的关系固定：$V_P=\sqrt2 U_2$。后面所有“0.45 / 0.9”都是把 $V_P\sin\omega t$ 在一个周期内积分再除以 $\pi$ 的结果；所有“$\sqrt2$ / $2\sqrt2$”都是把 $V_P$ 换成 $U_2$ 的结果。<b>先把 $V_P$ 算出来，再套系数</b>，就不容易把半波、全波、桥式的系数记混。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>整流：只用二极管的单向导电</h4>
+<p><b>为什么能整流</b>：二极管正偏导通、反偏截止。把副边交流 $v_i=V_P\sin\omega t$ 加在“二极管 + 负载”上：正半周二极管导通，电流从绕组经二极管流进负载；负半周二极管截止，负载上电压为零。输出只剩正半周，这就是“单向脉动”（bb9.2 p.4）。</p>
+<p class="note"><span class="tag">坐标系先定</span>以下把输入峰值记为 $V_P=\sqrt2U_2$。半波、桥式的 $U_2$ 取整流输入的有效值；<b>全波中心抽头的 $U_2$ 取每个半绕组的有效值</b>（两个半绕组等幅反相，中心抽头为参考）。这样三种电路里“每只管看到的最大反压”才能用同一套 $V_P$ 记号；若题目把全波两个半绕组的总电压记作 $U_2$，把下面全波式中的 $U_2$ 换成 $U_2/2$ 即可。</p>
+<div class="figwrap">
+<svg viewBox="0 0 760 330" width="740" role="img" aria-label="半波整流电路与波形">
+  <defs>
+    <marker id="c9a-ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="c9a-ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b949e"/></marker>
+  </defs>
+  <!-- 交流源 -->
+  <circle cx="80" cy="150" r="22" fill="none" stroke="#243b53" stroke-width="2.5"/>
+  <text x="80" y="157" font-size="17" text-anchor="middle" fill="#243b53">~</text>
+  <text x="40" y="145" font-size="13.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <!-- 上导线、二极管、负载 -->
+  <line x1="80" y1="128" x2="80" y2="85" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="80" y1="85" x2="190" y2="85" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="190,75 190,95 225,85" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="225" y1="73" x2="225" y2="97" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="225" y1="85" x2="480" y2="85" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="480" y1="85" x2="480" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="472" y="130" width="16" height="60" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="480" y1="190" x2="480" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <!-- 下导线与地 -->
+  <line x1="80" y1="172" x2="80" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="80" y1="245" x2="480" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="280" y1="245" x2="280" y2="253" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="268" y1="253" x2="292" y2="253" stroke="#243b53" stroke-width="2"/>
+  <line x1="272" y1="259" x2="288" y2="259" stroke="#243b53" stroke-width="2"/>
+  <line x1="276" y1="265" x2="284" y2="265" stroke="#243b53" stroke-width="2"/>
+  <!-- 节点、标号 -->
+  <text x="160" y="74" font-size="12.5" fill="#2b5d9e" font-weight="bold">A</text>
+  <text x="320" y="74" font-size="12.5" fill="#2b5d9e" font-weight="bold">B</text>
+  <text x="200" y="66" font-size="13">D</text>
+  <text x="462" y="162" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <!-- 电流方向：正半周 A→B，经 R_L 向下 -->
+  <line x1="135" y1="100" x2="175" y2="100" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar2)"/>
+  <text x="136" y="116" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">D</tspan></text>
+  <line x1="455" y1="112" x2="455" y2="152" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar2)"/>
+  <text x="442" y="132" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <!-- 输出极性 -->
+  <line x1="505" y1="85" x2="505" y2="245" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="514" y="96" font-size="13" fill="#c0392b">+</text>
+  <text x="514" y="244" font-size="13" fill="#c0392b">−</text>
+  <text x="526" y="170" font-size="13" fill="#c0392b" font-weight="bold">u<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <!-- 波形：输入全波，输出只正半周 -->
+  <line x1="560" y1="110" x2="740" y2="110" stroke="#8b949e" stroke-width="2"/>
+  <path d="M560,110 Q605,82 650,110 Q695,138 740,110" fill="none" stroke="#2b5d9e" stroke-width="2.5"/>
+  <text x="560" y="80" font-size="12.5" fill="#2b5d9e">v<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+  <text x="724" y="128" font-size="12" fill="#57606a">ωt</text>
+  <line x1="560" y1="210" x2="740" y2="210" stroke="#8b949e" stroke-width="2"/>
+  <path d="M560,210 Q605,182 650,210 L740,210" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="560" y="180" font-size="12.5" fill="#c0392b">u<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <text x="724" y="228" font-size="12" fill="#57606a">ωt</text>
+  <line x1="650" y1="88" x2="650" y2="236" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="560" y="272" font-size="11.5" fill="#57606a">正半周 D 通；负半周 D 断 → u<tspan baseline-shift="sub" font-size="8">O</tspan>=0</text>
+</svg>
+<div class="figcap">图 2　半波整流：D 只在正半周导通，输出只剩正半周（bb9.2 p.4）</div>
+</div>
+<p><b>看图顺序</b>：① 正半周，A 比 B 高，D 正偏导通，电流从 A 经 D 流向 B，再向下流过 R<sub>L</sub>；② 负半周，D 反偏截止，负载上没有电流；③ 所以波形是“半波浪”，输出只在正半周出现。二极管的三角形从左指向右（A→B），这标明了导通方向；图上电流箭头也是 A→B、R<sub>L</sub> 向下。</p>
+<div class="formula-key"><span class="fname">半波整流（bb9.2 p.5）</span>平均输出：$V_O=\dfrac{1}{T}\int_0^{T/2}V_P\sin\omega t\,dt=\dfrac{V_P}{\pi}\approx0.45U_2$<br>输出电流：$I_O=\dfrac{V_O}{R_L}$；单管平均电流：$I_D=I_O$（只有一个二极管，全部负载电流都要经过它）<br>选管（按 10% 裕量）：$I_{DM}\ge1.1\dfrac{V_P}{\pi R_L}$，$\qquad V_{RM}\ge1.1V_P=1.1\sqrt2U_2$<br>脉动系数：$S=\dfrac{\text{基波峰值}}{\text{平均输出}}=\dfrac{\pi}{2}\approx1.57$</div>
+<p class="note"><span class="tag">半波的特点</span>结构最简单，只用一只二极管；但只利用了半个周期，能量转换效率低，输出脉动很大（$S=\pi/2$），后面的电容和稳压器负担重（bb9.2 p.4）。所以除了极简单、极便宜的场合，通常用全波或桥式。</p>
+<p><b>全波（中心抽头）</b>：把副边做成两个等幅反相的半绕组，中心抽头接地（或接负载回流端），两端 A、B 各接一只二极管，两只二极管的阴极接在一起作为输出节点 C（bb9.2 p.6）。正半周 A 高，D1 导通、D2 截止；负半周 B 高，D2 导通、D1 截止。负载上每个半周都有电流，输出为全波。</p>
+<div class="figwrap">
+<svg viewBox="0 0 760 490" width="740" role="img" aria-label="全波中心抽头整流电路与波形">
+  <defs>
+    <marker id="c9a-ar4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="c9a-ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b949e"/></marker>
+  </defs>
+  <!-- 两半绕组（等效为两个反相交流源，中心抽头接地） -->
+  <circle cx="80" cy="110" r="20" fill="none" stroke="#243b53" stroke-width="2.5"/>
+  <text x="80" y="117" font-size="17" text-anchor="middle" fill="#243b53">~</text>
+  <circle cx="80" cy="190" r="20" fill="none" stroke="#243b53" stroke-width="2.5"/>
+  <text x="80" y="197" font-size="17" text-anchor="middle" fill="#243b53">~</text>
+  <line x1="80" y1="130" x2="80" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="80" cy="150" r="3" fill="#243b53"/>
+  <line x1="80" y1="150" x2="45" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="45" y1="150" x2="45" y2="162" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="33" y1="162" x2="57" y2="162" stroke="#243b53" stroke-width="2"/>
+  <line x1="37" y1="168" x2="53" y2="168" stroke="#243b53" stroke-width="2"/>
+  <line x1="41" y1="174" x2="49" y2="174" stroke="#243b53" stroke-width="2"/>
+  <text x="84" y="143" font-size="11.5" fill="#57606a">中心抽头接地</text>
+  <!-- 上半绕组端 A -->
+  <line x1="80" y1="90" x2="80" y2="65" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="80" y1="65" x2="170" y2="65" stroke="#243b53" stroke-width="2.5"/>
+  <text x="104" y="103" font-size="12.5" fill="#2b5d9e">v<tspan baseline-shift="sub" font-size="9">A</tspan></text>
+  <text x="158" y="54" font-size="12.5" fill="#2b5d9e" font-weight="bold">A</text>
+  <!-- 下半绕组端 B -->
+  <line x1="80" y1="210" x2="80" y2="235" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="80" y1="235" x2="170" y2="235" stroke="#243b53" stroke-width="2.5"/>
+  <text x="104" y="206" font-size="12.5" fill="#2b5d9e">v<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+  <text x="158" y="256" font-size="12.5" fill="#2b5d9e" font-weight="bold">B</text>
+  <!-- D1：A → C，箭头向右 -->
+  <polygon points="220,55 220,75 250,65" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="250" y1="53" x2="250" y2="77" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="250" y1="65" x2="340" y2="65" stroke="#243b53" stroke-width="2.5"/>
+  <text x="226" y="46" font-size="13">D1</text>
+  <!-- D2：B → C，箭头向右 -->
+  <polygon points="220,225 220,245 250,235" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="250" y1="223" x2="250" y2="247" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="250" y1="235" x2="340" y2="235" stroke="#243b53" stroke-width="2.5"/>
+  <text x="226" y="262" font-size="13">D2</text>
+  <!-- 公共阴极 C 与负载 -->
+  <line x1="340" y1="65" x2="340" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="340" y1="235" x2="340" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="340" cy="150" r="3.5" fill="#243b53"/>
+  <text x="350" y="142" font-size="12.5" fill="#2b5d9e" font-weight="bold">C</text>
+  <line x1="340" y1="150" x2="450" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="450" y1="150" x2="450" y2="175" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="442" y="175" width="16" height="60" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="450" y1="235" x2="450" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="450" y1="300" x2="450" y2="310" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="438" y1="310" x2="462" y2="310" stroke="#243b53" stroke-width="2"/>
+  <line x1="442" y1="316" x2="458" y2="316" stroke="#243b53" stroke-width="2"/>
+  <line x1="446" y1="322" x2="454" y2="322" stroke="#243b53" stroke-width="2"/>
+  <text x="436" y="210" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <!-- 电流方向 -->
+  <line x1="176" y1="65" x2="214" y2="65" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar4)"/>
+  <text x="180" y="55" font-size="11.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">D1</tspan></text>
+  <line x1="176" y1="235" x2="214" y2="235" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar4)"/>
+  <text x="180" y="225" font-size="11.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">D2</tspan></text>
+  <line x1="470" y1="176" x2="470" y2="218" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar4)"/>
+  <text x="482" y="198" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <!-- 输出电压 -->
+  <line x1="490" y1="150" x2="490" y2="300" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="500" y="164" font-size="13" fill="#c0392b">+</text>
+  <text x="500" y="302" font-size="13" fill="#c0392b">−</text>
+  <text x="514" y="238" font-size="13" fill="#c0392b" font-weight="bold">u<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <!-- 波形：v_A 与 v_B 反相，u_o 全波 -->
+  <text x="120" y="330" font-size="11.5" fill="#57606a">D1 通</text>
+  <text x="220" y="330" font-size="11.5" fill="#57606a">D2 通</text>
+  <text x="320" y="330" font-size="11.5" fill="#57606a">D1 通</text>
+  <text x="420" y="330" font-size="11.5" fill="#57606a">D2 通</text>
+  <line x1="120" y1="370" x2="520" y2="370" stroke="#8b949e" stroke-width="2"/>
+  <path d="M120,370 Q170,342 220,370 Q270,398 320,370 Q370,342 420,370 Q470,398 520,370" fill="none" stroke="#2b5d9e" stroke-width="2.5"/>
+  <path d="M120,370 Q170,398 220,370 Q270,342 320,370 Q370,398 420,370 Q470,342 520,370" fill="none" stroke="#8b949e" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="30" y="366" font-size="12.5" fill="#2b5d9e">v<tspan baseline-shift="sub" font-size="9">A</tspan></text>
+  <text x="30" y="396" font-size="12.5" fill="#8b949e">v<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+  <text x="528" y="374" font-size="12" fill="#57606a">ωt</text>
+  <line x1="120" y1="450" x2="520" y2="450" stroke="#8b949e" stroke-width="2"/>
+  <path d="M120,450 Q170,422 220,450 Q270,422 320,450 Q370,422 420,450 Q470,422 520,450" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="30" y="446" font-size="12.5" fill="#c0392b">u<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <text x="528" y="454" font-size="12" fill="#57606a">ωt</text>
+  <line x1="220" y1="336" x2="220" y2="470" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="320" y1="336" x2="320" y2="470" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="420" y1="336" x2="420" y2="470" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="120" y="484" font-size="12" fill="#57606a">v_A 与 v_B 等幅反相；u_o 每个半周都有一个正脉冲 → 全波</text>
+</svg>
+<div class="figcap">图 3　全波中心抽头整流：D1、D2 轮流导通半个周期，输出为全波（bb9.2 p.6）</div>
+</div>
+<p><b>节点关系</b>：A、B 对中心抽头的电压等幅反相，$v_A=V_P\sin\omega t$、$v_B=-V_P\sin\omega t$；C 是两只二极管的公共阴极。正半周 D1 把 C 钳在 A 的电位（减 0.7V），负半周 D2 把 C 钳在 B 的电位。注意输出节点 C 不是“地”，它相对中心抽头有直流分量；负载回流经过中心抽头的地。</p>
+<div class="formula-key"><span class="fname">全波中心抽头（bb9.2 p.7）</span>平均输出：$V_O=\dfrac{1}{T}\int_0^T V_P|\sin\omega t|\,dt=\dfrac{2V_P}{\pi}\approx0.9U_2$<br>输出电流：$I_O=V_O/R_L$；每管平均电流：$I_D=I_O/2=\dfrac{V_P}{\pi R_L}$（每只只导通半个周期）<br>最大反压（理想）：$2V_P=2\sqrt2U_2$；选管（按 10% 裕量）：$V_{RM}\ge2.2V_P$，$I_{DM}\ge1.1\dfrac{V_P}{\pi R_L}$<br>脉动系数：$S=\dfrac{2}{3}\approx0.67$</div>
+<p class="note"><span class="tag">全波的代价</span>两个半周都用上，效率高、脉动比半波小（$S=2/3$）；但要两只二极管，而且每只二极管的最大反压是 $2V_P$（是半波、桥式的两倍），所以二极管的耐压要选得更高；中心抽头变压器体积、重量也更大（bb9.2 p.6）。</p>
+
+<p><b>桥式（桥堆）</b>：四只二极管接成桥，A、B 是交流输入端，P、N 是直流输出端，负载 R<sub>L</sub> 接在 P、N 之间（图 4 把桥画成“两条竖直桥臂 + 中间交流源”的等价形式，便于看清四条电流通路）。$v_i>0$（A 高 B 低）时 D1、D3 导通，电流 A→D1→P→R<sub>L</sub>→N→D3→B；$v_i<0$（B 高 A 低）时 D2、D4 导通，电流 B→D2→P→R<sub>L</sub>→N→D4→A。四只二极管两两轮流导通，每只只导通半个周期（bb9.2 p.8）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 760 480" width="740" role="img" aria-label="桥式整流电路与波形">
+  <defs>
+    <marker id="c9a-ar6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="c9a-ar7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b949e"/></marker>
+  </defs>
+  <!-- 上、下直流母线 -->
+  <line x1="220" y1="80" x2="560" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="220" y1="260" x2="560" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <!-- 左桥臂：D1（A→P）、D4（N→A），均向上 -->
+  <line x1="220" y1="170" x2="220" y2="137" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="210,137 230,137 220,114" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="208" y1="109" x2="232" y2="109" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="220" y1="109" x2="220" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="220" y1="260" x2="220" y2="237" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="210,237 230,237 220,214" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="208" y1="209" x2="232" y2="209" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="220" y1="209" x2="220" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <text x="194" y="126" font-size="13" text-anchor="end">D1</text>
+  <text x="194" y="228" font-size="13" text-anchor="end">D4</text>
+  <!-- 右桥臂：D2（B→P）、D3（N→B），均向上 -->
+  <line x1="440" y1="170" x2="440" y2="137" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="430,137 450,137 440,114" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="428" y1="109" x2="452" y2="109" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="440" y1="109" x2="440" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="440" y1="260" x2="440" y2="237" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="430,237 450,237 440,214" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="428" y1="209" x2="452" y2="209" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="440" y1="209" x2="440" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <text x="466" y="126" font-size="13">D2</text>
+  <text x="466" y="228" font-size="13">D3</text>
+  <!-- 交流源在 A、B 之间 -->
+  <circle cx="330" cy="170" r="22" fill="none" stroke="#243b53" stroke-width="2.5"/>
+  <text x="330" y="177" font-size="17" text-anchor="middle" fill="#243b53">~</text>
+  <line x1="220" y1="170" x2="308" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="352" y1="170" x2="440" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="220" cy="170" r="3.5" fill="#243b53"/>
+  <circle cx="440" cy="170" r="3.5" fill="#243b53"/>
+  <text x="330" y="143" font-size="13.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <text x="236" y="190" font-size="12.5" fill="#2b5d9e" font-weight="bold">A</text>
+  <text x="426" y="190" font-size="12.5" fill="#2b5d9e" font-weight="bold">B</text>
+  <text x="500" y="70" font-size="12.5" fill="#2b5d9e" font-weight="bold">P</text>
+  <text x="500" y="276" font-size="12.5" fill="#2b5d9e" font-weight="bold">N</text>
+  <!-- 负载与地 -->
+  <line x1="560" y1="80" x2="560" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="552" y="140" width="16" height="60" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="560" y1="200" x2="560" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="560" y1="260" x2="560" y2="272" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="548" y1="272" x2="572" y2="272" stroke="#243b53" stroke-width="2"/>
+  <line x1="552" y1="278" x2="568" y2="278" stroke="#243b53" stroke-width="2"/>
+  <line x1="556" y1="284" x2="564" y2="284" stroke="#243b53" stroke-width="2"/>
+  <text x="540" y="176" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <!-- 电流方向：v_i>0 时 D1、D3 通，i_O 向下 -->
+  <line x1="240" y1="150" x2="240" y2="112" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar6)"/>
+  <text x="250" y="128" font-size="11.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">D1</tspan></text>
+  <line x1="460" y1="250" x2="460" y2="212" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar6)"/>
+  <text x="470" y="244" font-size="11.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">D3</tspan></text>
+  <line x1="585" y1="150" x2="585" y2="190" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar6)"/>
+  <text x="595" y="172" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <!-- 输出电压 -->
+  <line x1="610" y1="80" x2="610" y2="260" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="620" y="94" font-size="13" fill="#c0392b">+</text>
+  <text x="620" y="254" font-size="13" fill="#c0392b">−</text>
+  <text x="635" y="176" font-size="13" fill="#c0392b" font-weight="bold">u<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <!-- 波形：输入正弦，输出全波 -->
+  <text x="140" y="315" font-size="11.5" fill="#57606a">D1、D3 通</text>
+  <text x="240" y="315" font-size="11.5" fill="#57606a">D2、D4 通</text>
+  <text x="340" y="315" font-size="11.5" fill="#57606a">D1、D3 通</text>
+  <text x="440" y="315" font-size="11.5" fill="#57606a">D2、D4 通</text>
+  <line x1="120" y1="350" x2="520" y2="350" stroke="#8b949e" stroke-width="2"/>
+  <path d="M120,350 Q170,324 220,350 Q270,376 320,350 Q370,324 420,350 Q470,376 520,350" fill="none" stroke="#2b5d9e" stroke-width="2.5"/>
+  <text x="30" y="346" font-size="12.5" fill="#2b5d9e">v<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+  <text x="528" y="354" font-size="12" fill="#57606a">ωt</text>
+  <line x1="120" y1="430" x2="520" y2="430" stroke="#8b949e" stroke-width="2"/>
+  <path d="M120,430 Q170,404 220,430 Q270,404 320,430 Q370,404 420,430 Q470,404 520,430" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="30" y="426" font-size="12.5" fill="#c0392b">u<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <text x="528" y="434" font-size="12" fill="#57606a">ωt</text>
+  <line x1="220" y1="322" x2="220" y2="460" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="320" y1="322" x2="320" y2="460" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="420" y1="322" x2="420" y2="460" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="120" y="474" font-size="12" fill="#57606a">v<tspan baseline-shift="sub" font-size="9">i</tspan>&gt;0：D1、D3 通；v<tspan baseline-shift="sub" font-size="9">i</tspan>&lt;0：D2、D4 通；每只管只导通半个周期</text>
+</svg>
+<div class="figcap">图 4　桥式整流：A、B 交流端，P、N 直流端；D1、D3 与 D2、D4 轮流导通（bb9.2 p.8）</div>
+</div>
+<div class="formula-key"><span class="fname">桥式整流（bb9.2 p.8–9）</span>平均输出：$V_O=\dfrac{1}{T}\int_0^T V_P|\sin\omega t|\,dt=\dfrac{2V_P}{\pi}\approx0.9U_2$（$U_2$ 为副边总有效值）<br>输出电流：$I_O=V_O/R_L$；每管平均电流：$I_D=I_O/2=\dfrac{V_P}{\pi R_L}$<br>最大反压（理想）：$V_P=\sqrt2U_2$；选管（按 10% 裕量）：$V_{RM}\ge1.1V_P$，$I_{DM}\ge1.1\dfrac{V_P}{\pi R_L}$<br>脉动系数：$S=\dfrac{2}{3}\approx0.67$；每只二极管的平均电流、脉动系数都与全波中心抽头相同</div>
+<p class="note"><span class="tag">桥式为什么省变压器、省耐压</span>桥式不需要中心抽头，副边只用一个绕组；任意时刻只有两只二极管导通，截止管承受的反压是副边总峰值 $V_P$，不是 $2V_P$（bb9.2 p.8）。代价是四只二极管，且每只仍要按 $1.1V_P$ 选耐压。</p>
+<table>
+<thead><tr><th>整流电路</th><th>输出平均电压</th><th>每管平均电流</th><th>每管最大反压（理想）</th><th>选管额定值（10% 裕量）</th><th>脉动系数</th></tr></thead>
+<tbody>
+<tr><td>半波</td><td>$\dfrac{V_P}{\pi}\approx0.45U_2$</td><td>$I_O=\dfrac{V_P}{\pi R_L}$</td><td>$\sqrt2U_2$</td><td>$V_{RM}\ge1.1V_P$，$I_{DM}\ge1.1\dfrac{V_P}{\pi R_L}$</td><td>$\dfrac{\pi}{2}$</td></tr>
+<tr><td>全波（中心抽头）</td><td>$\dfrac{2V_P}{\pi}\approx0.9U_2$</td><td>$\dfrac{I_O}{2}=\dfrac{V_P}{\pi R_L}$</td><td>$2\sqrt2U_2$</td><td>$V_{RM}\ge2.2V_P$，$I_{DM}\ge1.1\dfrac{V_P}{\pi R_L}$</td><td>$\dfrac{2}{3}$</td></tr>
+<tr><td>桥式</td><td>$\dfrac{2V_P}{\pi}\approx0.9U_2$</td><td>$\dfrac{I_O}{2}=\dfrac{V_P}{\pi R_L}$</td><td>$\sqrt2U_2$</td><td>$V_{RM}\ge1.1V_P$，$I_{DM}\ge1.1\dfrac{V_P}{\pi R_L}$</td><td>$\dfrac{2}{3}$</td></tr>
+</tbody>
+</table>
+<p class="note"><span class="tag">读表提醒</span>表中 $V_P=\sqrt2U_2$。全波中心抽头一行里的 $U_2$ 是<b>每个半绕组</b>的有效值；如果题目把两个半绕组的总电压记作 $U_2$，则输出为 $0.45U_2$、最大反压为 $\sqrt2U_2$。另外，“最大反压”是元件实际承受的峰值，“选管额定值”是再乘 1.1 裕量后的型号参数，答题时看清问的是哪一个。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(3)</span>节点电压与最大反压：先钳位，再沿回路</h4>
+<p>多个副边绕组、多只二极管时，不要一上来就列方程。先判断“此刻谁导通”，再用恒压模型把节点钉住：<b>导通的二极管把阴极节点钳在“阳极电压 − 0.7V”（理想管取 0V）</b>；截止的二极管不钳位，它两端的电压就是“阴极节点 − 阳极节点”。这就是“先找被钳位节点，再沿回路定其它节点”。</p>
+<div class="formula-key"><span class="fname">节点法四步（一步都别跳）</span>① <b>定绕组</b>：每个副边绕组用它的瞬时电压源代替（峰值 $V_P$，相位由同名端/题图定）；② <b>判导通</b>：阳极电位高于阴极 → 导通，用 $V_D=0.7$V（理想 0V）把阴极节点钳住；③ <b>定节点</b>：沿绕组、导线、负载把其余节点电压写出来；④ <b>扫周期</b>：对截止管算 $V_R=V_{\text{阴极节点}}-V_{\text{阳极节点}}$，在一周期内取最大。</div>
+<p><b>例 1：全波中心抽头（A、B 两个半绕组，C 输出）</b>。设 $V_P=10$V，二极管用 0.7V 恒压模型。正峰时 A 相对中心抽头为 $+10$V，B 为 $-10$V。D1 导通，把 C 钳在 $C=A-0.7=9.3$V；D2 截止，其反压是 $C-B=9.3-(-10)=19.3$V。把 0.7V 换成理想 0V，就是 $2V_P=20$V，即 $2\sqrt2U_2$；负峰时 D2 导通、D1 截止，对称地又是 19.3V。所以每管最大反压 $=2V_P$（理想）。</p>
+<p><b>例 2：桥式（A、B 交流端，P、N 直流端）</b>。设 $v_{AB}=10\sin\omega t$（$V_P=10$V）。正半周 D1、D3 导通：P 被 D1 钳在 $A-0.7$，N 被 D3 钳在 $B+0.7$。D2 的阴极是 P、阳极是 B，所以 $V_{R,D2}=P-B=(A-B)-0.7=v_{AB}-0.7$；峰值时 $10-0.7=9.3$V，理想为 $10$V $=V_P=\sqrt2U_2$。负半周换 D2、D4 导通，D1、D4 承受同样的反压。</p>
+<div class="formula-key"><span class="fname">三句口诀</span>① <b>导通管是“钳子”</b>：谁导通，谁就把自己的阴极钉在阳极减 0.7V 的位置；② <b>截止管是“电压表”</b>：它不参与钳位，只量两端电压（阴极节点 − 阳极节点）；③ <b>最大反压找“最揪心”的时刻</b>：截止管的阳极摆到最负、阴极被另一只导通管钳到最高的那一瞬间，就是一周期里的最大值。</div>
+<p class="note"><span class="tag">0.7V 什么时候用</span>题目说“理想二极管”就用 0V；否则用硅管恒压模型 0.7V。课程在“选管”时按理想峰值再乘 1.1 裕量（如全波 $V_{RM}\ge2.2V_P$），不再扣 0.7V，目的是留出安全裕量；答题时看清它问的是“实际承受的最大反压”还是“应选器件的额定值”。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(4)</span>电容滤波：把脉动“抹平”</h4>
+<p><b>怎么滤</b>：在整流输出和负载之间并联一只大电容 C（bb9.4 p.7）。整流输出 $v_p$ 每个半周都有峰值：当 $v_p&gt;u_C$ 时，整流管导通，电流一方面供负载，一方面给 C 充电；当 $v_p&lt;u_C$ 时，整流管截止，C 通过 R<sub>L</sub> 放电。电容把“峰值附近”的电荷存起来，在“谷底”放出来，于是负载电压不再跌到零，而是一条带小纹波的缓降曲线。</p>
+<div class="figwrap">
+<svg viewBox="0 0 760 400" width="740" role="img" aria-label="电容滤波电路、充放电与纹波波形">
+  <defs>
+    <marker id="c9a-ar8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="c9a-ar9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2b5d9e"/></marker>
+  </defs>
+  <!-- 整流块 -->
+  <rect x="40" y="80" width="120" height="80" rx="5" fill="#eef3fa" stroke="#243b53" stroke-width="2"/>
+  <text x="100" y="116" font-size="15" font-weight="bold" text-anchor="middle" fill="#243b53">桥式整流</text>
+  <text x="100" y="137" font-size="11.5" text-anchor="middle" fill="#57606a">v<tspan baseline-shift="sub" font-size="9">p</tspan> = V<tspan baseline-shift="sub" font-size="9">P</tspan>|sinωt|</text>
+  <line x1="5" y1="120" x2="38" y2="120" stroke="#2b5d9e" stroke-width="2" marker-end="url(#c9a-ar9)"/>
+  <text x="10" y="108" font-size="12.5" fill="#2b5d9e">v<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+  <!-- 等效单向二极管 -->
+  <line x1="160" y1="120" x2="200" y2="120" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="200,110 200,130 235,120" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="235" y1="108" x2="235" y2="132" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="235" y1="120" x2="340" y2="120" stroke="#243b53" stroke-width="2.5"/>
+  <text x="210" y="100" font-size="13">D</text>
+  <text x="170" y="104" font-size="11.5" fill="#57606a">v<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <text x="200" y="66" font-size="11.5" fill="#57606a">D 等效整流桥的单向导电，只允许电流从整流输出流向 C</text>
+  <!-- 电容 C -->
+  <line x1="340" y1="120" x2="340" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="326" y1="170" x2="354" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="326" y1="188" x2="354" y2="188" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="340" y1="188" x2="340" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="340" cy="120" r="3.5" fill="#243b53"/>
+  <text x="318" y="184" font-size="13" text-anchor="end">C</text>
+  <!-- 负载 R_L -->
+  <line x1="460" y1="120" x2="460" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="452" y="160" width="16" height="60" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="460" y1="220" x2="460" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="340" y1="260" x2="460" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="400" y1="260" x2="400" y2="272" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="388" y1="272" x2="412" y2="272" stroke="#243b53" stroke-width="2"/>
+  <line x1="392" y1="278" x2="408" y2="278" stroke="#243b53" stroke-width="2"/>
+  <line x1="396" y1="284" x2="404" y2="284" stroke="#243b53" stroke-width="2"/>
+  <text x="440" y="190" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <!-- 电流：C 充/放、R_L 向下 -->
+  <text x="362" y="140" font-size="11.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">C</tspan></text>
+  <line x1="365" y1="150" x2="365" y2="180" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar8)"/>
+  <text x="372" y="170" font-size="10.5" fill="#c0392b">充</text>
+  <line x1="382" y1="180" x2="382" y2="150" stroke="#2b5d9e" stroke-width="2" marker-end="url(#c9a-ar9)"/>
+  <text x="389" y="170" font-size="10.5" fill="#2b5d9e">放</text>
+  <line x1="480" y1="140" x2="480" y2="175" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar8)"/>
+  <text x="490" y="160" font-size="11.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">L</tspan></text>
+  <!-- 输出 -->
+  <text x="476" y="132" font-size="13" fill="#c0392b">+</text>
+  <text x="476" y="258" font-size="13" fill="#c0392b">−</text>
+  <text x="492" y="200" font-size="13" fill="#c0392b" font-weight="bold">u<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <!-- 波形：v_p 虚线、u_C 实线、纹波 v_r -->
+  <line x1="100" y1="350" x2="520" y2="350" stroke="#8b949e" stroke-width="2"/>
+  <path d="M100,350 Q150,300 200,350 Q250,300 300,350 Q350,300 400,350 Q450,300 500,350" fill="none" stroke="#2b5d9e" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M100,311 L135,312 L150,304 L200,311 L235,312 L250,304 L300,311 L335,312 L350,304 L400,311 L435,312 L450,304 L500,311" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="30" y="330" font-size="12" fill="#2b5d9e">v<tspan baseline-shift="sub" font-size="9">p</tspan>（虚线）</text>
+  <text x="30" y="362" font-size="12" fill="#c0392b">u<tspan baseline-shift="sub" font-size="9">C</tspan>（实线）</text>
+  <text x="528" y="354" font-size="12" fill="#57606a">ωt</text>
+  <line x1="505" y1="304" x2="530" y2="304" stroke="#8b949e" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="505" y1="311" x2="530" y2="311" stroke="#8b949e" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="530" y1="304" x2="530" y2="311" stroke="#57606a" stroke-width="2"/>
+  <text x="536" y="302" font-size="11.5" fill="#57606a">v<tspan baseline-shift="sub" font-size="8">r</tspan></text>
+  <text x="100" y="390" font-size="12" fill="#57606a">D 通：v<tspan baseline-shift="sub" font-size="9">p</tspan>&gt;u<tspan baseline-shift="sub" font-size="9">C</tspan>，C 充电；D 断：v<tspan baseline-shift="sub" font-size="9">p</tspan>&lt;u<tspan baseline-shift="sub" font-size="9">C</tspan>，C 经 R<tspan baseline-shift="sub" font-size="9">L</tspan> 放电；纹波随 R<tspan baseline-shift="sub" font-size="9">L</tspan>C 增大而减小</text>
+</svg>
+<div class="figcap">图 5　电容滤波：C 在 $v_p$ 峰值附近充电，在 $v_p&lt;u_C$ 时放电；输出变成带小纹波的平滑直流（bb9.4 p.7）</div>
+</div>
+<div class="formula-key"><span class="fname">电容滤波（bb9.4 p.7）</span>充放电：$v_p&gt;u_C$ 时 D 通、C 充电；$v_p&lt;u_C$ 时 D 断、C 经 $R_L$ 放电（时间常数 $R_LC$）。导通角 $\theta\ll\pi$，充电是窄脉冲。<br>纹波（峰-峰值，$\theta\to0$）：$v_r\approx\dfrac{T'V_P}{R_LC}$，$T'$ 是两次充电的间隔；半波 $T'=T$，全波/桥式 $T'=T/2$。课件写作 $v_r\approx\dfrac{TV_P}{R_LC}$ 时，那个 $T$ 指的就是放电间隔（bb9.4 p.7）。<br>输出平均电压（桥式/全波 + C，轻载近似）：$U_O\approx1.2U_2$；空载极限 $U_O\to\sqrt2U_2$（再扣二极管压降）；无滤波时回落到 $0.9U_2$。</div>
+<p class="note"><span class="tag">1.2U2 的依据</span>$1.2U_2$ 是“全波/桥式 + 大电容 + 轻载”下教材常用的工程估算（中国模电教材的通用取值），不是从某个理想积分一步推出来的精确式；它的上界由 $V_P=\sqrt2U_2$ 给出（空载时电容充到峰值附近）。课件 bb9.4 p.7 给出的是滤波结构与 $v_r\approx TV_P/(R_LC)$ 的纹波式。做题时：<b>看到“带电容、轻载、求 $U_O$”先用 $1.2U_2$；看到“空载/理想”才用 $\sqrt2U_2$；看到“无滤波”用 $0.9U_2$。</b></p>
+<p class="note"><span class="tag">两个实际提醒</span>① 电解电容有极性：正极接 P（高电位）、负极接 N，反接会漏液/损坏；② 加 C 后二极管的导通时间很短，电流是窄脉冲，选管时除平均电流外还要留峰值电流裕量（平均电流仍按 $I_O$ 或 $I_O/2$ 估算）。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(5)</span>稳压：先“钉住”基准，再让反馈去调调整管</h4>
+<p><b>为什么整流 + 滤波还不够</b>：$U_O$ 仍会随电网电压波动和负载电流变化。稳压电路用一只工作在击穿区的稳压管（或基准源）提供“不变的标准”，再用反馈让输出电压去跟这个标准比较，自动改变调整管的压降。稳压管并联稳压是最简单的形式；串联型稳压把调整管串在输入与负载之间，用运放做比较放大。</p>
+<p><b>稳压管并联稳压</b>（bb9.4 p.8）：输入 $V_I$ 经限流电阻 R 接稳压管 D<sub>Z</sub> 和负载 R<sub>L</sub>；D<sub>Z</sub> 反向击穿，$V_O=V_Z$（变化很小）。稳压管必须工作在 $I_{Z\min}\sim I_{Z\max}$ 之间：$I_R=I_Z+I_O=(V_I-V_Z)/R$。R 太小 → 输入高、负载轻时 $I_Z$ 超过 $I_{Z\max}$；R 太大 → 输入低、负载重时 $I_Z$ 低于 $I_{Z\min}$（退出稳压）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 780 330" width="760" role="img" aria-label="稳压管并联稳压电路与串联型稳压四部分框图">
+  <defs>
+    <marker id="c9a-ar10" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2b5d9e"/></marker>
+    <marker id="c9a-ar11" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="c9a-ar12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b949e"/></marker>
+  </defs>
+  <!-- 左右分栏 -->
+  <line x1="380" y1="35" x2="380" y2="315" stroke="#b0b8c4" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="175" y="45" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">稳压管并联稳压</text>
+  <text x="585" y="45" font-size="14" text-anchor="middle" font-weight="bold" fill="#243b53">串联型稳压：四个部分</text>
+  <!-- 左：输入、限流电阻、稳压管、负载 -->
+  <circle cx="20" cy="120" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <circle cx="20" cy="240" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="6" y="184" font-size="13" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">I</tspan></text>
+  <text x="8" y="112" font-size="12" fill="#c0392b">+</text>
+  <text x="8" y="250" font-size="12" fill="#c0392b">−</text>
+  <line x1="20" y1="120" x2="70" y2="120" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="70" y="112" width="45" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="92" y="100" font-size="12.5" text-anchor="middle">R</text>
+  <line x1="115" y1="120" x2="175" y2="120" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="175" cy="120" r="3.5" fill="#243b53"/>
+  <text x="175" y="70" font-size="11.5" text-anchor="middle" fill="#57606a">R 上电压 = V<tspan baseline-shift="sub" font-size="8">I</tspan>−V<tspan baseline-shift="sub" font-size="8">Z</tspan></text>
+  <!-- 稳压管：阴极在上、阳极在下，反向击穿 -->
+  <line x1="175" y1="120" x2="175" y2="155" stroke="#243b53" stroke-width="2.5"/>
+  <polyline points="161,151 164,155 186,155 189,159" fill="none" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="165,185 185,185 175,158" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="175" y1="185" x2="175" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <text x="152" y="182" font-size="12.5" text-anchor="end">D<tspan baseline-shift="sub" font-size="9">Z</tspan></text>
+  <text x="192" y="168" font-size="12" fill="#c0392b">+</text>
+  <text x="192" y="204" font-size="12" fill="#c0392b">−</text>
+  <text x="200" y="190" font-size="12.5" fill="#2b5d9e">V<tspan baseline-shift="sub" font-size="9">Z</tspan></text>
+  <!-- 负载与地 -->
+  <line x1="175" y1="120" x2="280" y2="120" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="280" y1="120" x2="280" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="272" y="160" width="16" height="60" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="280" y1="220" x2="280" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="20" y1="240" x2="280" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="175" y1="240" x2="175" y2="252" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="163" y1="252" x2="187" y2="252" stroke="#243b53" stroke-width="2"/>
+  <line x1="167" y1="258" x2="183" y2="258" stroke="#243b53" stroke-width="2"/>
+  <line x1="171" y1="264" x2="179" y2="264" stroke="#243b53" stroke-width="2"/>
+  <text x="262" y="190" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <text x="300" y="190" font-size="13" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <text x="300" y="112" font-size="12" fill="#c0392b">+</text>
+  <text x="300" y="246" font-size="12" fill="#c0392b">−</text>
+  <!-- 左图电流 -->
+  <line x1="125" y1="120" x2="160" y2="120" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar11)"/>
+  <text x="130" y="108" font-size="11.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">R</tspan></text>
+  <line x1="215" y1="120" x2="250" y2="120" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar11)"/>
+  <text x="222" y="108" font-size="11.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">O</tspan></text>
+  <line x1="160" y1="125" x2="160" y2="150" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar11)"/>
+  <text x="148" y="140" font-size="11.5" fill="#c0392b" text-anchor="end">i<tspan baseline-shift="sub" font-size="8">Z</tspan></text>
+  <!-- 右：串联型稳压四部分 -->
+  <text x="400" y="80" font-size="13" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">I</tspan></text>
+  <line x1="400" y1="90" x2="448" y2="90" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="450" y="70" width="80" height="40" rx="5" fill="#eef3fa" stroke="#243b53" stroke-width="2"/>
+  <text x="490" y="95" font-size="13" text-anchor="middle" fill="#243b53">调整管 T</text>
+  <line x1="530" y1="90" x2="700" y2="90" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="620" cy="90" r="3.5" fill="#243b53"/>
+  <text x="715" y="80" font-size="13" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">O</tspan></text>
+  <line x1="700" y1="90" x2="700" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="692" y="140" width="16" height="60" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="700" y1="200" x2="700" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="700" y1="260" x2="700" y2="272" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="688" y1="272" x2="712" y2="272" stroke="#243b53" stroke-width="2"/>
+  <line x1="692" y1="278" x2="708" y2="278" stroke="#243b53" stroke-width="2"/>
+  <line x1="696" y1="284" x2="704" y2="284" stroke="#243b53" stroke-width="2"/>
+  <text x="680" y="190" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <text x="718" y="110" font-size="12" fill="#c0392b">+</text>
+  <text x="718" y="256" font-size="12" fill="#c0392b">−</text>
+  <!-- 取样、比较放大、基准 -->
+  <rect x="540" y="150" width="90" height="40" rx="5" fill="#eef3fa" stroke="#243b53" stroke-width="2"/>
+  <text x="585" y="175" font-size="12" text-anchor="middle" fill="#243b53">取样 R<tspan baseline-shift="sub" font-size="8">1</tspan>、R<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+  <line x1="620" y1="90" x2="620" y2="150" stroke="#2b5d9e" stroke-width="2" marker-end="url(#c9a-ar10)"/>
+  <line x1="540" y1="170" x2="512" y2="170" stroke="#2b5d9e" stroke-width="2" marker-end="url(#c9a-ar10)"/>
+  <rect x="430" y="150" width="80" height="40" rx="5" fill="#eef3fa" stroke="#243b53" stroke-width="2"/>
+  <text x="470" y="175" font-size="12" text-anchor="middle" fill="#243b53">比较放大 A</text>
+  <line x1="470" y1="150" x2="470" y2="112" stroke="#2b5d9e" stroke-width="2" marker-end="url(#c9a-ar10)"/>
+  <rect x="430" y="220" width="80" height="40" rx="5" fill="#eef3fa" stroke="#243b53" stroke-width="2"/>
+  <text x="470" y="245" font-size="12" text-anchor="middle" fill="#243b53">基准 V<tspan baseline-shift="sub" font-size="8">Z</tspan></text>
+  <line x1="470" y1="220" x2="470" y2="192" stroke="#2b5d9e" stroke-width="2" marker-end="url(#c9a-ar10)"/>
+  <line x1="470" y1="260" x2="470" y2="272" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="458" y1="272" x2="482" y2="272" stroke="#243b53" stroke-width="2"/>
+  <line x1="462" y1="278" x2="478" y2="278" stroke="#243b53" stroke-width="2"/>
+  <line x1="466" y1="284" x2="474" y2="284" stroke="#243b53" stroke-width="2"/>
+  <line x1="585" y1="190" x2="585" y2="202" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="573" y1="202" x2="597" y2="202" stroke="#243b53" stroke-width="2"/>
+  <line x1="577" y1="208" x2="593" y2="208" stroke="#243b53" stroke-width="2"/>
+  <line x1="581" y1="214" x2="589" y2="214" stroke="#243b53" stroke-width="2"/>
+  <text x="545" y="230" font-size="11.5" fill="#57606a">反馈：V<tspan baseline-shift="sub" font-size="8">O</tspan>↑ → 取样↑</text>
+  <text x="545" y="247" font-size="11.5" fill="#57606a">→ 调整管压降↑ → V<tspan baseline-shift="sub" font-size="8">O</tspan>↓</text>
+</svg>
+<div class="figcap">图 6　左：稳压管并联稳压（R 限流、D<sub>Z</sub> 钳位、R<sub>L</sub> 取电流）；右：串联型稳压的四个部分与反馈环（bb9.4 p.8；9.5 概述）</div>
+</div>
+<p><b>限流电阻 R 的设计</b>：两个极端决定 R 的上下界（bb9.4 p.8）：<b>输入最高、负载最轻</b>时，流过 R 的电流不能把稳压管烧了（$I_Z\le I_{Z\max}$）；<b>输入最低、负载最重</b>时，流过 R 的电流仍要够稳压管维持击穿（$I_Z\ge I_{Z\min}$）。写成一行：</p>
+<div class="formula-key"><span class="fname">并联稳压的 R 与指标（bb9.4 p.8–9）</span>$\dfrac{V_{I\max}-V_Z}{I_{O\min}+I_{Z\max}}\le R\le\dfrac{V_{I\min}-V_Z}{I_{O\max}+I_{Z\min}}$<br>电流关系：$I_R=\dfrac{V_I-V_Z}{R}=I_Z+I_O$，$V_O=V_Z$（忽略稳压管动态电阻）<br>稳压系数：$S_r=\dfrac{\Delta V_O/V_O}{\Delta V_I/V_I}$；输出电阻：$R_o=\dfrac{\Delta V_O}{\Delta I_O}=R\parallel r_z$（bb9.4 p.9）<br>缺点：输出电压被 $V_Z$ 钉死、不能调；R 和稳压管都消耗功率，效率低；带负载能力有限。</div>
+<p><b>串联型稳压的四部分</b>（9.5 概述；本讲课件未单独展开，按教材通用结构 + 例题 P6-二-4 归纳）：① <b>调整管 T</b> 串在 $V_I$ 与 $V_O$ 之间，负载电流（以及取样支路电流）全部经过它，$V_I-V_O$ 落在它身上；② <b>取样</b> 用 R<sub>1</sub>、R<sub>2</sub> 分压取 $V_F$；③ <b>基准</b> 用稳压管（或基准源）给出 $V_Z$；④ <b>比较放大</b> 用运放比较 $V_F$ 与 $V_Z$，输出去控制 T。理想运放 + 深度负反馈时，虚短把取样点钉在 $V_Z$：</p>
+<div class="formula-key"><span class="fname">串联型稳压（9.5 概述）</span>取样比 $k=\dfrac{R_2}{R_1+R_2}$（R<sub>1</sub> 接输出到取样点，R<sub>2</sub> 接取样点到地）：$V_F=kV_O$；虚短 $V_F=V_Z$ → $V_O=\dfrac{V_Z}{k}=V_Z\left(1+\dfrac{R_1}{R_2}\right)$<br>稳压过程：$V_O\uparrow$ → $V_F\uparrow$ → 比较放大输出使调整管导通程度减小、管压降 $\uparrow$ → $V_O\downarrow$（负反馈）；$V_O\downarrow$ 时相反。<br>效率约 $V_O/V_I$（调整管工作在线性区，损耗大）；若需要高效率，改用开关型稳压（9.6，未讲）。</div>
+<p class="note"><span class="tag">和第一章、和例题的接口</span>稳压管在第一章就是“反偏击穿恒压”的器件，这里只是把它放进电路当基准；串联型稳压则是第五章“电压串联负反馈”的电源版应用——取样接反相端、基准接同相端，反馈极性才是负的。例题 P6-二-4 正是这四部分：D<sub>Z</sub>+R<sub>1</sub> 是基准，R<sub>2</sub>/R<sub>3</sub> 是取样，A 是比较放大，T 是调整管。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(6)</span>例题：把四部分对到一张图上</h4>
+<p>P6-二-4 是一道把“串联型稳压四部分”用出来的题：A 是比较放大，T 是调整管，D<sub>Z</sub> 与 R<sub>1</sub> 组成基准，R<sub>2</sub>/R<sub>3</sub> 是取样；题干还要求判断反馈类型。读图顺序仍是“先找钳位节点，再沿回路”：D<sub>Z</sub> 的阴极被钳在 5V（基准），运放虚短使 R<sub>2</sub>/R<sub>3</sub> 中点也是 5V（取样），取样比 1/2 把 V<sub>O</sub> 定在 10V；再沿调整管 G–S 回路用 MOS 的平方律定 V<sub>A</sub>。注意本题的 $I_{DO}$ 单位是 mA/V²，平方律按 $I_D=I_{DO}(V_{GS}-V_{TH})^2$ 使用。</p>
+<div class="ex" id="ex-P6-二-4"><div class="ex-hd"><b>例（模拟卷 2 · 计算）</b></div><div class="ex-bd"><div class="stem"><p>一种由理想运算放大器 A 构成的稳压电路如图 4 所示，其中理想稳压二极管 $D_Z$ 的稳定电压 $V_Z=5\text{V}$，增强型 MOS 管 T 的开启电压 $V_{TH}=0.8\text{V}$，$I_{DO}=12.5\text{mA}$。图中 $V_{CC}=15\text{V}$，$R_1=6.8\text{k}\Omega$，$R_2=5\text{k}\Omega$，$R_3=5\text{k}\Omega$，$R_L=200\Omega$，$I_D$ 为流过 T 的漏极电流，$V_A$ 为运放输出电压。试：（1）画出该电路采用的反馈网络，并判断反馈类型；（2）计算 $D_Z$ 的直流工作电流 $I_Z$；（3）推断理想运算放大器的输出电压 $V_A$。</p>
+<figure class="fig"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>(1) 反馈网络为 $R_2$、$R_3$ 组成的分压支路（跨接输出与地、分压点接运放反相端），为电压串联负反馈；(2) $I_Z\approx1.47\,\text{mA}$；(3) $I_D\approx50\,\text{mA}$，$V_{GS}\approx2.8\,\text{V}$，$V_A\approx12.8\,\text{V}$</div><div style="color:#8a6d3b;font-size:13.5px;margin-top:6px;">注：$I_{DO}=12.5$ mA 与 $I_D=50$ mA 只有按 $I_D=I_{DO}(V_{GS}-V_{TH})^2$（$I_{DO}$ 单位 mA/V²）才自洽，参数由手写答案反推；若误用 $I_D=I_{DO}(V_{GS}/V_{TH}-1)^2$ 会得 $V_{GS}=2.4$ V，与卷面 2.8 V 不符。</div></details></div></div>
+<div class="figwrap">
+<svg viewBox="0 0 760 470" width="740" role="img" aria-label="例题P6-二-4电路重绘">
+  <defs><marker id="c9a-ar13" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- V_CC 与 R1 基准支路 -->
+  <line x1="140" y1="45" x2="620" y2="45" stroke="#243b53" stroke-width="2.5"/>
+  <text x="628" y="42" font-size="13" fill="#2b5d9e" font-weight="bold">+15 V</text>
+  <text x="140" y="34" font-size="12" fill="#57606a">V<tspan baseline-shift="sub" font-size="8">CC</tspan>=15V</text>
+  <line x1="180" y1="45" x2="180" y2="55" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="172" y="55" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="180" y1="95" x2="180" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <text x="196" y="80" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">1</tspan>=6.8kΩ</text>
+  <circle cx="180" cy="160" r="3.5" fill="#243b53"/>
+  <text x="194" y="153" font-size="12.5" fill="#c0392b">5V</text>
+  <!-- 稳压管 D_Z：阴极在上，反向击穿 -->
+  <line x1="180" y1="160" x2="180" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <polyline points="165,236 169,240 191,240 195,244" fill="none" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="170,280 190,280 180,245" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="180" y1="280" x2="180" y2="420" stroke="#243b53" stroke-width="2.5"/>
+  <text x="154" y="274" font-size="13" text-anchor="end">D<tspan baseline-shift="sub" font-size="9">Z</tspan></text>
+  <text x="193" y="252" font-size="12" fill="#c0392b">+</text>
+  <text x="193" y="298" font-size="12" fill="#c0392b">−</text>
+  <text x="203" y="278" font-size="11.5" fill="#c0392b">V<tspan baseline-shift="sub" font-size="8">Z</tspan>=5V</text>
+  <line x1="160" y1="185" x2="160" y2="215" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar13)"/>
+  <text x="148" y="200" font-size="11.5" fill="#c0392b" text-anchor="end">i<tspan baseline-shift="sub" font-size="8">Z</tspan></text>
+  <!-- 运放 A -->
+  <polyline points="250,170 250,270 330,220 250,170" fill="#fff" stroke="#243b53" stroke-width="2.5"/>
+  <text x="290" y="158" font-size="13.5" font-weight="bold" fill="#243b53">A（理想运放）</text>
+  <text x="258" y="201" font-size="12" fill="#243b53">+</text>
+  <text x="258" y="251" font-size="12" fill="#243b53">−</text>
+  <!-- 同相端：接 D_Z 阴极 5V -->
+  <line x1="180" y1="160" x2="225" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="225" y1="160" x2="225" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="225" y1="195" x2="250" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <!-- 反相端与反馈节点 F -->
+  <line x1="250" y1="245" x2="230" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="230" y1="245" x2="230" y2="330" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="230" cy="330" r="3.5" fill="#243b53"/>
+  <text x="240" y="318" font-size="12.5" fill="#c0392b">5V</text>
+  <!-- R3 到地 -->
+  <line x1="230" y1="330" x2="230" y2="350" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="222" y="350" width="16" height="45" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="230" y1="395" x2="230" y2="420" stroke="#243b53" stroke-width="2.5"/>
+  <text x="208" y="378" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">3</tspan>=5kΩ</text>
+  <!-- 运放输出 V_A 到 T 栅极 -->
+  <line x1="330" y1="220" x2="430" y2="220" stroke="#243b53" stroke-width="2.5"/>
+  <text x="372" y="210" font-size="13" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">A</tspan></text>
+  <!-- T：增强型 NMOS -->
+  <line x1="430" y1="195" x2="430" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="445" y1="175" x2="445" y2="265" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="445" y1="175" x2="445" y2="45" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="445" y1="265" x2="445" y2="330" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="438,278 452,278 445,290" fill="#243b53"/>
+  <text x="462" y="205" font-size="13" font-weight="bold">T</text>
+  <text x="462" y="224" font-size="11.5" fill="#57606a">增强型 NMOS</text>
+  <line x1="445" y1="95" x2="445" y2="135" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar13)"/>
+  <text x="455" y="118" font-size="11.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">D</tspan></text>
+  <!-- R2：输出到反馈节点 -->
+  <line x1="230" y1="330" x2="445" y2="330" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="320" y="322" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="340" y="312" font-size="12" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">2</tspan>=5kΩ</text>
+  <line x1="310" y1="330" x2="270" y2="330" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar13)"/>
+  <text x="282" y="318" font-size="11.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="8">R2</tspan></text>
+  <!-- 输出节点、R_L、地 -->
+  <circle cx="445" cy="330" r="3.5" fill="#243b53"/>
+  <line x1="445" y1="330" x2="520" y2="330" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="520" y1="330" x2="520" y2="350" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="512" y="350" width="16" height="45" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="520" y1="395" x2="520" y2="420" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="180" y1="420" x2="540" y2="420" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="360" y1="420" x2="360" y2="432" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="348" y1="432" x2="372" y2="432" stroke="#243b53" stroke-width="2"/>
+  <line x1="352" y1="438" x2="368" y2="438" stroke="#243b53" stroke-width="2"/>
+  <line x1="356" y1="444" x2="364" y2="444" stroke="#243b53" stroke-width="2"/>
+  <text x="540" y="362" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">L</tspan>=200Ω</text>
+  <text x="545" y="392" font-size="13" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">O</tspan>=10V</text>
+  <text x="535" y="342" font-size="12" fill="#c0392b">+</text>
+  <text x="535" y="412" font-size="12" fill="#c0392b">−</text>
+  <line x1="500" y1="345" x2="500" y2="385" stroke="#c0392b" stroke-width="2" marker-end="url(#c9a-ar13)"/>
+  <text x="488" y="366" font-size="11.5" fill="#c0392b" text-anchor="end">i<tspan baseline-shift="sub" font-size="8">L</tspan></text>
+  <!-- 虚短注记 -->
+  <text x="40" y="352" font-size="11.5" fill="#57606a">虚短：V<tspan baseline-shift="sub" font-size="8">+</tspan> = V<tspan baseline-shift="sub" font-size="8">−</tspan> = 5V</text>
+  <text x="40" y="370" font-size="11.5" fill="#57606a">（D_Z 把基准钳在 5V）</text>
+</svg>
+<div class="figcap">图 7　例题 P6-二-4 电路重绘：D<sub>Z</sub>+R<sub>1</sub> 基准、R<sub>2</sub>/R<sub>3</sub> 取样、A 比较放大、T 调整管</div>
+</div>
+<p class="note"><span class="tag">原图裁切处</span>原卷图上方裁掉了 R<sub>1</sub>、T 漏极到 V<sub>CC</sub> 的连接，以及运放同相端到 D<sub>Z</sub> 阴极的连线；本图按题干 $V_{CC}=15$V、$R_1=6.8$kΩ 和标准串联稳压接法补全：R<sub>1</sub> 从 V<sub>CC</sub> 接到 D<sub>Z</sub> 阴极，给稳压管提供偏流（运放同相端不取电流，所以 $I_{R1}=I_Z$）。运放同相端接 D<sub>Z</sub> 阴极作为 5V 基准，反相端接 R<sub>2</sub>/R<sub>3</sub> 取样点；输出节点是 T 的源极，负载 R<sub>L</sub> 与取样支路都从这里取电流。答案取 $I_D\approx I_L=50$mA（把 1mA 的取样支路忽略）；严格计及分压支路时 $I_D=51$mA，$V_{GS}\approx2.82$V、$V_A\approx12.82$V，仍取 $\approx12.8$V。</p>
+</div>
+
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-c7a.html" title="电压比较器：开环判决，只看阈值">← 上一知识点</a><a class="pager-home" href="ch9.html">第九章 目录</a><span class="pager-dis">下一知识点 →</span></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

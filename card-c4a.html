@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 1 个知识点 · 频率响应与波特图：从 A(s) 读出中频增益与上下截止频率 · 第四章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch4" data-card="c4a">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="c4a" aria-pressed="false" aria-label="收藏：频率响应与波特图：从 A(s) 读出中频增益与上下截止频率" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch4.html">第四章 放大电路的频率响应</a></div><div class="pos">第四章 · 第 1 / 3 个知识点</div></div></div>
+<div class="kp" id="c4a">
+<h3>频率响应与波特图：从 A(s) 读出中频增益与上下截止频率</h3>
+<p class="lead"><b>一句话：放大器只在中间一段频率上是"平"的。</b>耦合/旁路电容在低频把信号挡掉，结电容在高频把信号分流；把 $A(s)$ 化成零极点标准式，<b>中间平台是中频增益，低频侧看低频极点，高频侧看高频极点</b>，波特图则是每个因子折线的叠加。拿到式子按三步走：<b>归一化 → 分频群 → 读 $A_M$、$\omega_L$、$\omega_H$</b>。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>它是什么：增益随频率变，曲线分三段</h4>
+<p>放大器在正弦稳态下，输出电压与输入电压都是同频率的正弦量，其复数比就是频率响应（bb4.1 p.3）：</p>
+<div class="formula-key"><span class="fname">频率响应（正弦稳态）</span>$A(j\omega)=\dfrac{\dot V_o}{\dot V_i}=|A(j\omega)|\,\mathrm{e}^{j\varphi(\omega)}$：$|A(j\omega)|$ 随 $\omega$ 的曲线叫<b>幅频特性</b>，$\varphi(\omega)$ 随 $\omega$ 的曲线叫<b>相频特性</b>（bb4.1 p.3）。它只由电路本身决定，与输入幅度无关。</div>
+<p>实际放大器（如共射）的幅频曲线不是一条水平线，而是<b>三段</b>（bb4.1 p.8、bb2.1 p.15）：<b>低频段</b>增益随 $\omega$ 降低而下降；<b>中频段</b>增益基本恒定，记为 $A_M$（中频增益/通带增益）；<b>高频段</b>增益随 $\omega$ 升高而下降。边界用 $3\,\text{dB}$ 点定义：增益降到 $A_M/\sqrt2\approx0.707A_M$ 的两个频率就是下限 $\omega_L$ 与上限 $\omega_H$，通频带宽度 $B=\omega_H-\omega_L$。$A_M$、$\omega_L$、$\omega_H$ 就是这张卡要读的三个数。</p>
+<div class="figwrap">
+<svg viewBox="0 0 700 360" width="660" role="img" aria-label="频率响应的三段：中频增益、上下限截止频率与带宽">
+  <defs><marker id="c4a-ar1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#243b53"/></marker></defs>
+  <!-- 三个频段底色 -->
+  <rect x="60" y="40" width="103" height="230" fill="#fdf3ea" opacity="0.75"/>
+  <rect x="163" y="40" width="374" height="230" fill="#eef6ff" opacity="0.75"/>
+  <rect x="537" y="40" width="123" height="230" fill="#fdf3ea" opacity="0.75"/>
+  <text x="110" y="58" font-size="12" text-anchor="middle" fill="#b9770e">低频段</text>
+  <text x="350" y="58" font-size="12" text-anchor="middle" fill="#2b5d9e">中频段（通频带）</text>
+  <text x="598" y="58" font-size="12" text-anchor="middle" fill="#b9770e">高频段</text>
+  <!-- 坐标轴 -->
+  <line x1="60" y1="270" x2="662" y2="270" stroke="#243b53" stroke-width="2.2" marker-end="url(#c4a-ar1)"/>
+  <line x1="60" y1="270" x2="60" y2="38" stroke="#243b53" stroke-width="2.2" marker-end="url(#c4a-ar1)"/>
+  <text x="656" y="290" font-size="12.5" text-anchor="end">ω（对数刻度）</text>
+  <text x="66" y="34" font-size="12.5">|A(jω)|</text>
+  <!-- A_M 与 0.707A_M 参考线 -->
+  <line x1="60" y1="110" x2="660" y2="110" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <line x1="60" y1="157" x2="660" y2="157" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="655" y="145" font-size="11.5" text-anchor="end" fill="#c0392b">0.707A<tspan baseline-shift="sub" font-size="8.5">M</tspan>（−3 dB）</text>
+  <text x="350" y="102" font-size="13" text-anchor="middle" fill="#2b5d9e">A<tspan baseline-shift="sub" font-size="9.5">M</tspan></text>
+  <!-- 幅频曲线 -->
+  <path d="M 75 255 C 100 230 130 190 163 157 C 185 133 205 114 235 110 L 465 110 C 495 114 515 133 537 157 C 570 190 600 230 625 252" fill="none" stroke="#2b5d9e" stroke-width="2.8"/>
+  <!-- 两个 3dB 点 -->
+  <circle cx="163" cy="157" r="3.6" fill="#c0392b"/>
+  <circle cx="537" cy="157" r="3.6" fill="#c0392b"/>
+  <line x1="163" y1="157" x2="163" y2="270" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <line x1="537" y1="157" x2="537" y2="270" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="163" y="290" font-size="13" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="9.5">L</tspan></text>
+  <text x="537" y="290" font-size="13" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="9.5">H</tspan></text>
+  <!-- 带宽 -->
+  <line x1="163" y1="305" x2="537" y2="305" stroke="#243b53" stroke-width="1.8"/>
+  <line x1="163" y1="299" x2="163" y2="311" stroke="#243b53" stroke-width="1.8"/>
+  <line x1="537" y1="299" x2="537" y2="311" stroke="#243b53" stroke-width="1.8"/>
+  <text x="350" y="324" font-size="12.5" text-anchor="middle">B = ω<tspan baseline-shift="sub" font-size="9">H</tspan> − ω<tspan baseline-shift="sub" font-size="9">L</tspan>（通频带）</text>
+  <text x="350" y="350" font-size="11.5" text-anchor="middle" fill="#57606a">低频段由耦合/旁路电容决定 · 高频段由结电容决定 · 中间 A<tspan baseline-shift="sub" font-size="9">M</tspan> 平坦</text>
+</svg>
+</div>
+<p><b>物理本质一段话</b>：中频段里，μF 级的耦合电容 $C_1$、$C_2$ 与旁路电容 $C_E$ 的容抗 $1/(\omega C)$ 小到近似短路，pF 级的结电容 $C_\pi$、$C_\mu$ 的容抗高到近似开路——两类电容在中间"让开"，增益才是一个常数 $A_M$。频率一低，耦合电容容抗变大，在信号通路上分压；旁路电容 $C_E$ 再也短不掉 $R_E$，发射极电阻的负反馈变强，增益跟着下降。频率一高，结电容容抗变小，把输入、输出节点往地分流；跨接在输入输出之间的 $C_\mu$ 还经密勒效应被放大 $D$ 倍，高频拐点进一步降低。两类拐点相差几个数量级，中间自然留出一段平坦通带。</p>
+<div class="figwrap">
+<svg viewBox="0 0 700 300" width="660" role="img" aria-label="低频由耦合旁路电容高通决定、高频由结电容低通决定">
+  <!-- 左：高通 -->
+  <text x="185" y="28" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#243b53">① 低频段：耦合/旁路电容 → 高通</text>
+  <circle cx="50" cy="100" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="20" y="88" font-size="13" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="9.5">i</tspan></text>
+  <line x1="54" y1="100" x2="84" y2="100" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="88" y1="86" x2="88" y2="114" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="100" y1="86" x2="100" y2="114" stroke="#243b53" stroke-width="2.5"/>
+  <text x="94" y="78" font-size="12" text-anchor="middle">C<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <line x1="100" y1="100" x2="150" y2="100" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="150" cy="100" r="3" fill="#243b53"/>
+  <line x1="150" y1="100" x2="150" y2="110" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="142" y="110" width="16" height="38" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="150" y1="148" x2="150" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="138" y1="160" x2="162" y2="160" stroke="#243b53" stroke-width="2"/>
+  <line x1="143" y1="166" x2="157" y2="166" stroke="#243b53" stroke-width="2"/>
+  <line x1="148" y1="172" x2="152" y2="172" stroke="#243b53" stroke-width="2"/>
+  <text x="160" y="134" font-size="12">R<tspan baseline-shift="sub" font-size="9">eq</tspan></text>
+  <line x1="150" y1="100" x2="205" y2="100" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="210" cy="100" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="218" y="105" font-size="13" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9.5">o</tspan></text>
+  <!-- 左小图：高通拐点 -->
+  <line x1="235" y1="165" x2="343" y2="165" stroke="#243b53" stroke-width="1.8"/>
+  <line x1="235" y1="165" x2="235" y2="75" stroke="#243b53" stroke-width="1.8"/>
+  <path d="M 240 152 L 285 100 L 340 100" fill="none" stroke="#2b5d9e" stroke-width="2.4"/>
+  <line x1="285" y1="100" x2="285" y2="165" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="285" y="181" font-size="10.5" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="7.5">L</tspan></text>
+  <text x="30" y="205" font-size="12.5">ω<tspan baseline-shift="sub" font-size="9">L</tspan> = 1 / ( R<tspan baseline-shift="sub" font-size="9">eq</tspan> C<tspan baseline-shift="sub" font-size="9">L</tspan> )</text>
+  <text x="30" y="230" font-size="11.5" fill="#57606a">低频：C 的容抗 1/(ωC) 变大 → 串联分压、旁路失效 → |A| 下降</text>
+  <!-- 右：低通 -->
+  <text x="530" y="28" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#243b53">② 高频段：结电容 → 低通</text>
+  <circle cx="370" cy="100" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="340" y="88" font-size="13" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="9.5">i</tspan></text>
+  <line x1="374" y1="100" x2="410" y2="100" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="410" y="92" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="418" y="84" font-size="12">R<tspan baseline-shift="sub" font-size="9">eq</tspan></text>
+  <line x1="450" y1="100" x2="500" y2="100" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="500" cy="100" r="3" fill="#243b53"/>
+  <line x1="500" y1="100" x2="500" y2="122" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="486" y1="126" x2="514" y2="126" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="486" y1="136" x2="514" y2="136" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="500" y1="136" x2="500" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="488" y1="160" x2="512" y2="160" stroke="#243b53" stroke-width="2"/>
+  <line x1="493" y1="166" x2="507" y2="166" stroke="#243b53" stroke-width="2"/>
+  <line x1="498" y1="172" x2="502" y2="172" stroke="#243b53" stroke-width="2"/>
+  <text x="520" y="136" font-size="12">C<tspan baseline-shift="sub" font-size="9">H</tspan></text>
+  <line x1="500" y1="100" x2="545" y2="100" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="550" cy="100" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="558" y="105" font-size="13" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9.5">o</tspan></text>
+  <!-- 右小图：低通拐点 -->
+  <line x1="585" y1="165" x2="693" y2="165" stroke="#243b53" stroke-width="1.8"/>
+  <line x1="585" y1="165" x2="585" y2="75" stroke="#243b53" stroke-width="1.8"/>
+  <path d="M 590 100 L 630 100 L 685 152" fill="none" stroke="#2b5d9e" stroke-width="2.4"/>
+  <line x1="630" y1="100" x2="630" y2="165" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="630" y="181" font-size="10.5" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="7.5">H</tspan></text>
+  <text x="365" y="205" font-size="12.5">ω<tspan baseline-shift="sub" font-size="9">H</tspan> ≈ 1 / ( R<tspan baseline-shift="sub" font-size="9">eq</tspan> C<tspan baseline-shift="sub" font-size="9">H</tspan> )</text>
+  <text x="365" y="230" font-size="11.5" fill="#57606a">高频：C 的容抗 1/(ωC) 变小 → 节点被分流到地 → |A| 下降</text>
+  <!-- 说明 -->
+  <text x="30" y="258" font-size="11.5" fill="#57606a">C<tspan baseline-shift="sub" font-size="8.5">μ</tspan> 跨接输入输出，密勒等效 C<tspan baseline-shift="sub" font-size="8.5">i</tspan> = D·C<tspan baseline-shift="sub" font-size="8.5">π</tspan>（D = 1 + ω<tspan baseline-shift="sub" font-size="8.5">T</tspan>R′<tspan baseline-shift="sub" font-size="8.5">L</tspan>C<tspan baseline-shift="sub" font-size="8.5">μ</tspan>，bb4.2 p.16）。</text>
+  <text x="30" y="282" font-size="11.5" fill="#57606a">量级：耦合/旁路电容 10–100 μF（拐点 10 Hz–1 kHz 级）；结电容几 pF（拐点 MHz 级）→ 中间隔出平坦中频段。</text>
+</svg>
+</div>
+<p class="note"><span class="tag">为什么中频段是平的</span>中频段里两类电容都"够不着"信号：μF 级容抗≈0（短路），pF 级容抗≈∞（开路；实际有限但比并联电阻大得多）。一旦离开这段，就有一类电容开始起作用，增益掉 $3\,\text{dB}$。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>怎么简化成模型：A(s) 的零极点标准式</h4>
+<p>把电路里的电容换成 $1/(sC)$、电感换成 $sL$，电阻不动，独立源置零，就得到<b>复频域等效电路</b>。对线性电路列 KCL/KVL，输出的象函数与输入象函数之比一定是两个 $s$ 多项式之比——这就是传递函数 $A(s)$（bb4.1 p.11 的"因式分解 + 归一化"就是冲着它来的）：</p>
+<div class="formula-key"><span class="fname">零极点标准式（先提常数、再归一化）</span>
+$A(s)=K\dfrac{s^{m}\prod_i(s+\omega_{zi})}{\prod_j(s+\omega_{pj})}=K'\dfrac{s^{m}\prod_i(1+s/\omega_{zi})}{\prod_j(1+s/\omega_{pj})},\qquad K'=K\dfrac{\prod_i\omega_{zi}}{\prod_j\omega_{pj}}$<br>
+分子的根 $s=-\omega_{zi}$ 是<b>零点</b>，分母的根 $s=-\omega_{pj}$ 是<b>极点</b>；$m$ 是把原点处的零点（因子 $s$）单独留出来的个数。$\omega_{zi}$、$\omega_{pj}$ 就是各因子的<b>转折频率（拐点）</b>；令 $s=j\omega$ 即得频响（bb4.1 p.11）。本课的实极点、实零点都落在负实轴上。</div>
+<p>归一化的意义：每个因子都变成 $(1+s/\omega_c)$ 的形状，于是在 $\omega\ll\omega_c$ 时它 $\approx1$（$0\,\mathrm{dB}$，不影响增益），在 $\omega\gg\omega_c$ 时它 $\approx s/\omega_c$（每十倍频 $\pm20\,\mathrm{dB}$、相位 $\pm90^\circ$）。<b>读频响就变成数拐点</b>：有几个、在什么频率、在分子（零点）还是分母（极点）。三个最基本的形状是：</p>
+<div class="formula-key"><span class="fname">三种基本形状</span>
+低通：$A(s)=\dfrac{A_M}{1+s/\omega_H}$（一个高频极点）；<br>
+高通：$A(s)=A_M\dfrac{s/\omega_L}{1+s/\omega_L}$（一个原点零点 + 一个低频极点）；<br>
+带通（实际放大器）：$A(s)=A_M\dfrac{s/\omega_L}{(1+s/\omega_L)(1+s/\omega_H)}$（中频段夹在 $\omega_L$ 与 $\omega_H$ 之间）。</div>
+<div class="figwrap">
+<svg viewBox="0 0 700 300" width="660" role="img" aria-label="s 平面的极点零点与转折频率">
+  <defs>
+    <marker id="c4a-ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2b5d9e"/></marker>
+    <marker id="c4a-ar4" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8,0 L0,4 L8,8 z" fill="#2b5d9e"/></marker>
+  </defs>
+  <!-- 轴 -->
+  <line x1="80" y1="160" x2="620" y2="160" stroke="#243b53" stroke-width="2" marker-end="url(#c4a-ar3)"/>
+  <line x1="410" y1="250" x2="410" y2="58" stroke="#243b53" stroke-width="2" marker-end="url(#c4a-ar3)"/>
+  <text x="628" y="165" font-size="13">σ</text>
+  <text x="420" y="50" font-size="13">jω</text>
+  <text x="410" y="182" font-size="12" text-anchor="middle">O</text>
+  <!-- 极点、零点 -->
+  <line x1="274" y1="154" x2="286" y2="166" stroke="#c0392b" stroke-width="2.6"/>
+  <line x1="286" y1="154" x2="274" y2="166" stroke="#c0392b" stroke-width="2.6"/>
+  <circle cx="170" cy="160" r="6" fill="#fff" stroke="#2b5d9e" stroke-width="2.4"/>
+  <text x="280" y="140" font-size="11.5" text-anchor="middle" fill="#c0392b">极点 p</text>
+  <text x="280" y="118" font-size="11" text-anchor="middle" fill="#c0392b">s = −ω<tspan baseline-shift="sub" font-size="8">p</tspan></text>
+  <text x="170" y="140" font-size="11.5" text-anchor="middle" fill="#2b5d9e">零点 z</text>
+  <text x="170" y="118" font-size="11" text-anchor="middle" fill="#2b5d9e">s = −ω<tspan baseline-shift="sub" font-size="8">z</tspan></text>
+  <!-- 距离标注 -->
+  <line x1="280" y1="221" x2="410" y2="221" stroke="#2b5d9e" stroke-width="1.6" marker-start="url(#c4a-ar4)" marker-end="url(#c4a-ar3)"/>
+  <text x="345" y="237" font-size="11.5" text-anchor="middle" fill="#2b5d9e">ω<tspan baseline-shift="sub" font-size="8.5">p</tspan> = |p|</text>
+  <line x1="170" y1="250" x2="410" y2="250" stroke="#2b5d9e" stroke-width="1.6" marker-start="url(#c4a-ar4)" marker-end="url(#c4a-ar3)"/>
+  <text x="290" y="266" font-size="11.5" text-anchor="middle" fill="#2b5d9e">ω<tspan baseline-shift="sub" font-size="8.5">z</tspan> = |z|</text>
+  <!-- 右侧说明 -->
+  <text x="425" y="80" font-size="11" fill="#57606a">极点 ×：高频 −20 dB/dec</text>
+  <text x="425" y="98" font-size="11" fill="#57606a">零点 ○：高频 +20 dB/dec</text>
+  <text x="425" y="116" font-size="11" fill="#57606a">原点零点：低频 +20 dB/dec</text>
+  <text x="425" y="134" font-size="11" fill="#57606a">拐点 = 到原点的距离</text>
+  <text x="350" y="288" font-size="11.5" text-anchor="middle" fill="#57606a">转折频率 = 原点到极点/零点的距离：ω<tspan baseline-shift="sub" font-size="8.5">p</tspan> = |p|、ω<tspan baseline-shift="sub" font-size="8.5">z</tspan> = |z|（离原点越近，拐点越低）</text>
+</svg>
+</div>
+<p>极点在分母、零点在分子，两者的区别只是 $\pm20\,\mathrm{dB/dec}$ 与 $\pm90^\circ$ 的正负号；<b>原点零点</b>（因子 $s$）让低频段以 $+20\,\mathrm{dB/dec}$ 上升，正是"隔直/高通"的来源。至此，"电路 → 传递函数 → 若干拐点"的模型已经建完。下一步只是数：中频平台多高，两侧最近的是哪个拐点。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(3)</span>怎么用：读 $A_M$、$\omega_L$、$\omega_H$ 的三步</h4>
+<p><b>流水线</b>：拿到 $A(s)$，① 每个因子提常数、写成 $(1+s/\omega)$ 的标准式，列出全部零点、极点；② 按拐点大小分成<b>低频群</b>（耦合/旁路电容产生，$\omega$ 小）和<b>高频群</b>（结电容产生，$\omega$ 大）；③ 读三个数——<b>中频增益看平台，下限找低频群中最大的极点，上限找高频群中最小的极点</b>。</p>
+<p><b>中频增益 $A_M$</b>：取 $s$ 在通带中段，低频群因子只保留 $s/\omega$ 项（原点零点 $s^m$ 照抄），高频群因子只保留 $1$。$s$ 的幂次必然约掉，剩下的常数就是 $A_M$。</p>
+<div class="formula-key"><span class="fname">中频增益的读法</span>
+把高频群因子取 1 后，$A_M$ 等于 $K'\,s^{m}\dfrac{\prod_{i\in L}(s/\omega_{zi})}{\prod_{j\in L}(s/\omega_{pj})}$ 约去 $s$ 幂次后的常数（$L$ 指低频群）；<br>
+若整条曲线没有原点零点、也没有低频拐点（低通型），则直接 $A_M=A(0)=K'$。例：$A(s)=\dfrac{2\times10^{6}}{(s+10)(s+10^{4})}$ 归一化为 $\dfrac{20}{(1+s/10)(1+s/10^{4})}$，$A_M=20$（$26\,\text{dB}$）。</div>
+<p><b>用 P5-一-1 走一遍</b>（题干与解答见本节例题）：$A(s)=\dfrac{10^{15}s(s+15)}{(s+150)(s+200)(s+10^{6})^{2}}$，归一化时 $K'=10^{15}\times15/(150\times200\times10^{12})=0.5$：</p>
+<div class="formula-key"><span class="fname">P5-一-1 · 归一化</span>$A(s)=0.5\,\dfrac{s(1+s/15)}{(1+s/150)(1+s/200)(1+s/10^{6})^{2}}$</div>
+<p>拐点分群：低频 $15$（零点）、$150$（极点）、$200$（极点）；高频 $10^{6}$（二重极点）。高频二重极点取 1，中频近似：</p>
+<div class="formula-key"><span class="fname">P5-一-1 · 中频增益</span>$A_M=0.5\times s\times\dfrac{s/15}{(s/150)(s/200)}=0.5\times\dfrac{150\times200}{15}=1000\quad\Rightarrow\quad 20\lg1000=60\,\text{dB}$</div>
+<p class="note"><span class="tag">中频零点也要数</span>P5 的 $s+15$ 虽是零点，却落在低频群：它把 $15\sim150$ 这一段的斜率从 $+20$ 抬到 $+40\,\text{dB/dec}$。读 $A_M$ 时它按 $s/15$ 计入，不能当"没有"。</p>
+
+<p><b>上下截止频率</b>：严格定义是解 $|A(j\omega)|=A_M/\sqrt2$；读式子时按"哪一侧看哪个极点"来取：</p>
+<div class="formula-key"><span class="fname">3 dB 点与带宽</span>
+$|A(j\omega_{3\mathrm{dB}})|=\dfrac{A_M}{\sqrt2}\iff 20\lg\dfrac{|A(j\omega_{3\mathrm{dB}})|}{A_M}=-3.01\,\text{dB}$（bb4.1 p.8）；<br>
+$A_M$＝中频（通带）增益，$\omega_L$＝下限截止频率，$\omega_H$＝上限截止频率；$f=\dfrac{\omega}{2\pi}$；带宽 $B=\omega_H-\omega_L$（Hz 口径 $B_f=f_H-f_L$）。</div>
+<div class="formula-key"><span class="fname">从极点读上下截止</span>
+下限 $\omega_L$：只看低频群（高频因子已在平台，取 1）。低频极点中最<b>大</b>的那个离平台最近、先让增益往下掉：若它远大于其余（主极点），$\omega_L\approx$ 该极点；<br>
+上限 $\omega_H$：只看高频群（低频因子已在平台）。高频极点中最<b>小</b>的那个离平台最近：若它远小于其余（主极点），$\omega_H\approx$ 该极点；<br>
+几个拐点同量级、没有主极点时，改用下面的多级带宽收缩公式。低频零点不直接产生截止，但它改变低频斜率，紧邻时解 $|A(j\omega)|=A_M/\sqrt2$ 定；远离时可忽略。</div>
+<div class="formula-key"><span class="fname">多级带宽收缩（$n$ 级单拐点级联）</span>
+$n$ 级相同：$\omega_H=\omega_{h0}\sqrt{2^{1/n}-1}$，$\ \omega_L=\dfrac{\omega_{l0}}{\sqrt{2^{1/n}-1}}$。<br>
+各不相同但存在主拐点：$\omega_H=\omega_{h1}$（最小的那个），$\ \omega_L=\omega_{l1}$（最大的那个）。<br>
+各不相同且无主拐点：$\dfrac{1}{\omega_H^{2}}=\sum_i\dfrac{1}{\omega_{hi}^{2}}$，$\ \omega_L=\sqrt{\sum_i\omega_{li}^{2}}$。<br>
+$n=2$ 相同级：$\omega_H=0.643\,\omega_{h0}$（带宽收缩），$\omega_L=1.554\,\omega_{l0}$（下限抬高）。收缩因子 $S=\sqrt{2^{1/n}-1}$：$n=1,2,3,4$ 时 $S=1.00,0.64,0.51,0.44$（bb4.5 p.5–9）。</div>
+<p><b>P5-一-1 的两侧截止</b>：低频极点 $150$、$200$ 只差 $1.33$ 倍，谁也不比谁大一个数量级 → <b>没有主拐点</b>，用无主拐点公式：$\omega_L=\sqrt{150^{2}+200^{2}}=250\,\text{rad/s}$。低频零点 $15$ 已经进入自己的 $+20\,\text{dB/dec}$ 段（相当于补上第二个原点零点），不再单独修正。若还问上限：两个相同的 $10^{6}$ 极点按 $n=2$ 相同级处理，$\omega_H=10^{6}\sqrt{\sqrt2-1}=0.643\times10^{6}\approx6.4\times10^{5}\,\text{rad/s}$。</p>
+<p class="note"><span class="tag">主极点近似的门槛</span>"主"与否看<b>离平台的距离</b>：下限看低频群中频率最高（最大）的极点，上限看高频群中频率最低（最小）的极点。判别标准是"远大于/远小于其余"（相差一个数量级以上）；只是略大略小不算主极点——P5 的 $150$ 与 $200$ 就得用 $\sqrt{\sum\omega^{2}}$，不能只取 $200$。</p>
+
+<p><b>带宽与增益带宽积（预告）</b>：$B=\omega_H-\omega_L$。当 $\omega_H\gg\omega_L$（放大器两侧通常差三个数量级以上）时 $B\approx\omega_H$，工程上说的"带宽"一般指上限。增益带宽积定义为 $\mathrm{GBP}=|A_{V0}|\,\omega_H$（bb4.4 p.9）；对共射，把中频增益与上限代入，$\mathrm{GBP}=\dfrac{\beta_0R_L'}{h_{ie}}\cdot\dfrac{\omega_\beta h_{ie}}{Dr_b}\approx\dfrac{1}{r_bC_c}$（$\omega_\beta$ 为 $\beta$ 的 $3\,\text{dB}$ 截止频率，bb4.2 p.10；$D$ 为密勒因子，$r_b$ 为基区体电阻，$C_c$ 为集电结电容）。式子把"管子"和"增益"分开了：管子选定后，要提高中频增益只能压低上限频率——增益与带宽此消彼长。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(4)</span>波特图怎么画：因子折线 + 叠加</h4>
+<p><b>坐标</b>：幅频纵轴是 $20\lg|A(j\omega)|$（dB），相频纵轴是 $\varphi$（度，线性刻度），两图的横轴都是 $\lg\omega$（对数刻度，标注仍写 $\omega$ 的实际值 rad/s）（bb4.1 p.9）。对数横轴把很宽的频率范围压进一张图；$\omega=0$ 在对数轴上是 $-\infty$，画不出来（bb4.1 p.10）。</p>
+<p><b>三步</b>（bb4.1 p.11）：① 归一化成 $A(j\omega)=K\dfrac{(j\omega)^{m}\prod_i(1+j\omega/\omega_{zi})}{\prod_j(1+j\omega/\omega_{pj})}$，读出 $K$、$m$ 和全部拐点；② 每个因子单独画折线；③ 幅频 dB 相加、相频角度相加。</p>
+<div class="formula-key"><span class="fname">每个因子的折线（bb4.1 p.12–17）</span>
+常数 $K$：幅频是水平线 $20\lg|K|$；相频 $0^\circ$（$K&gt;0$）或 $-180^\circ$（$K&lt;0$）。<br>
+极点因子 $\dfrac{1}{1+j\omega/\omega_p}$：幅频在 $\omega\ll\omega_p$ 为 $0\,\text{dB}$、在 $\omega\gg\omega_p$ 为 $-20\,\text{dB/dec}$，拐点 $\omega_p$；相频从 $0^\circ$ 到 $-90^\circ$，拐点处 $-45^\circ$，在 $0.1\omega_p\sim10\omega_p$ 之间画 $-45^\circ\text{/dec}$ 的斜线。<br>
+零点因子 $1+j\omega/\omega_z$：幅频 $0\,\text{dB}\to+20\,\text{dB/dec}$；相频 $0^\circ\to+90^\circ$，拐点处 $+45^\circ$，在 $0.1\omega_z\sim10\omega_z$ 之间画 $+45^\circ\text{/dec}$ 的斜线。<br>
+原点零点 $(j\omega)^{m}$：幅频 $20m\lg\omega$（过 $(\omega=1,\,0\,\text{dB})$，斜率 $+20m\,\text{dB/dec}$）；相频恒为 $+90^\circ m$。<br>
+误差：一阶因子的幅频折线在拐点处误差最大，为 $\pm3\,\text{dB}$；相频折线在拐点处恰为 $\mp45^\circ$，最大误差约 $\pm5.7^\circ$。</div>
+<div class="figwrap">
+<svg viewBox="0 0 720 460" width="700" role="img" aria-label="一阶极点与零点的幅频、相频折线近似">
+  <defs><marker id="c4a-ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#243b53"/></marker></defs>
+  <!-- 左上：极点幅频 -->
+  <g transform="translate(20,20)">
+    <text x="160" y="14" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#243b53">极点幅频：−20 dB/dec</text>
+    <line x1="15" y1="150" x2="312" y2="150" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar5)"/>
+    <line x1="15" y1="150" x2="15" y2="24" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar5)"/>
+    <line x1="160" y1="55" x2="295" y2="55" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="160" y1="150" x2="160" y2="55" stroke="#8b949e" stroke-width="1.1" stroke-dasharray="4 3"/>
+    <line x1="25" y1="55" x2="160" y2="55" stroke="#2b5d9e" stroke-width="2.6"/>
+    <line x1="160" y1="55" x2="295" y2="132" stroke="#2b5d9e" stroke-width="2.6"/>
+    <circle cx="160" cy="55" r="3.2" fill="#2b5d9e"/>
+    <circle cx="160" cy="61" r="3" fill="#c0392b"/>
+    <line x1="160" y1="55" x2="160" y2="61" stroke="#c0392b" stroke-width="1.4"/>
+    <text x="24" y="50" font-size="10.5" fill="#57606a">0 dB</text>
+    <text x="166" y="75" font-size="10.5" fill="#c0392b">−3 dB</text>
+    <text x="212" y="121" font-size="10.5" fill="#c0392b">−20 dB/dec</text>
+    <text x="160" y="168" font-size="11.5" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="8.5">p</tspan></text>
+  </g>
+  <!-- 右上：极点相频 -->
+  <g transform="translate(370,20)">
+    <text x="160" y="14" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#243b53">极点相频：滞后 90°，−45°/dec</text>
+    <line x1="15" y1="150" x2="312" y2="150" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar5)"/>
+    <line x1="15" y1="150" x2="15" y2="24" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar5)"/>
+    <line x1="15" y1="95" x2="300" y2="95" stroke="#8b949e" stroke-width="1.1" stroke-dasharray="4 3"/>
+    <line x1="160" y1="95" x2="160" y2="150" stroke="#8b949e" stroke-width="1.1" stroke-dasharray="4 3"/>
+    <path d="M 25 45 L 90 45 L 230 145 L 300 145" fill="none" stroke="#2b5d9e" stroke-width="2.6"/>
+    <circle cx="160" cy="95" r="3.2" fill="#c0392b"/>
+    <text x="22" y="40" font-size="10.5" fill="#57606a">0°</text>
+    <text x="22" y="92" font-size="10.5" fill="#57606a">−45°</text>
+    <text x="22" y="142" font-size="10.5" fill="#57606a">−90°</text>
+    <text x="90" y="168" font-size="10.5" text-anchor="middle">0.1ω<tspan baseline-shift="sub" font-size="8">p</tspan></text>
+    <text x="160" y="168" font-size="11.5" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="8.5">p</tspan></text>
+    <text x="230" y="168" font-size="10.5" text-anchor="middle">10ω<tspan baseline-shift="sub" font-size="8">p</tspan></text>
+  </g>
+  <!-- 左下：零点幅频 -->
+  <g transform="translate(20,225)">
+    <text x="160" y="14" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#243b53">零点幅频：+20 dB/dec</text>
+    <line x1="15" y1="150" x2="312" y2="150" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar5)"/>
+    <line x1="15" y1="150" x2="15" y2="24" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar5)"/>
+    <line x1="160" y1="95" x2="295" y2="95" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="160" y1="150" x2="160" y2="95" stroke="#8b949e" stroke-width="1.1" stroke-dasharray="4 3"/>
+    <line x1="25" y1="95" x2="160" y2="95" stroke="#2b5d9e" stroke-width="2.6"/>
+    <line x1="160" y1="95" x2="295" y2="18" stroke="#2b5d9e" stroke-width="2.6"/>
+    <circle cx="160" cy="95" r="3.2" fill="#2b5d9e"/>
+    <circle cx="160" cy="89" r="3" fill="#c0392b"/>
+    <line x1="160" y1="95" x2="160" y2="89" stroke="#c0392b" stroke-width="1.4"/>
+    <text x="24" y="90" font-size="10.5" fill="#57606a">0 dB</text>
+    <text x="166" y="80" font-size="10.5" fill="#c0392b">+3 dB</text>
+    <text x="208" y="122" font-size="10.5" fill="#c0392b">+20 dB/dec</text>
+    <text x="160" y="168" font-size="11.5" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="8.5">z</tspan></text>
+  </g>
+  <!-- 右下：零点相频 -->
+  <g transform="translate(370,225)">
+    <text x="160" y="14" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#243b53">零点相频：超前 90°，+45°/dec</text>
+    <line x1="15" y1="150" x2="312" y2="150" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar5)"/>
+    <line x1="15" y1="150" x2="15" y2="24" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar5)"/>
+    <line x1="15" y1="95" x2="300" y2="95" stroke="#8b949e" stroke-width="1.1" stroke-dasharray="4 3"/>
+    <line x1="160" y1="95" x2="160" y2="150" stroke="#8b949e" stroke-width="1.1" stroke-dasharray="4 3"/>
+    <path d="M 25 145 L 90 145 L 230 45 L 300 45" fill="none" stroke="#2b5d9e" stroke-width="2.6"/>
+    <circle cx="160" cy="95" r="3.2" fill="#c0392b"/>
+    <text x="22" y="142" font-size="10.5" fill="#57606a">0°</text>
+    <text x="22" y="92" font-size="10.5" fill="#57606a">+45°</text>
+    <text x="22" y="40" font-size="10.5" fill="#57606a">+90°</text>
+    <text x="90" y="168" font-size="10.5" text-anchor="middle">0.1ω<tspan baseline-shift="sub" font-size="8">z</tspan></text>
+    <text x="160" y="168" font-size="11.5" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="8.5">z</tspan></text>
+    <text x="230" y="168" font-size="10.5" text-anchor="middle">10ω<tspan baseline-shift="sub" font-size="8">z</tspan></text>
+  </g>
+  <!-- 图注 -->
+  <text x="20" y="432" font-size="11.5" fill="#57606a">折线：拐点前 0 dB、拐点后 ±20 dB/dec；相频在 0.1ω<tspan baseline-shift="sub" font-size="8.5">c</tspan>~10ω<tspan baseline-shift="sub" font-size="8.5">c</tspan> 内按 ±45°/dec 过渡，拐点处 ±45°。</text>
+  <text x="20" y="450" font-size="11.5" fill="#57606a">幅频折线在拐点处误差最大（±3 dB）；相频折线最大误差约 5.7°。坐标必须标清拐点频率与斜率。（bb4.1 p.13–16）</text>
+</svg>
+</div>
+<p><b>叠加</b>就是"dB 相加、角度相加"，不用逐点乘复数：</p>
+<div class="formula-key"><span class="fname">叠加公式（bb4.1 p.11）</span>
+$20\lg|A(j\omega)|=20\lg|K|+20m\lg\omega+\sum_i20\lg\sqrt{1+(\omega/\omega_{zi})^{2}}-\sum_j20\lg\sqrt{1+(\omega/\omega_{pj})^{2}}$<br>
+$\varphi(\omega)=90^\circ m+\sum_i\arctan\dfrac{\omega}{\omega_{zi}}-\sum_j\arctan\dfrac{\omega}{\omega_{pj}}$（$K&lt;0$ 时再减 $180^\circ$）。</div>
+
+<p><b>合成演示</b>：$A(s)=A_M\dfrac{s/10}{(1+s/10)(1+s/1000)}$，取 $A_M=1$（$0\,\text{dB}$）。三个因子：原点零点（$+20\,\text{dB/dec}$、$+90^\circ$）、极点 $10$、极点 $1000$。幅频逐段斜率 $+20\to0\to-20$，中频平台（$10\sim1000$）为 $0\,\text{dB}$。相频：原点零点给 $+90^\circ$，两个极点合给 $-180^\circ$，于是低频 $+90^\circ$、中频 $0^\circ$、高频 $-90^\circ$；从 $\omega=1$ 到 $10^4$ 恰好四个十倍频下降 $180^\circ$，过渡段斜率 $-45^\circ\text{/dec}$。</p>
+<div class="figwrap">
+<svg viewBox="0 0 700 430" width="660" role="img" aria-label="带通放大器的幅频、相频波特图折线合成">
+  <defs><marker id="c4a-ar6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#243b53"/></marker></defs>
+  <!-- 幅频 -->
+  <text x="80" y="26" font-size="12.5" font-weight="bold" fill="#243b53">① 幅频（dB）：因子折线相加</text>
+  <line x1="70" y1="190" x2="674" y2="190" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar6)"/>
+  <line x1="70" y1="190" x2="70" y2="32" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar6)"/>
+  <line x1="70" y1="90" x2="650" y2="90" stroke="#8b949e" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="70" y1="140" x2="650" y2="140" stroke="#8b949e" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <path d="M 70 190 L 302 90 L 534 90 L 650 140" fill="none" stroke="#2b5d9e" stroke-width="2.7"/>
+  <line x1="302" y1="90" x2="302" y2="190" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="534" y1="90" x2="534" y2="190" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <circle cx="302" cy="90" r="3.2" fill="#2b5d9e"/>
+  <circle cx="534" cy="90" r="3.2" fill="#2b5d9e"/>
+  <text x="62" y="44" font-size="10.5" text-anchor="end">+20</text>
+  <text x="62" y="94" font-size="10.5" text-anchor="end">0</text>
+  <text x="62" y="144" font-size="10.5" text-anchor="end">−20</text>
+  <text x="62" y="194" font-size="10.5" text-anchor="end">−40</text>
+  <text x="85" y="58" font-size="11" fill="#57606a">斜率：+20 → 0 → −20 dB/dec；平台 A<tspan baseline-shift="sub" font-size="8.5">M</tspan>=1（0 dB）</text>
+  <text x="302" y="208" font-size="11.5" text-anchor="middle" fill="#c0392b">ω<tspan baseline-shift="sub" font-size="8.5">L</tspan>=10</text>
+  <text x="534" y="208" font-size="11.5" text-anchor="middle" fill="#c0392b">ω<tspan baseline-shift="sub" font-size="8.5">H</tspan>=1000</text>
+  <!-- 相频 -->
+  <text x="80" y="248" font-size="12" font-weight="bold" fill="#243b53">② 相频（°）：+90° → 0° → −90°，过渡段 −45°/dec</text>
+  <line x1="70" y1="385" x2="674" y2="385" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar6)"/>
+  <line x1="70" y1="385" x2="70" y2="255" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar6)"/>
+  <line x1="70" y1="320" x2="650" y2="320" stroke="#8b949e" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="70" y1="265" x2="186" y2="265" stroke="#2b5d9e" stroke-width="2.7"/>
+  <line x1="186" y1="265" x2="650" y2="375" stroke="#2b5d9e" stroke-width="2.7"/>
+  <line x1="302" y1="265" x2="302" y2="292.5" stroke="#8b949e" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="534" y1="265" x2="534" y2="347.5" stroke="#8b949e" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <circle cx="302" cy="292.5" r="3.2" fill="#c0392b"/>
+  <circle cx="534" cy="347.5" r="3.2" fill="#c0392b"/>
+  <text x="62" y="269" font-size="10.5" text-anchor="end">+90°</text>
+  <text x="62" y="324" font-size="10.5" text-anchor="end">0°</text>
+  <text x="62" y="379" font-size="10.5" text-anchor="end">−90°</text>
+  <text x="310" y="286" font-size="10" fill="#c0392b">+45°</text>
+  <text x="542" y="341" font-size="10" fill="#c0392b">−45°</text>
+  <text x="70" y="404" font-size="10.5" text-anchor="middle">0.1</text>
+  <text x="186" y="404" font-size="10.5" text-anchor="middle">1</text>
+  <text x="302" y="404" font-size="10.5" text-anchor="middle" fill="#c0392b">10</text>
+  <text x="418" y="404" font-size="10.5" text-anchor="middle">100</text>
+  <text x="534" y="404" font-size="10.5" text-anchor="middle" fill="#c0392b">1000</text>
+  <text x="650" y="404" font-size="10.5" text-anchor="middle">10<tspan baseline-shift="super" font-size="8">4</tspan></text>
+  <text x="672" y="420" font-size="11" text-anchor="end">ω（rad/s，对数刻度）</text>
+</svg>
+</div>
+
+<p><b>把 P5-一-1 画成幅频折线</b>：$A(s)=0.5\dfrac{s(1+s/15)}{(1+s/150)(1+s/200)(1+s/10^{6})^{2}}$。拐点从小到大：$15$（零点）、$150$（极点）、$200$（极点）、$10^{6}$（二重极点）。从低频端往上逐段记斜率：$15$ 以下 $+20$；$15\sim150$ 为 $+40$；$150\sim200$ 为 $+20$；$200\sim10^{6}$ 为 $0$（平台 $60\,\text{dB}=A_M$）；$10^{6}$ 以上为 $-40\,\text{dB/dec}$。起点：$\omega=1$ 时 $|A|\approx0.5$（$-6\,\text{dB}$），低频渐近线为 $20\lg(0.5\omega)$。</p>
+<div class="figwrap">
+<svg viewBox="0 0 760 370" width="700" role="img" aria-label="P5-一-1 的幅频折线：拐点 15、150、200、10的6次方">
+  <defs><marker id="c4a-ar7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#243b53"/></marker></defs>
+  <line x1="60" y1="40" x2="730" y2="40" stroke="#e1e4e8" stroke-width="1"/>
+  <line x1="60" y1="96" x2="730" y2="96" stroke="#e1e4e8" stroke-width="1"/>
+  <line x1="60" y1="152" x2="730" y2="152" stroke="#e1e4e8" stroke-width="1"/>
+  <line x1="60" y1="208" x2="730" y2="208" stroke="#e1e4e8" stroke-width="1"/>
+  <line x1="60" y1="264" x2="730" y2="264" stroke="#e1e4e8" stroke-width="1"/>
+  <line x1="60" y1="320" x2="744" y2="320" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar7)"/>
+  <line x1="60" y1="320" x2="60" y2="30" stroke="#243b53" stroke-width="1.8" marker-end="url(#c4a-ar7)"/>
+  <text x="66" y="26" font-size="12" fill="#243b53">20lg|A| (dB)</text>
+  <text x="738" y="358" font-size="12" text-anchor="end">ω (rad/s)</text>
+  <!-- y 轴刻度 -->
+  <text x="52" y="44" font-size="10.5" text-anchor="end">80</text>
+  <text x="52" y="100" font-size="10.5" text-anchor="end">60</text>
+  <text x="52" y="156" font-size="10.5" text-anchor="end">40</text>
+  <text x="52" y="212" font-size="10.5" text-anchor="end">20</text>
+  <text x="52" y="268" font-size="10.5" text-anchor="end">0</text>
+  <text x="52" y="324" font-size="10.5" text-anchor="end">−20</text>
+  <!-- x 轴刻度 -->
+  <text x="60" y="338" font-size="10.5" text-anchor="middle">1</text>
+  <text x="150" y="338" font-size="10.5" text-anchor="middle">10</text>
+  <text x="240" y="338" font-size="10.5" text-anchor="middle">100</text>
+  <text x="330" y="338" font-size="10.5" text-anchor="middle">1k</text>
+  <text x="420" y="338" font-size="10.5" text-anchor="middle">10k</text>
+  <text x="510" y="338" font-size="10.5" text-anchor="middle">100k</text>
+  <text x="600" y="338" font-size="10.5" text-anchor="middle">1M</text>
+  <text x="690" y="338" font-size="10.5" text-anchor="middle">10M</text>
+  <!-- 顶部拐点标注 -->
+  <text x="165.9" y="62" font-size="11" text-anchor="middle">零点 15</text>
+  <text x="261.5" y="62" font-size="11" text-anchor="middle">两极点 150、200</text>
+  <text x="600" y="62" font-size="11" text-anchor="middle">二重极点 10<tspan baseline-shift="super" font-size="8">6</tspan></text>
+  <line x1="165.9" y1="70" x2="165.9" y2="215" stroke="#8b949e" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="255.9" y1="70" x2="255.9" y2="103" stroke="#8b949e" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="267.1" y1="70" x2="267.1" y2="96" stroke="#8b949e" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="255.9" y1="70" x2="267.1" y2="70" stroke="#8b949e" stroke-width="1"/>
+  <line x1="600" y1="70" x2="600" y2="96" stroke="#8b949e" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- 折线 -->
+  <path d="M 60 280.9 L 165.9 215 L 255.9 103 L 267.1 96 L 600 96 L 720 245.3" fill="none" stroke="#2b5d9e" stroke-width="2.8"/>
+  <circle cx="165.9" cy="215" r="3.2" fill="#2b5d9e"/>
+  <circle cx="255.9" cy="103" r="3.2" fill="#2b5d9e"/>
+  <circle cx="267.1" cy="96" r="3.2" fill="#2b5d9e"/>
+  <circle cx="600" cy="96" r="3.2" fill="#2b5d9e"/>
+  <text x="430" y="88" font-size="12" text-anchor="middle" fill="#2b5d9e">A<tspan baseline-shift="sub" font-size="9">M</tspan> = 1000（60 dB）</text>
+  <text x="300" y="282" font-size="11" fill="#57606a">斜率(dB/dec)：低频 +20；15–150 +40；150–200 +20；200–10<tspan baseline-shift="super" font-size="8">6</tspan> 为 0；10<tspan baseline-shift="super" font-size="8">6</tspan> 以上 −40</text>
+  <text x="300" y="302" font-size="11" fill="#57606a">起点：ω=1 时 |A|≈0.5（−6 dB）；低频渐近线 20lg(0.5ω)</text>
+</svg>
+</div>
+<p class="note"><span class="tag">看图自检</span>平台 $60\,\text{dB}\leftrightarrow A_M=1000$；低频侧 $150$、$200$ 两个极点没有主拐点 → $\omega_L=\sqrt{150^2+200^2}=250\,\text{rad/s}$（bb4.5 p.9）；$10^6$ 处是二重极点，所以过拐点后斜率直接变 $-40\,\text{dB/dec}$。</p>
+<p class="note"><span class="tag">反向也要会</span>（bb4.1 p.22–23）从折线反推 $A(s)$：① 用中频平台（或直流值）定 $K$；② 每过一个拐点，斜率变 $+20\,\text{dB/dec}$ 就在分子放一个零点，变 $-20\,\text{dB/dec}$ 就在分母放一个极点，变 $-40$ 就是二重极点；③ 最低频段的斜率若非零，说明原点有零点（斜率 $+20m$ 对应 $m$ 个原点零点）；④ 用相频的低频段复核"隔不隔直"，再按归一化写回。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(5)</span>例题：读式子一道、带宽收缩一道</h4>
+<p>两道题正好各练一种读法：第一题给 $A(s)$ 读中频增益与低频截止频率（含低频零点、两个低频极点无主拐点）；第二题把两级相同放大器的下限合并（带宽收缩，$n=2$ 相同级）。</p>
+<div class="ex" id="ex-P5-一-1"><div class="ex-hd"><b>例（期末卷（参考答案版） · 填空）</b></div><div class="ex-bd"><div class="stem"><p>某放大器的电压增益函数为 $A_v(S)=\dfrac{10^{15}S(S+15)}{(S+150)(S+200)(S+10^{6})^{2}}$，该放大器的中频增益 $A_v$ 为 ________，低频截止频率 $\omega_l$ 为 ________。</p></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>中频增益 $A_v=1000$（即 $60\text{dB}$）；低频截止频率 $\omega_l=250\ \text{rad/s}$</div></details></div></div>
+<div class="ex" id="ex-P1-一-6"><div class="ex-hd"><b>例（2014 秋 A 卷 · 填空）</b></div><div class="ex-bd"><div class="stem"><p>两级放大器级联，已知每级放大器 3dB 下截止频率 $\omega_{L1}=\omega_{L2}=100\text{Hz}$，则整个放大器的 3dB 下截止频率 = ______。</p></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>$\approx156\text{Hz}$。由 $\left[1+(f_{L1}/f_L)^2\right]^2=2$ 得 $f_L=f_{L1}/\sqrt{\sqrt2-1}=100/0.643\approx156\text{Hz}$。</div></details></div></div>
+<p class="note"><span class="tag">口径说明</span>P5-一-1 的 $\omega_L=250\,\text{rad/s}$ 来自课件的无主拐点组合公式 $\sqrt{150^2+200^2}$；按严格定义解 $|A(j\omega)|=A_M/\sqrt2$ 得 $\omega_L\approx272\,\text{rad/s}$（$250\,\text{rad/s}$ 处增益约 $-3.5\,\text{dB}$）。组合公式是工程近似，两种写法都要知道；只有要求按定义精确解时才取 $272$。P1-一-6 的 $156\,\text{Hz}$ 来自 $n=2$ 相同级公式 $f_L=f_{L0}/\sqrt{\sqrt2-1}$：级联后下限抬高（带宽收缩），不是取平均。</p>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-c3c.html" title="集成运放概述：从内部四件套到&quot;虚短、虚断&quot;">← 上一知识点</a><a class="pager-home" href="ch4.html">第四章 目录</a><a href="card-c4b.html" title="晶体管的高频模型：混合 π → 密勒单向化 → fT / fβ">下一知识点 →</a></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

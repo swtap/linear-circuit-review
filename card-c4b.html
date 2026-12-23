@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 2 个知识点 · 晶体管的高频模型：混合 π → 密勒单向化 → fT / fβ · 第四章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch4" data-card="c4b">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="c4b" aria-pressed="false" aria-label="收藏：晶体管的高频模型：混合 π → 密勒单向化 → fT / fβ" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch4.html">第四章 放大电路的频率响应</a></div><div class="pos">第四章 · 第 2 / 3 个知识点</div></div></div>
+<div class="kp" id="c4b">
+<h3>晶体管的高频模型：混合 π → 密勒单向化 → f<sub>T</sub> / f<sub>β</sub></h3>
+<p class="lead"><b>一句话：中频时把管子当"电阻 + 受控源"，高频时两个结电容的容抗 $1/(\omega C)$ 会小到跟电阻抢电流，必须补进模型；而 $C_\mu$ 跨在输入与输出之间让模型"双向"，用密勒定理把它拆成两个接地电容——输入端的被放大 $(1+|A_v|)$ 倍，模型才重新单向、能手算。</b>整张卡是一条链：<b>Q 点定 $g_m$ → b′e 定 $r_{b'e}$ → f<sub>T</sub> 定 $C_\pi$ → 密勒把 $C_\mu$ 折成 $C_\pi'$ → 单时间常数给出 $f_H$</b>；而 $f_\beta$、$f_T$ 本身只是这条链的两个"读出口"：$f_\beta=f_T/\beta_0\approx\frac{1}{2\pi\beta_0r_e(C_\pi+C_\mu)}$，$f_T\approx\frac{g_m}{2\pi(C_\pi+C_\mu)}$。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>它是什么：除了电阻，管子里还藏着两个 pF 级电容</h4>
+<p>把放大器的 $|A(j\omega)|$ 画全，它不是一条平线，而是<b>带通</b>（bb4.2 p.2）：低频被耦合、旁路电容（μF 级）挡掉，高频被<b>晶体管片内结电容</b>（pF 级）旁路，中间平的一段就是中频——也就是前几章用的 h 参数模型。<b>三段式分工是这一章的总纲</b>：中频段"所有电容都不计"；低频段只看 $C_1$、$C_2$、$C_E$（bb4.2 p.2；具体怎么分主次见 c4c）；高频段只看管内的 $C_\pi$、$C_\mu$（bb4.2 p.7）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 700 340" width="660" role="img" aria-label="放大器三段式频率特性：低频段、中频段、高频段与 3dB 截止频率">
+  <defs><marker id="c4b-ar1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b949e"/></marker></defs>
+  <line x1="70" y1="252" x2="665" y2="252" stroke="#243b53" stroke-width="2" marker-end="url(#c4b-ar1)"/>
+  <line x1="70" y1="252" x2="70" y2="64" stroke="#243b53" stroke-width="2" marker-end="url(#c4b-ar1)"/>
+  <text x="672" y="257" font-size="13">ω</text>
+  <text x="16" y="54" font-size="13">|A(jω)|</text>
+  <line x1="70" y1="129" x2="640" y2="129" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="62" y="124" font-size="12" fill="#57606a" text-anchor="end">A<tspan baseline-shift="sub" font-size="8">0</tspan></text>
+  <line x1="70" y1="164" x2="640" y2="164" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <text x="82" y="158" font-size="11.5" fill="#c0392b">0.707A<tspan baseline-shift="sub" font-size="8">0</tspan>（−3dB）</text>
+  <path d="M80.0,245.8 L87.2,244.8 L94.4,243.7 L101.7,242.4 L108.9,240.8 L116.1,239.0 L123.3,237.0 L130.5,234.6 L137.8,231.9 L145.0,228.8 L152.2,225.3 L159.4,221.3 L166.6,216.7 L173.9,211.6 L181.1,206.0 L188.3,199.9 L195.5,193.3 L202.7,186.4 L209.9,179.3 L217.2,172.3 L224.4,165.5 L231.6,159.2 L238.8,153.5 L246.0,148.4 L253.3,144.2 L260.5,140.6 L267.7,137.8 L274.9,135.5 L282.1,133.7 L289.4,132.4 L296.6,131.3 L303.8,130.6 L311.0,130.0 L318.2,129.6 L325.5,129.4 L332.7,129.3 L339.9,129.2 L347.1,129.3 L354.3,129.5 L361.6,129.8 L368.8,130.3 L376.0,131.0 L383.2,131.9 L390.4,133.2 L397.6,134.8 L404.9,136.8 L412.1,139.4 L419.3,142.7 L426.5,146.7 L433.7,151.4 L441.0,156.8 L448.2,163.0 L455.4,169.6 L462.6,176.5 L469.8,183.6 L477.1,190.6 L484.3,197.3 L491.5,203.6 L498.7,209.5 L505.9,214.8 L513.2,219.5 L520.4,223.8 L527.6,227.5 L534.8,230.8 L542.0,233.6 L549.3,236.1 L556.5,238.3 L563.7,240.1 L570.9,241.8 L578.1,243.2 L585.4,244.4 L592.6,245.4" fill="none" stroke="#2b5d9e" stroke-width="2.8"/>
+  <line x1="225.7" y1="164.3" x2="225.7" y2="252" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="449.7" y1="164.3" x2="449.7" y2="252" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <circle cx="225.7" cy="164.3" r="3.5" fill="#c0392b"/>
+  <circle cx="449.7" cy="164.3" r="3.5" fill="#c0392b"/>
+  <text x="225.7" y="270" font-size="12" text-anchor="middle" fill="#c0392b">ω<tspan baseline-shift="sub" font-size="8">l</tspan>（f<tspan baseline-shift="sub" font-size="8">l</tspan>）</text>
+  <text x="449.7" y="270" font-size="12" text-anchor="middle" fill="#c0392b">ω<tspan baseline-shift="sub" font-size="8">h</tspan>（f<tspan baseline-shift="sub" font-size="8">h</tspan>）</text>
+  <text x="337" y="225" font-size="12" text-anchor="middle" fill="#57606a">B = ω<tspan baseline-shift="sub" font-size="8">h</tspan> − ω<tspan baseline-shift="sub" font-size="8">l</tspan>（通频带）</text>
+  <text x="140" y="296" font-size="11.5" text-anchor="middle" fill="#57606a">低频：C₁ C₂ C<tspan baseline-shift="sub" font-size="9">E</tspan>（μF）</text>
+  <text x="340" y="296" font-size="11.5" text-anchor="middle" fill="#57606a">中频：电容全不计 → h 参数模型</text>
+  <text x="548" y="296" font-size="11.5" text-anchor="middle" fill="#57606a">高频：C<tspan baseline-shift="sub" font-size="9">π</tspan> C<tspan baseline-shift="sub" font-size="9">μ</tspan>（pF）</text>
+  <text x="56" y="324" font-size="12" fill="#57606a">三段式（bb4.2 p.2）：中频段忽略所有电容；耦合/旁路电容（μF）决定低频；晶体管片内电容（pF）决定高频。</text>
+</svg>
+</div>
+<p class="note"><span class="tag">两个电容阵营</span>耦合/旁路电容 10 μF 量级，拐点 $\omega=1/(RC)$ 落在几十 Hz~几 kHz；片内结电容 1~10 pF，拐点在 MHz 级。所以<b>中频时结电容开路（容抗几十 kΩ 以上）、高频时耦合电容仍短路（容抗零点几 Ω）</b>，两段各算各的、互不干扰。</p>
+
+<p><b>为什么高频必须把电容加回来</b>：结电容有"两副面孔"——bb1.2 p.25 就把二极管的小信号模型分成"低频模型忽略结电容 $C_d$、高频模型必须计入"两档，BJT 的两个结是一样的道理：</p>
+<div class="formula-key"><span class="fname">结电容的两副面孔（物理来源）</span>
+<b>① 势垒电容（耗尽层电容，反偏为主）</b>：$C_j=\dfrac{C_{j0}}{\left(1+v_R/V_B\right)^{m}}$，$C_{j0}$ 为零偏结电容、$V_B$ 为内建电势（硅约 0.7 V）、$m=\frac12$（突变结）~$\frac13$（缓变结）。<b>反偏 $v_R$ 越大 → 耗尽层越宽、等效极板间距越大 → $C_j$ 越小</b>。<br>
+<b>② 扩散电容（正偏注入的电荷存储）</b>：$C_D=\dfrac{\tau_T I_D}{V_T}$，$\tau_T$ 为正向渡越时间（约 0.1~1 ns）。只有正偏、有注入才有：<b>$C_D\propto I_D$，是发射结电容的主体</b>。<br>
+<b>落到管子上</b>：$C_\pi\approx C_{b'e}=C_{je}+C_D$（正偏发射结，10 pF 量级或以上）；$C_\mu\approx C_{b'c}=C_{jc}$（反偏集电结，pF 级；手册常以"共基输出电容 $C_{ob}$"给出）（bb4.2 p.8）。
+</div>
+<div class="figwrap">
+<svg viewBox="0 0 700 330" width="660" role="img" aria-label="势垒电容随反偏电压减小、扩散电容随正向电流线性增大">
+  <defs><marker id="c4b-ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b949e"/></marker></defs>
+  <!-- 左：势垒电容 -->
+  <line x1="70" y1="255" x2="305" y2="255" stroke="#243b53" stroke-width="2" marker-end="url(#c4b-ar2)"/>
+  <line x1="70" y1="255" x2="70" y2="75" stroke="#243b53" stroke-width="2" marker-end="url(#c4b-ar2)"/>
+  <text x="296" y="272" font-size="13" text-anchor="end">v<tspan baseline-shift="sub" font-size="9">R</tspan> / V</text>
+  <text x="30" y="80" font-size="13">C<tspan baseline-shift="sub" font-size="9">j</tspan></text>
+  <line x1="70" y1="95" x2="290" y2="95" stroke="#8b949e" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <text x="66" y="99" font-size="11" text-anchor="end" fill="#57606a">C<tspan baseline-shift="sub" font-size="8">j0</tspan></text>
+  <path d="M70,95 L92,142 L114,163 L136,175 L158,183.5 L180,189.7 L202,194.5 L246,201.7 L290,206.8" fill="none" stroke="#2b5d9e" stroke-width="2.8"/>
+  <text x="104" y="80" font-size="11.5" fill="#2b5d9e">C<tspan baseline-shift="sub" font-size="9">j</tspan> 随反偏 v<tspan baseline-shift="sub" font-size="9">R</tspan> 增大而减小</text>
+  <text x="185" y="300" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#243b53">集电结反偏 → 势垒电容 C<tspan baseline-shift="sub" font-size="9">μ</tspan></text>
+  <text x="185" y="318" font-size="11.5" text-anchor="middle" fill="#57606a">反偏↑、耗尽层↑ → C<tspan baseline-shift="sub" font-size="9">μ</tspan>↓（pF 级）</text>
+  <!-- 右：扩散电容 -->
+  <line x1="430" y1="255" x2="655" y2="255" stroke="#243b53" stroke-width="2" marker-end="url(#c4b-ar2)"/>
+  <line x1="430" y1="255" x2="430" y2="75" stroke="#243b53" stroke-width="2" marker-end="url(#c4b-ar2)"/>
+  <text x="652" y="272" font-size="13" text-anchor="end">I<tspan baseline-shift="sub" font-size="9">D</tspan> / mA</text>
+  <text x="352" y="74" font-size="13">C<tspan baseline-shift="sub" font-size="9">D</tspan> / pF</text>
+  <line x1="430" y1="255" x2="640" y2="101" stroke="#c0392b" stroke-width="2.8"/>
+  <circle cx="535" cy="178" r="3.5" fill="#c0392b"/>
+  <line x1="535" y1="178" x2="535" y2="255" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="452" y="120" font-size="11.5" fill="#c0392b">1 mA → ≈39 pF（τ<tspan baseline-shift="sub" font-size="9">T</tspan>≈1 ns）</text>
+  <text x="543" y="300" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#243b53">发射结正偏 → 扩散电容 C<tspan baseline-shift="sub" font-size="9">π</tspan></text>
+  <text x="543" y="318" font-size="11.5" text-anchor="middle" fill="#57606a">C<tspan baseline-shift="sub" font-size="9">D</tspan> ∝ I<tspan baseline-shift="sub" font-size="9">D</tspan>，是 C<tspan baseline-shift="sub" font-size="9">π</tspan> 的主体（10 pF 级）</text>
+  <text x="14" y="28" font-size="12" fill="#57606a">两条曲线方向相反：反偏越大越"薄"（C<tspan baseline-shift="sub" font-size="9">j</tspan>↓），正偏电流越大越"厚"（C<tspan baseline-shift="sub" font-size="9">D</tspan>↑）——所以 C<tspan baseline-shift="sub" font-size="9">μ</tspan> 小、C<tspan baseline-shift="sub" font-size="9">π</tspan> 大。</text>
+</svg>
+</div>
+<p><b>它一上高频就"作祟"</b>：容抗 $\dfrac{1}{\omega C_\pi}$ 随频率升高而变小 → 输入电流 $i_b$ 被 $C_\pi$ 分走一部分 → 真正压在 $r_{b'e}$ 上的 $v_{b'e}$ 减小 → $g_mv_{b'e}$ 跟着减小，<b>增益下降且出现相移</b>；更麻烦的是 $C_\mu$ 跨在 b′–c 之间，把输出信号"反送"回输入，<b>信号变成双向流动，不能像中频那样一路顺着算</b>。所以高频模型要同时做两件事：把两个电容补进模型、把 $C_\mu$ 的跨接拆掉。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>怎么简化成模型：把中间节点 b′ 和两个结电容显出来（混合 π 模型）</h4>
+<p>中频模型里的输入电阻 $h_{ie}$ 其实是"$r_{bb'}$ + $r_{b'e}$"两段串起来的。高频模型只多做一件事：<b>把内部节点 b′ 显出来</b>——扩散电容、受控源的控制电压 $v_{b'e}$ 都建立在这颗"内部基区"上，而 $r_{bb'}$ 只是从引脚 B 到 b′ 的一段体电阻（bb4.2 p.7–8）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 720 400" width="700" role="img" aria-label="共射混合π模型：r_bb'、r_b'e、C_π、C_μ、g_m v_b'e 受控源">
+  <defs><marker id="c4b-ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- B 引脚与 r_bb' -->
+  <circle cx="46" cy="180" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="28" y="185" font-size="14" font-weight="bold">B</text>
+  <line x1="50" y1="180" x2="110" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="56" y1="166" x2="100" y2="166" stroke="#c0392b" stroke-width="2" marker-end="url(#c4b-ar3)"/>
+  <text x="60" y="156" font-size="12.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <rect x="110" y="172" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="130" y="150" font-size="12.5" text-anchor="middle">r<tspan baseline-shift="sub" font-size="9">bb′</tspan></text>
+  <text x="130" y="132" font-size="11" text-anchor="middle" fill="#57606a">基区体电阻，几十~几百Ω</text>
+  <line x1="150" y1="180" x2="250" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <!-- b' 节点 -->
+  <circle cx="250" cy="180" r="3.5" fill="#243b53"/>
+  <text x="238" y="168" font-size="13" text-anchor="end">b′</text>
+  <!-- v_b'e 括号 -->
+  <line x1="185" y1="180" x2="185" y2="350" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="178" y="200" font-size="12.5">+</text>
+  <text x="178" y="346" font-size="12.5">−</text>
+  <text x="172" y="272" font-size="13" text-anchor="end" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="10">b′e</tspan></text>
+  <!-- r_b'e -->
+  <line x1="250" y1="180" x2="250" y2="210" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="242" y="210" width="16" height="50" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="250" y1="260" x2="250" y2="350" stroke="#243b53" stroke-width="2.5"/>
+  <text x="250" y="286" font-size="12.5" text-anchor="middle">r<tspan baseline-shift="sub" font-size="9">b′e</tspan></text>
+  <!-- C_π -->
+  <line x1="250" y1="180" x2="330" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="330" y1="180" x2="330" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="308" y1="225" x2="352" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="308" y1="238" x2="352" y2="238" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="330" y1="238" x2="330" y2="350" stroke="#243b53" stroke-width="2.5"/>
+  <text x="360" y="228" font-size="12.5">C<tspan baseline-shift="sub" font-size="9">π</tspan> ≈ C<tspan baseline-shift="sub" font-size="9">b′e</tspan></text>
+  <text x="360" y="246" font-size="11" fill="#57606a">扩散 + 势垒电容，10pF 级</text>
+  <!-- C_μ 从 b' 上绕到 c -->
+  <line x1="250" y1="180" x2="250" y2="110" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="250" y1="110" x2="410" y2="110" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="420" y1="92" x2="420" y2="128" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="434" y1="92" x2="434" y2="128" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="434" y1="110" x2="672" y2="110" stroke="#243b53" stroke-width="2.5"/>
+  <text x="290" y="84" font-size="12.5">C<tspan baseline-shift="sub" font-size="9">μ</tspan> ≈ C<tspan baseline-shift="sub" font-size="9">b′c</tspan></text>
+  <text x="372" y="84" font-size="11" fill="#57606a">集电结，反偏，pF 级</text>
+  <!-- 受控源 -->
+  <line x1="520" y1="110" x2="520" y2="194" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="520" cy="215" r="19" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="520" y1="200" x2="520" y2="230" stroke="#c0392b" stroke-width="2" marker-end="url(#c4b-ar3)"/>
+  <line x1="520" y1="236" x2="520" y2="350" stroke="#243b53" stroke-width="2.5"/>
+  <text x="496" y="220" font-size="12.5" text-anchor="end" fill="#c0392b" font-weight="bold">g<tspan baseline-shift="sub" font-size="9">m</tspan>·v<tspan baseline-shift="sub" font-size="9">b′e</tspan></text>
+  <!-- r_ce -->
+  <line x1="620" y1="110" x2="620" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="612" y="180" width="16" height="50" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="620" y1="230" x2="620" y2="350" stroke="#243b53" stroke-width="2.5"/>
+  <text x="636" y="205" font-size="12.5">r<tspan baseline-shift="sub" font-size="9">ce</tspan></text>
+  <text x="636" y="222" font-size="11" fill="#57606a">几十~几百kΩ</text>
+  <!-- i_c 与 C 引脚 -->
+  <line x1="650" y1="96" x2="600" y2="96" stroke="#c0392b" stroke-width="2" marker-end="url(#c4b-ar3)"/>
+  <text x="626" y="88" font-size="12.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">c</tspan></text>
+  <circle cx="672" cy="110" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="684" y="115" font-size="14" font-weight="bold">C</text>
+  <circle cx="520" cy="110" r="3" fill="#243b53"/><circle cx="620" cy="110" r="3" fill="#243b53"/>
+  <!-- E 轨与地 -->
+  <line x1="250" y1="350" x2="672" y2="350" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="420" y1="356" x2="440" y2="356" stroke="#243b53" stroke-width="2"/>
+  <line x1="423" y1="361" x2="437" y2="361" stroke="#243b53" stroke-width="2"/>
+  <line x1="426" y1="366" x2="434" y2="366" stroke="#243b53" stroke-width="2"/>
+  <text x="232" y="355" font-size="14" font-weight="bold">E</text>
+  <text x="56" y="392" font-size="12" fill="#57606a">中频时 C<tspan baseline-shift="sub" font-size="9">π</tspan>、C<tspan baseline-shift="sub" font-size="9">μ</tspan> 都开路 → r<tspan baseline-shift="sub" font-size="9">bb′</tspan> + r<tspan baseline-shift="sub" font-size="9">b′e</tspan> = h<tspan baseline-shift="sub" font-size="9">ie</tspan>，g<tspan baseline-shift="sub" font-size="9">m</tspan> v<tspan baseline-shift="sub" font-size="9">b′e</tspan> = β0·i<tspan baseline-shift="sub" font-size="9">b</tspan>，正是上一章的 h 参数模型</text>
+</svg>
+</div>
+<div class="formula-key"><span class="fname">混合 π 模型（共射，bb4.2 p.7–8）— 参数一个都不少</span>
+<b>①</b> 受控源与电阻：$g_m=\dfrac{I_{CQ}}{V_T}\approx\dfrac{1}{r_e}$（$V_T\approx26$ mV；$I_{CQ}=1$ mA → $g_m\approx38.5$ mS），$r_e=\dfrac{V_T}{I_{EQ}}$；<br>
+<b>②</b> $r_{b'e}=\dfrac{\beta_0}{g_m}=\beta_0r_e=(1+\beta_0)r_e$（后两种写法差一个 $r_e$，$I_C\approx I_E$ 时等价），$r_{bb'}$ 为基区体电阻（几十~几百 Ω，工艺定、手册给）；<br>
+<b>③</b> 两个电容：$C_\pi\approx C_{b'e}$（b′–e 之间，10 pF 级）与 $C_\mu\approx C_{b'c}$（b′–c 之间，pF 级，手册给 $C_{ob}$），中频时开路、高频时保留；<br>
+<b>④</b> $r_{ce}=\dfrac{1}{h_{oe}}$（几十~几百 kΩ，一般 $\gg R'_L$，可扔）；<b>⑤</b> 输入回路 $v_{b'e}=i_b r_{b'e}$（中频，$i_b$ 全流过 $r_{b'e}$），输出 $i_c=g_mv_{b'e}$。
+</div>
+<p><b>和 h 参数是什么关系</b>：把图中的 $C_\pi$、$C_\mu$ 都开路（即中频），$C_\mu$ 支路断开、信号不再反向 → 输入只剩 $r_{bb'}+r_{b'e}$ 串联，$h_{ie}=r_{bb'}+r_{b'e}$；输出 $i_c=g_mv_{b'e}=g_mr_{b'e}\,i_b=\beta_0i_b$，即 $h_{fe}=g_mr_{b'e}=\beta_0$；$h_{re}$ 的来源正是 $C_\mu$ 的反馈（低频≈0），$h_{oe}=1/r_{ce}$。<b>一句话：h 参数模型 = 混合 π 模型把结电容开路、再把 $r_{bb'}$ 串进 $h_{ie}$ 的结果</b>，所以两者在中频完全等价，换算只用上面这几行。</p>
+<div class="warn"><span class="tag">易错</span>① $h_{ie}$ 是<b>含</b> $r_{bb'}$ 的、$r_{b'e}$ 是<b>不含</b>的：题目只给 $h_{ie}$ 时只能取 $r_{b'e}\approx h_{ie}$（把 $r_{bb'}$ 忽略），两个别都用；② $g_m$ 与 $r_e$ 不是两个独立参数，$g_m\approx1/r_e$，同由 Q 点定——<b>Q 点一变，高频参数跟着全变</b>；③ 受控源受控量是 $v_{b'e}$（b′–e 上的电压），不是 B–e，别把 $r_{bb'}$ 上的压降算进去；④ $C_\pi$ 画在 b′–e 之间、$C_\mu$ 画在 b′–c 之间，位置错了下面的密勒推导就全错。</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(3)</span>C<sub>μ</sub> 怎么办：密勒定理的推导（跨接 → 两个接地）</h4>
+<p><b>要解决的事</b>（bb4.2 p.13）：$C_\mu$ 跨在 b′（输入）与 c（输出）之间，它不是"某个节点对地的电容"，列 KCL 时输入、输出两边互相牵扯，模型不再单向。</p>
+<p><b>推导的想法</b>：对外电路而言，只要<b>两个端口的电压、电流关系都不变</b>，跨接的 $Z_f$ 就可以换成"并在输入端的一个 $Z_{fi}$"+"并在输出端的一个 $Z_{fo}$"（bb4.2 p.14）。设放大器的电压增益 $K=\dot V_o/\dot V_i$——<b>是带 $Z_f$ 时的实际增益，不是空载增益</b>，两端口参考方向都取"上正下负（对地）"：</p>
+<div class="formula-key"><span class="fname">密勒定理（bb4.2 p.14）</span>
+<b>输入端</b>：$Z_f$ 从输入节点抽走的电流 $I_i=\dfrac{\dot V_i-\dot V_o}{Z_f}=\dfrac{\dot V_i(1-K)}{Z_f}\ \Longrightarrow\ Z_{fi}=\dfrac{\dot V_i}{I_i}=\boxed{\dfrac{Z_f}{1-K}}$<br>
+<b>输出端</b>：从输出节点流进 $Z_f$ 的电流 $I_o=\dfrac{\dot V_o-\dot V_i}{Z_f}=\dfrac{\dot V_o(1-1/K)}{Z_f}\ \Longrightarrow\ Z_{fo}=\dfrac{\dot V_o}{I_o}=\boxed{\dfrac{Z_f}{1-1/K}=\dfrac{K}{K-1}Z_f}$<br>
+<b>符号靠 K 定</b>：$|K|\gg1$ 时 $Z_{fi}\approx Z_f/|K|$（<b>被缩小 |K| 倍</b>）、$Z_{fo}\approx Z_f$（几乎不变）——换成电容看就是"<b>跨接电容在输入端被放大 |K| 倍、在输出端基本不动</b>"，这就是密勒效应。
+</div>
+<div class="figwrap">
+<svg viewBox="0 0 780 340" width="700" role="img" aria-label="密勒定理：跨接阻抗 Z_f 变换为输入端的 Z_fi 与输出端的 Z_fo">
+  <defs><marker id="c4b-ar4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <text x="190" y="28" font-size="13" text-anchor="middle" font-weight="bold" fill="#243b53">① 变换前：Z<tspan baseline-shift="sub" font-size="9">f</tspan> 跨接在输入、输出之间</text>
+  <!-- 左：放大器与跨接 Z_f -->
+  <rect x="130" y="95" width="120" height="100" fill="#fff" stroke="#243b53" stroke-width="2.2"/>
+  <text x="190" y="151" font-size="14" text-anchor="middle">放大器</text>
+  <line x1="190" y1="195" x2="190" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="48" y1="150" x2="48" y2="250" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="54" y="166" font-size="12.5">+</text>
+  <text x="54" y="246" font-size="12.5">−</text>
+  <text x="40" y="203" font-size="13" text-anchor="end" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <line x1="70" y1="150" x2="130" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="88" cy="150" r="3.5" fill="#243b53"/>
+  <line x1="88" y1="150" x2="88" y2="62" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="88" y1="62" x2="330" y2="62" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="160" y="53" width="60" height="18" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="190" y="46" font-size="13" text-anchor="middle">Z<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+  <line x1="246" y1="62" x2="300" y2="62" stroke="#c0392b" stroke-width="2" marker-end="url(#c4b-ar4)"/>
+  <text x="268" y="52" font-size="12.5" fill="#c0392b">i</text>
+  <line x1="330" y1="62" x2="330" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="250" y1="150" x2="330" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="330" cy="150" r="3.5" fill="#243b53"/>
+  <line x1="330" y1="150" x2="330" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="322" y="180" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="330" y1="220" x2="330" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <text x="316" y="205" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <line x1="352" y1="150" x2="352" y2="250" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="358" y="166" font-size="12.5">+</text>
+  <text x="358" y="246" font-size="12.5">−</text>
+  <text x="366" y="203" font-size="13" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <line x1="40" y1="250" x2="380" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="180" y1="256" x2="200" y2="256" stroke="#243b53" stroke-width="2"/>
+  <line x1="183" y1="261" x2="197" y2="261" stroke="#243b53" stroke-width="2"/>
+  <line x1="186" y1="266" x2="194" y2="266" stroke="#243b53" stroke-width="2"/>
+  <!-- 右：等效电路 -->
+  <text x="585" y="28" font-size="13" text-anchor="middle" font-weight="bold" fill="#243b53">② 变换后：两个接地阻抗（单向）</text>
+  <rect x="490" y="95" width="110" height="100" fill="#fff" stroke="#243b53" stroke-width="2.2"/>
+  <text x="545" y="151" font-size="14" text-anchor="middle">放大器</text>
+  <line x1="545" y1="195" x2="545" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="455" y1="150" x2="490" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="455" cy="150" r="3.5" fill="#243b53"/>
+  <line x1="455" y1="150" x2="455" y2="175" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="447" y="175" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="455" y1="215" x2="455" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <text x="443" y="190" font-size="12.5" text-anchor="end">Z<tspan baseline-shift="sub" font-size="9">fi</tspan></text>
+  <line x1="600" y1="150" x2="696" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="640" cy="150" r="3.5" fill="#243b53"/>
+  <line x1="640" y1="150" x2="640" y2="175" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="632" y="175" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="640" y1="215" x2="640" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <text x="650" y="166" font-size="12.5">Z<tspan baseline-shift="sub" font-size="9">fo</tspan></text>
+  <line x1="696" y1="150" x2="696" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="688" y="180" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="696" y1="220" x2="696" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <text x="680" y="205" font-size="12.5" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <line x1="720" y1="150" x2="720" y2="250" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="726" y="166" font-size="12.5">+</text>
+  <text x="726" y="246" font-size="12.5">−</text>
+  <text x="734" y="203" font-size="13" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <line x1="410" y1="250" x2="770" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="535" y1="256" x2="555" y2="256" stroke="#243b53" stroke-width="2"/>
+  <line x1="538" y1="261" x2="552" y2="261" stroke="#243b53" stroke-width="2"/>
+  <line x1="541" y1="266" x2="549" y2="266" stroke="#243b53" stroke-width="2"/>
+  <text x="390" y="294" font-size="12" text-anchor="middle" fill="#57606a">Z<tspan baseline-shift="sub" font-size="9">fi</tspan> = Z<tspan baseline-shift="sub" font-size="9">f</tspan>/(1−K)（并在输入端） ｜ Z<tspan baseline-shift="sub" font-size="9">fo</tspan> = Z<tspan baseline-shift="sub" font-size="9">f</tspan>/(1−1/K) = KZ<tspan baseline-shift="sub" font-size="9">f</tspan>/(K−1)（并在输出端）</text>
+  <text x="390" y="318" font-size="12" text-anchor="middle" fill="#57606a">K = V<tspan baseline-shift="sub" font-size="9">o</tspan>/V<tspan baseline-shift="sub" font-size="9">i</tspan>；|K|≫1 时 Z<tspan baseline-shift="sub" font-size="9">fi</tspan> ≈ Z<tspan baseline-shift="sub" font-size="9">f</tspan>/|K|（等效电容被放大 |K| 倍）、Z<tspan baseline-shift="sub" font-size="9">fo</tspan> ≈ Z<tspan baseline-shift="sub" font-size="9">f</tspan>（几乎不变）</text>
+</svg>
+</div>
+<p><b>换成电容（下一步单向化的关键）</b>：令 $Z_f=\dfrac{1}{j\omega C_\mu}$，由 $C=\dfrac{1}{j\omega Z}$ 逐项对应：</p>
+<div class="formula-key"><span class="fname">密勒等效电容（共射，K 为负）</span>
+输入端：$C_{fi}=(1-K)C_\mu\xrightarrow{\ K=-|A_v|\ }(1+|A_v|)C_\mu$（<b>电容被放大</b>，$|A_v|$ 越大越严重）<br>
+输出端：$C_{fo}=(1-1/K)C_\mu=(1+1/|A_v|)C_\mu\approx C_\mu$（几乎不变）<br>
+注意 $K$ 的符号别丢：共射反相，$K\approx-A_v$（$A_v>0$ 是增益大小）→ $1-K=1+|A_v|$。
+</div>
+<p class="note"><span class="tag">这一节为什么值钱</span>密勒定理<b>不是</b>"多出来的公式"，它的全部内容是两行 KCL：$I_i=(V_i-V_o)/Z_f$、$I_o=(V_o-V_i)/Z_f$。记不住公式时，现场对 $Z_f$ 两端列电流、拿端口电压一除就出来了；<b>唯一容易做错的就是 K 的符号（负）和参考方向</b>。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(4)</span>单向化：把 C<sub>μ</sub> 拆成 C<sub>π</sub>′ 和 C<sub>o</sub>，模型重新单向</h4>
+<p><b>第一步，求 K。</b>在共射输出节点（c 对 e）列 KCL，把 $C_\mu$ 也当负载算进去（bb4.2 p.15）：</p>
+<div class="formula-key"><span class="fname">共射高频电压增益 K（bb4.2 p.15）</span>
+$K=\dfrac{\dot V_o}{\dot V_i}=\dfrac{(-g_m+j\omega C_\mu)R'_L}{1+j\omega C_\mu R'_L}$，其中 $R'_L=R_C/\!/R_L$；<br>
+当 $g_m\gg\omega C_\mu$（$C_\mu$ 的电流远小于受控源）且 $\omega C_\mu R'_L\ll1$ 时：$K\approx-g_mR'_L=-|A_v|$，即中频反相电压增益。
+</div>
+<p><b>第二步，代进密勒公式。</b>（bb4.2 p.16）</p>
+<div class="formula-key"><span class="fname">单向化后的两个电容（bb4.2 p.16–17）</span>
+$C_\pi'=C_\pi+(1+g_mR'_L)C_\mu=\boxed{C_\pi+(1+|A_v|)C_\mu}$　（接在 <b>b′–e</b>，是"一个"电容）<br>
+$C_o=C_\mu\left(1+\dfrac{1}{g_mR'_L}\right)\approx C_\mu$　（接在 <b>c–e</b>，几乎不变）<br>
+<b>密勒因子的写法</b>：把 $C_\mu\ll C_\pi$ 用上、再记 $C_i=DC_\pi$，则 $D=1+\omega_TR'_LC_\mu$（bb4.2 p.16）；$C_\mu$ 越小、$R'_L$ 越大，$D$ 越大。
+</div>
+<p><b>D 式的来历（三行，别背）</b>：$C_i=C_\pi+(1+g_mR'_L)C_\mu=C_\pi+C_\mu+g_mR'_LC_\mu\approx C_\pi+g_mR'_LC_\mu$（依据 $C_\mu\ll C_\pi$，把单独那个 $C_\mu$ 丢掉）$=\dfrac{1}{\omega_Tr_e}+g_mR'_LC_\mu$（依据 $C_\pi=\dfrac{g_m}{\omega_T}=\dfrac{1}{\omega_Tr_e}$）$=\dfrac{1+\omega_TR'_LC_\mu}{\omega_Tr_e}=DC_\pi$，其中 $D=1+\omega_TR'_LC_\mu$、$g_mr_e=1$。</p>
+<div class="figwrap">
+<svg viewBox="0 0 860 340" width="720" role="img" aria-label="单向化后的共射高频等效电路：C_π' 在 b′–e，C_o 与 R'_L 在输出端">
+  <defs><marker id="c4b-ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- 信号源与 Rs -->
+  <circle cx="65" cy="165" r="17" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="65" y="171" font-size="13" text-anchor="middle">~</text>
+  <text x="32" y="155" font-size="13.5" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+  <line x1="65" y1="182" x2="65" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="82" y1="165" x2="100" y2="165" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="100" y="157" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="140" y1="165" x2="300" y2="165" stroke="#243b53" stroke-width="2.5"/>
+  <text x="120" y="148" font-size="12.5" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">s</tspan></text>
+  <circle cx="210" cy="165" r="3.5" fill="#243b53"/>
+  <line x1="210" y1="165" x2="210" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="202" y="200" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="210" y1="240" x2="210" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <text x="226" y="224" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+  <!-- i_b -->
+  <line x1="232" y1="150" x2="276" y2="150" stroke="#c0392b" stroke-width="2" marker-end="url(#c4b-ar5)"/>
+  <text x="246" y="140" font-size="12.5" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">b</tspan></text>
+  <!-- r_bb' -->
+  <rect x="300" y="157" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="340" y1="165" x2="390" y2="165" stroke="#243b53" stroke-width="2.5"/>
+  <text x="320" y="148" font-size="12.5" text-anchor="middle">r<tspan baseline-shift="sub" font-size="9">bb′</tspan></text>
+  <circle cx="390" cy="165" r="3.5" fill="#243b53"/>
+  <text x="378" y="158" font-size="13" text-anchor="end">b′</text>
+  <!-- v_b'e -->
+  <line x1="360" y1="165" x2="360" y2="280" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="354" y="181" font-size="12.5">+</text>
+  <text x="354" y="276" font-size="12.5">−</text>
+  <text x="336" y="250" font-size="13" text-anchor="end" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="10">b′e</tspan></text>
+  <!-- r_b'e -->
+  <line x1="390" y1="165" x2="390" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="382" y="190" width="16" height="50" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="390" y1="240" x2="390" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <text x="406" y="218" font-size="12.5">r<tspan baseline-shift="sub" font-size="9">b′e</tspan></text>
+  <!-- C_π' -->
+  <line x1="390" y1="165" x2="470" y2="165" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="470" y1="165" x2="470" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="448" y1="190" x2="492" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="448" y1="203" x2="492" y2="203" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="470" y1="203" x2="470" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <text x="470" y="112" font-size="13" text-anchor="middle" font-weight="bold" fill="#2b5d9e">C<tspan baseline-shift="sub" font-size="9">π</tspan>′ = C<tspan baseline-shift="sub" font-size="9">π</tspan> + (1+|A<tspan baseline-shift="sub" font-size="9">v</tspan>|)C<tspan baseline-shift="sub" font-size="9">μ</tspan></text>
+  <text x="470" y="132" font-size="11.5" text-anchor="middle" fill="#57606a">（密勒等效：C 看着大了一截，但仍是"一个"接地电容）</text>
+  <!-- 受控源 -->
+  <line x1="570" y1="165" x2="570" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="570" cy="222" r="18" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="570" y1="206" x2="570" y2="236" stroke="#c0392b" stroke-width="2" marker-end="url(#c4b-ar5)"/>
+  <line x1="570" y1="240" x2="570" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <text x="546" y="226" font-size="12.5" text-anchor="end" fill="#c0392b" font-weight="bold">g<tspan baseline-shift="sub" font-size="9">m</tspan>·v<tspan baseline-shift="sub" font-size="9">b′e</tspan></text>
+  <!-- 输出：C_o 与 R'_L -->
+  <line x1="570" y1="165" x2="760" y2="165" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="650" y1="165" x2="650" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="628" y1="180" x2="672" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="628" y1="193" x2="672" y2="193" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="650" y1="193" x2="650" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <text x="666" y="222" font-size="12.5">C<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+  <line x1="760" y1="165" x2="760" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="752" y="190" width="16" height="50" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="760" y1="240" x2="760" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <text x="746" y="220" font-size="12.5" text-anchor="end">R′<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <line x1="786" y1="165" x2="786" y2="280" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="792" y="180" font-size="12.5">+</text>
+  <text x="792" y="276" font-size="12.5">−</text>
+  <text x="800" y="228" font-size="13" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <circle cx="650" cy="165" r="3.5" fill="#243b53"/>
+  <!-- 地轨 -->
+  <line x1="40" y1="280" x2="800" y2="280" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="510" y1="286" x2="530" y2="286" stroke="#243b53" stroke-width="2"/>
+  <line x1="513" y1="291" x2="527" y2="291" stroke="#243b53" stroke-width="2"/>
+  <line x1="516" y1="296" x2="524" y2="296" stroke="#243b53" stroke-width="2"/>
+  <text x="56" y="330" font-size="12" fill="#57606a">输出侧只剩三条支路：g<tspan baseline-shift="sub" font-size="9">m</tspan>·v<tspan baseline-shift="sub" font-size="9">b′e</tspan>、C<tspan baseline-shift="sub" font-size="9">o</tspan>≈C<tspan baseline-shift="sub" font-size="9">μ</tspan>、R′<tspan baseline-shift="sub" font-size="9">L</tspan>=R<tspan baseline-shift="sub" font-size="9">C</tspan>∥R<tspan baseline-shift="sub" font-size="9">L</tspan>；b′ 与 c 之间不再有导线 → 单向化，可以顺着一路算了</text>
+</svg>
+</div>
+<p><b>结果与读法</b>：$C_\pi'$ 就是"b′–e 之间的一个电容"，数值上等于 $C_\pi$ 加上被密勒放大的 $C_\mu$；$C_o\approx C_\mu$ 并在输出端。<b>负载 $R'_L$ 越大 → $|A_v|$ 越大 → $C_\pi'$ 越大 → 上限频率越低</b>（bb4.2 p.16："当 BJT 选定后，D 完全取决于放大器的负载"）——这正是"增益-带宽"矛盾的根。</p>
+<div class="warn"><span class="tag">易错</span>① $C_\pi'$ 接在 <b>b′–e</b>，不是 B–e：要用它算时间常数，得先把 $r_{bb'}$（以及 $R_s/\!/R_B$）并进去；② $C_\mu$ <b>要算两次</b>：一次进 $C_\pi'$（被放大），一次留成 $C_o$（≈$C_\mu$）——不是"搬走了"；③ 密勒定理里的 K 是<b>带 $C_\mu$ 时</b>的实际增益，手算取 $K\approx-g_mR'_L$ 是近似，$|A_v|$ 较大时才成立；④ 增益越大密勒效应越重——所以别指望"既把增益拉满、又保住带宽"。</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(5)</span>两个频率参数：f<sub>β</sub> 与 f<sub>T</sub>（由混合 π 直接推出）</h4>
+<p><b>定义场景</b>：把输出端交流短路（c–e 短接），测电流增益 $\beta(j\omega)=i_c/i_b$。此时 $r_{ce}$ 被短路、$C_o$ 被短路，<b>$C_\mu$ 的另一端被短到 e，于是 $C_\mu$ 与 $C_\pi$ 并联在 b′–e 上</b>（bb4.2 p.9）。</p>
+<div class="formula-key"><span class="fname">共射电流增益函数（bb4.2 p.9–10）</span>
+短路时 $i_c=g_mv_{b'e}-j\omega C_\mu v_{b'e}=(g_m-j\omega C_\mu)v_{b'e}$，$i_b=\dfrac{v_{b'e}}{r_{b'e}}+j\omega(C_\pi+C_\mu)v_{b'e}$；<br>
+$\beta(j\omega)=\dfrac{i_c}{i_b}=\dfrac{g_m-j\omega C_\mu}{\dfrac{1}{r_{b'e}}+j\omega(C_\pi+C_\mu)}\ \xrightarrow{\ g_m\gg\omega C_\mu\ }\ \dfrac{g_mr_{b'e}}{1+j\omega r_{b'e}(C_\pi+C_\mu)}=\dfrac{\beta_0}{1+j\omega/\omega_\beta}$<br>
+$\omega_\beta=\dfrac{1}{r_{b'e}(C_\pi+C_\mu)}=\dfrac{1}{\beta_0r_e(C_\pi+C_\mu)}$，$f_\beta=\dfrac{\omega_\beta}{2\pi}$；这里用了 $g_mr_{b'e}=\beta_0$、$r_{b'e}=\beta_0r_e$。
+</div>
+<p><b>特征频率 f<sub>T</sub></b>：使 $|\beta(jf_T)|=1$ 的频率（又叫单位增益带宽，bb4.2 p.12）。令 $\dfrac{\beta_0}{\sqrt{1+(f_T/f_\beta)^2}}=1$，再用 $\beta_0\gg1$：</p>
+<div class="formula-key"><span class="fname">f_T 的推导链（每一步都标依据）</span>
+$f_T=f_\beta\sqrt{\beta_0^2-1}\approx\beta_0f_\beta$（依据 $\beta_0\gg1$）$=\dfrac{1}{2\pi r_e(C_\pi+C_\mu)}\approx\dfrac{1}{2\pi r_eC_\pi}$（依据 $C_\mu\ll C_\pi$）$=\boxed{\dfrac{g_m}{2\pi(C_\pi+C_\mu)}\approx\dfrac{g_m}{2\pi C_\pi}}$（依据 $g_mr_e=1$，即 $I_C\approx I_E$）<br>
+<b>反着用</b>：$\boxed{C_\pi\approx\dfrac{g_m}{2\pi f_T}-C_\mu\approx\dfrac{g_m}{2\pi f_T}}$；$\boxed{f_\beta=\dfrac{f_T}{\beta_0}}$。共基同理：$\alpha(j\omega)=\dfrac{\alpha_0}{1+j\omega/\omega_\alpha}$，$\omega_\alpha=(1+\beta_0)\omega_\beta\approx\omega_T$（bb4.2 p.11）。
+</div>
+<p><b>这一路扔掉了什么（逐条给依据）</b>：① <b>$r_{bb'}$</b> 不进 $\beta(j\omega)$——$i_b$ 全流过它，它只把 b′ 的电位抬高，不改变 $i_c/i_b$ 的比值（只有算电压增益时才需要它）；② <b>$r_{ce}$、$C_o$</b> 被输出短路短掉；③ <b>$j\omega C_\mu$ 这一项</b>：在 f<sub>β</sub> 附近 $\dfrac{\omega_\beta C_\mu}{g_m}=\dfrac{C_\mu}{\beta_0(C_\pi+C_\mu)}\ll1$，可删；④ <b>$C_\mu$ 与 $C_\pi$ 相比</b>：一个 pF 级、一个 10 pF 级，故 $\omega_T\approx1/(r_eC_\pi)$；⑤ $I_C\approx I_E$ 使 $g_mr_e\approx1$；⑥ $\beta_0\gg1$ 使 $\sqrt{\beta_0^2-1}\approx\beta_0$。</p>
+<div class="figwrap">
+<svg viewBox="0 0 720 350" width="660" role="img" aria-label="共射电流增益的幅频特性：f_β 处下降 3dB，f_T 处降到 0dB，斜率 −20dB/dec">
+  <defs><marker id="c4b-ar6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b949e"/></marker></defs>
+  <line x1="80" y1="268" x2="665" y2="268" stroke="#243b53" stroke-width="2" marker-end="url(#c4b-ar6)"/>
+  <line x1="80" y1="268" x2="80" y2="84" stroke="#243b53" stroke-width="2" marker-end="url(#c4b-ar6)"/>
+  <text x="672" y="273" font-size="12.5">f/MHz</text>
+  <text x="26" y="78" font-size="13">|β| / dB</text>
+  <line x1="80" y1="112" x2="640" y2="112" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="80" y1="172" x2="640" y2="172" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <line x1="80" y1="232" x2="640" y2="232" stroke="#2b5d9e" stroke-width="1.4" stroke-dasharray="6 3"/>
+  <text x="74" y="116" font-size="11" text-anchor="end" fill="#57606a">40</text>
+  <text x="74" y="176" font-size="11" text-anchor="end" fill="#57606a">20</text>
+  <text x="74" y="236" font-size="11" text-anchor="end" fill="#2b5d9e">0</text>
+  <text x="596" y="226" font-size="11.5" fill="#2b5d9e">0 dB（|β|=1）</text>
+  <path d="M80.0,112.0 L87.2,112.0 L94.4,112.0 L101.7,112.0 L108.9,112.1 L116.1,112.1 L123.3,112.1 L130.5,112.2 L137.8,112.2 L145.0,112.3 L152.2,112.4 L159.4,112.5 L166.6,112.7 L173.9,112.9 L181.1,113.2 L188.3,113.6 L195.5,114.1 L202.7,114.7 L209.9,115.5 L217.2,116.5 L224.4,117.8 L231.6,119.3 L238.8,121.1 L246.0,123.2 L253.3,125.6 L260.5,128.2 L267.7,131.1 L274.9,134.2 L282.1,137.4 L289.4,140.8 L296.6,144.3 L303.8,147.9 L311.0,151.5 L318.2,155.2 L325.5,159.0 L332.7,162.7 L339.9,166.5 L347.1,170.3 L354.3,174.2 L361.6,178.0 L368.8,181.9 L376.0,185.7 L383.2,189.6 L390.4,193.4 L397.6,197.3 L404.9,201.2 L412.1,205.0 L419.3,208.9 L426.5,212.7 L433.7,216.6 L441.0,220.5 L448.2,224.3 L455.4,228.2 L462.6,232.1 L469.8,235.9 L477.1,239.8 L484.3,243.7 L491.5,247.5 L498.7,251.4 L505.9,255.3 L513.2,259.2 L520.4,263.0 L527.6,266.9" fill="none" stroke="#2b5d9e" stroke-width="2.8"/>
+  <line x1="238.8" y1="121.1" x2="238.8" y2="268" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="462.6" y1="232.1" x2="462.6" y2="268" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <circle cx="238.8" cy="121.1" r="3.5" fill="#c0392b"/>
+  <circle cx="462.6" cy="232.1" r="3.5" fill="#c0392b"/>
+  <text x="92" y="102" font-size="11.5" fill="#57606a">β0 = 100（40 dB）</text>
+  <text x="252" y="106" font-size="11.5" fill="#c0392b">β0/√2（−3dB）</text>
+  <text x="292" y="134" font-size="11.5" fill="#8b949e">−20 dB/dec（单极点）</text>
+  <text x="80" y="290" font-size="11" text-anchor="middle" fill="#57606a">0.1</text>
+  <text x="192" y="290" font-size="11" text-anchor="middle" fill="#57606a">1</text>
+  <text x="304" y="290" font-size="11" text-anchor="middle" fill="#57606a">10</text>
+  <text x="416" y="290" font-size="11" text-anchor="middle" fill="#57606a">100</text>
+  <text x="528" y="290" font-size="11" text-anchor="middle" fill="#57606a">1000</text>
+  <text x="238.8" y="312" font-size="12.5" text-anchor="middle" fill="#c0392b" font-weight="bold">f<tspan baseline-shift="sub" font-size="9">β</tspan> ≈ 2.6 MHz</text>
+  <text x="462.6" y="312" font-size="12.5" text-anchor="middle" fill="#c0392b" font-weight="bold">f<tspan baseline-shift="sub" font-size="9">T</tspan> ≈ 260 MHz</text>
+  <text x="56" y="340" font-size="12" fill="#57606a">横轴为 f/MHz（对数刻度）；f<tspan baseline-shift="sub" font-size="9">β</tspan> 到 f<tspan baseline-shift="sub" font-size="9">T</tspan> 正好 β0=100 倍 = 2 个十倍频程；斜率固定 −20 dB/dec，所以 f<tspan baseline-shift="sub" font-size="9">T</tspan> = β0·f<tspan baseline-shift="sub" font-size="9">β</tspan></text>
+</svg>
+</div>
+<p><b>量级关系</b>：$f_\beta$ 与 $f_T$ 差 $\beta_0$ 倍（β₀=100 → 2 个十倍频程）。$f_T$ 只由管子的工艺参数（$g_m$、$C_\pi$、$C_\mu$）和 Q 点定，<b>与外部电路无关</b>；$f_\beta$ 还要再除以 $\beta_0$，所以远低于 $f_T$。手册只给 $f_T$（或 $f_\beta$、$\beta_0$ 中的两个），第三个自己算。</p>
+<div class="warn"><span class="tag">易错</span>① $f_T$ 定义在<b>电流增益</b> $|\beta|=1$，不是电压增益；② $f_\beta$ 是 $|\beta|$ 降 3dB（到 $\beta_0/\sqrt2$）的频率，<b>不是</b> $f_T$；③ 用 $f_\beta=f_T/\beta_0$ 时 $\beta_0$ 取低频值（题目给的 $\beta$），别把 $\beta(j\omega)$ 代进去；④ 反推 $C_\pi$ 时别忘了 $C_\mu$：$f_T\approx g_m/[2\pi(C_\pi+C_\mu)]$，若 $C_\mu$ 是 pF 级、$C_\pi$ 十几 pF，扣不扣都差不到 10%，但答"由 f<sub>T</sub> 求 C<sub>π</sub>"时要说明扣掉了 C<sub>μ</sub>。</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(6)</span>模型怎么用：六步流水线 + 一个完整算例</h4>
+<p><b>题目通常给</b>：$I_{CQ}$（或别的能算出 Q 点的条件）、$\beta_0$、$f_T$、$C_\mu$、$r_{bb'}$、$R_C$、$R_L$，或者直接给 $h_{ie}$ 代替 Q 点。<b>按这六步走，不会漏</b>：</p>
+<p><b>① 定工作点参数</b>：$g_m=\dfrac{I_{CQ}}{V_T}$（$I_{CQ}$ 用 mA、$V_T=26$ mV → $g_m$ 直接得 mS），$r_e=\dfrac{V_T}{I_{EQ}}$；若题给 $h_{ie}$ 和 $r_{bb'}$，则 $r_{b'e}=h_{ie}-r_{bb'}$、$g_m=\dfrac{\beta_0}{r_{b'e}}$。<br>
+<b>② 定电容</b>：$C_\pi=\dfrac{g_m}{2\pi f_T}-C_\mu\approx\dfrac{g_m}{2\pi f_T}$（题给 $f_T$），$C_\mu$ 查手册（$C_{ob}$）；顺手记 $D=1+\omega_TR'_LC_\mu$。<br>
+<b>③ 定负载与增益</b>：$R'_L=R_C/\!/R_L$；用 $|A_v|=g_mR'_L$（"β 受控源"口径），或用 $A_{v0}=\dfrac{\beta_0R'_L}{h_{ie}}$（h 参数口径）——两者差在 $r_{bb'}$ 上，同一题里别混用。<br>
+<b>④ 密勒</b>：$C_\pi'=C_\pi+(1+|A_v|)C_\mu$，$C_o=C_\mu(1+1/|A_v|)\approx C_\mu$。<br>
+<b>⑤ 电流增益的截止频率</b>：$f_\beta=\dfrac{f_T}{\beta_0}=\dfrac{1}{2\pi r_{b'e}(C_\pi+C_\mu)}$。<br>
+<b>⑥ 放大器的上限频率（预告 c4c）</b>：$C_\pi'$ 从 b′–e 看出去的等效电阻 $R_{eq}=r_{b'e}/\!/(r_{bb'}+R_s/\!/R_B)$，$\tau_H=R_{eq}C_\pi'$，$f_H\approx\dfrac{1}{2\pi\tau_H}$。取 $R_s=0$、$R_B$ 很大时它退化成 bb4.4 p.8 的 $\omega_h=\dfrac{r_{bb'}+\beta_0r_e}{\beta_0r_{bb'}r_eC_i}=\dfrac{1}{(r_{bb'}/\!/r_{b'e})C_i}$；$C_o$ 与 $R'_L$ 在输出端另成一个极点，通常更高，是第二极点。</p>
+<div class="formula-key"><span class="fname">算例：$I_{CQ}=1$ mA、$\beta_0=100$、$r_{bb'}=100\,\Omega$、$f_T=260$ MHz、$C_\mu=2$ pF、$R_C=R_L=2$ kΩ（取 $R_s=0$）</span>
+<br>① $g_m=\dfrac{1\,\text{mA}}{26\,\text{mV}}=38.5$ mS，$r_e\approx26\,\Omega$；$r_{b'e}=\dfrac{100}{38.5\,\text{mS}}=2.6$ kΩ，$h_{ie}=100+2600=2.7$ kΩ。<br>
+② $C_\pi=\dfrac{38.5\,\text{mS}}{2\pi\times260\,\text{MHz}}-2\,\text{pF}=23.5-2=21.5$ pF。<br>
+③ $R'_L=2\text{k}//2\text{k}=1$ kΩ，$|A_v|=g_mR'_L=38.5$（用 h 参数口径 $100\times1\text{k}/2.7\text{k}=37$，差在 $r_{bb'}$）。<br>
+④ $C_\pi'=21.5+(1+38.5)\times2=21.5+79=100.5$ pF；$C_o=2\times(1+1/38.5)\approx2.1$ pF。<br>
+⑤ $f_\beta=f_T/\beta_0=260/100=2.6$ MHz。<br>
+⑥ $R_{eq}=2.6\text{k}//100=96.3\,\Omega$，$f_H=\dfrac{1}{2\pi\times96.3\,\Omega\times100.5\,\text{pF}}\approx16.4$ MHz（用 bb4.4 p.8 的 $\omega_h=\dfrac{\omega_T}{D\beta_0}\left(1+\dfrac{\beta_0r_e}{r_{bb'}}\right)$、$D=1+\omega_TR'_LC_\mu=4.27$ 也得 16.4 MHz，两条路对得上）。<br>
+<b>读结论</b>：增益只有 38 倍、上限却到 16 MHz，是因为 $C_\pi'$ 看到的电阻被 $r_{bb'}$ 压到了 96 Ω（$r_{bb'}$ 越大、$R_{eq}$ 越接近 $r_{b'e}=2.6$ kΩ，$f_H$ 会掉到 $1/(2\pi\times2.6\text{k}\times100.5\text{p})\approx0.6$ MHz）；若把负载加大到 $R'_L=10$ kΩ，$|A_v|$ 变 385、$C_\pi'$ 涨到约 790 pF、$f_H$ 掉到约 2.1 MHz——<b>增益涨 10 倍、带宽掉约 8 倍：增益与带宽在互换</b>（定量关系见 c4c 的增益带宽积）。
+</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(7)</span>顺手对比：MOS 管的高频模型（同一套密勒，只是少一个电阻）</h4>
+<p>bb4.1 p.1 的目录保留了 §4.3"场效应管的高频等效模型"，本册未单列该讲（跳过），但结论与 BJT 完全平行，考场上遇到 MOSFET 的高频题照搬这张卡即可：栅–源之间是 $C_{gs}$（饱和区 $\approx\tfrac23C_{ox}WL$），栅–漏之间是 $C_{gd}$（很小，<b>但跨接在输入输出之间，照样被密勒放大</b>），受控源 $i_d=g_mv_{gs}$，$g_m=2K_n(V_{GS}-V_T)$（或 $\mu_nC_{ox}\frac WL(V_{GS}-V_T)$）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 660 334" width="640" role="img" aria-label="MOS管高频模型：C_gs、C_gd 跨接与 g_m v_gs 受控源">
+  <defs><marker id="c4b-ar7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <circle cx="52" cy="140" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="32" y="145" font-size="14" font-weight="bold">G</text>
+  <line x1="56" y1="140" x2="130" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="130" cy="140" r="3.5" fill="#243b53"/>
+  <!-- C_gs -->
+  <line x1="130" y1="140" x2="130" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="108" y1="180" x2="152" y2="180" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="108" y1="193" x2="152" y2="193" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="130" y1="193" x2="130" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <text x="164" y="188" font-size="12.5">C<tspan baseline-shift="sub" font-size="9">gs</tspan></text>
+  <!-- v_gs -->
+  <line x1="98" y1="140" x2="98" y2="250" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="92" y="156" font-size="12.5">+</text>
+  <text x="92" y="246" font-size="12.5">−</text>
+  <text x="80" y="205" font-size="13" text-anchor="end" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="10">gs</tspan></text>
+  <!-- C_gd -->
+  <line x1="130" y1="140" x2="240" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="250" y1="122" x2="250" y2="158" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="264" y1="122" x2="264" y2="158" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="264" y1="140" x2="360" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <text x="250" y="112" font-size="12.5" text-anchor="middle">C<tspan baseline-shift="sub" font-size="9">gd</tspan></text>
+  <text x="284" y="112" font-size="11" fill="#57606a">（跨接 → 被密勒放大）</text>
+  <!-- d 节点与受控源 -->
+  <circle cx="360" cy="140" r="3.5" fill="#243b53"/>
+  <text x="360" y="128" font-size="13" text-anchor="middle">d</text>
+  <line x1="360" y1="140" x2="360" y2="172" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="360" cy="195" r="18" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="360" y1="180" x2="360" y2="210" stroke="#c0392b" stroke-width="2" marker-end="url(#c4b-ar7)"/>
+  <line x1="360" y1="213" x2="360" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <text x="384" y="199" font-size="12.5" fill="#c0392b" font-weight="bold">g<tspan baseline-shift="sub" font-size="9">m</tspan>·v<tspan baseline-shift="sub" font-size="9">gs</tspan></text>
+  <!-- R'_D -->
+  <line x1="360" y1="140" x2="470" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="470" y1="140" x2="470" y2="165" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="462" y="165" width="16" height="45" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="470" y1="210" x2="470" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <text x="486" y="192" font-size="12.5">R′<tspan baseline-shift="sub" font-size="9">D</tspan></text>
+  <!-- 地轨 -->
+  <line x1="80" y1="250" x2="520" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="280" y1="256" x2="300" y2="256" stroke="#243b53" stroke-width="2"/>
+  <line x1="283" y1="261" x2="297" y2="261" stroke="#243b53" stroke-width="2"/>
+  <line x1="286" y1="266" x2="294" y2="266" stroke="#243b53" stroke-width="2"/>
+  <text x="56" y="286" font-size="12" fill="#57606a">无 r<tspan baseline-shift="sub" font-size="9">bb′</tspan>、栅极不取电流（R<tspan baseline-shift="sub" font-size="9">i</tspan>→∞）：C<tspan baseline-shift="sub" font-size="9">gs</tspan> 扮演 C<tspan baseline-shift="sub" font-size="9">π</tspan>、C<tspan baseline-shift="sub" font-size="9">gd</tspan> 扮演 C<tspan baseline-shift="sub" font-size="9">μ</tspan>；C<tspan baseline-shift="sub" font-size="9">gd</tspan>′ = C<tspan baseline-shift="sub" font-size="9">gd</tspan>(1+|A<tspan baseline-shift="sub" font-size="9">v</tspan>|)</text>
+  <text x="56" y="308" font-size="12" fill="#57606a">饱和区 C<tspan baseline-shift="sub" font-size="9">gs</tspan> ≈ (2/3)C<tspan baseline-shift="sub" font-size="9">ox</tspan>·WL；f<tspan baseline-shift="sub" font-size="9">T</tspan> ≈ g<tspan baseline-shift="sub" font-size="9">m</tspan> / [2π(C<tspan baseline-shift="sub" font-size="9">gs</tspan>+C<tspan baseline-shift="sub" font-size="9">gd</tspan>)]</text>
+</svg>
+</div>
+<p><b>对照着记</b>：$C_{gs}$ 对应 $C_\pi$（都在输入侧、都直接并在 g–s/b′–e 上），$C_{gd}$ 对应 $C_\mu$（都跨接、都要密勒）；<b>MOS 没有 $r_{bb'}$、栅极不取电流，中频输入电阻无穷大</b>，所以"输入电阻"这一项消失，高频只由这两个电容定：$C_{gs}'=C_{gs}+(1+|A_v|)C_{gd}$，$f_T^{MOS}\approx\dfrac{g_m}{2\pi(C_{gs}+C_{gd})}\approx\dfrac{g_m}{2\pi C_{gs}}$（$C_{gd}\ll C_{gs}$）——与 BJT 的 $f_T\approx g_m/[2\pi(C_\pi+C_\mu)]$ 形式一模一样。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(8)</span>例题：给 f<sub>T</sub>、I<sub>E</sub>、I<sub>B</sub>，求 β 与 f<sub>β</sub></h4>
+<p>这类填空只走第(5)节那两条式子，但有一个小坑：<b>题目给的是 $I_E$ 和 $I_B$，而 $\beta_0$ 的定义是 $I_C/I_B$，得先把 $I_C=I_E-I_B$ 补出来</b>；再用 $f_\beta=f_T/\beta_0$。单位统一：$f_T$ 用 MHz，$f_\beta$ 自然也是 MHz。</p>
+<div class="ex" id="ex-P4-一-6"><div class="ex-hd"><b>例（B 课样卷 A · 填空）</b></div><div class="ex-bd"><div class="stem"><p>一个 2N2222A 双极型晶体管工作于放大状态，已知该管的特征频率 $f_T=260\text{MHz}$，若测得该管基极电流 $I_B=15\mu\text{A}$，发射极电流 $I_E=1.29\text{mA}$，则该管的共发电流放大系数 $\beta=$ ______，其共发截止频率 $f_\beta$ 约为 ______ MHz。</p></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>$\beta\approx85$；$f_\beta\approx3.1\ \text{MHz}$</div></details></div></div>
+<div class="note"><span class="tag">再走一遍（换一组数）</span>若 $I_B=25\,\mu$A、$I_E=1.5$ mA、$f_T=260$ MHz：$I_C=1.5-0.025=1.475$ mA → $\beta_0=1.475/0.025=59$ → $f_\beta=260/59\approx4.4$ MHz。β 小了（100→59），$f_\beta$ 就大了（2.6→4.4 MHz）——<b>$f_\beta$ 与 β 成反比</b>。两个动作顺序固定：<b>先 $I_E-I_B$ 得 $I_C$ 与 β，再 $f_T\div\beta_0$ 得 $f_\beta$</b>。</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(9)</span>一页速记：这张卡的全部式子</h4>
+<div class="formula-key"><span class="fname">速记（按推导顺序，一条都不跳）</span>
+<b>模型</b>：$g_m=\dfrac{I_{CQ}}{V_T}\approx\dfrac{1}{r_e}$，$r_{b'e}=\dfrac{\beta_0}{g_m}=\beta_0r_e$，$h_{ie}=r_{bb'}+r_{b'e}$，$h_{fe}=g_mr_{b'e}=\beta_0$；$C_\pi\approx\dfrac{g_m}{2\pi f_T}$，$C_\mu\approx C_{ob}$。<br>
+<b>密勒</b>：$Z_{fi}=\dfrac{Z_f}{1-K}$，$Z_{fo}=\dfrac{Z_f}{1-1/K}$，$K=\dfrac{\dot V_o}{\dot V_i}\approx-g_mR'_L$；$C_{fi}=(1-K)C_\mu$，$C_{fo}=(1-1/K)C_\mu$。<br>
+<b>单向化</b>：$C_\pi'=C_\pi+(1+|A_v|)C_\mu$，$C_o\approx C_\mu$，$D=1+\omega_TR'_LC_\mu$，$C_i=DC_\pi$。<br>
+<b>频率</b>：$f_\beta=\dfrac{1}{2\pi\beta_0r_e(C_\pi+C_\mu)}=\dfrac{f_T}{\beta_0}$，$f_T=\dfrac{g_m}{2\pi(C_\pi+C_\mu)}\approx\dfrac{1}{2\pi r_eC_\pi}$，$f_\alpha\approx f_T$。<br>
+<b>上限（预告 c4c）</b>：$f_H\approx\dfrac{1}{2\pi R_{eq}C_\pi'}$，$R_{eq}=r_{b'e}/\!/(r_{bb'}+R_s/\!/R_B)$；取 $R_s=0$ 即 bb4.4 p.8 的 $\omega_h=\dfrac{1}{(r_{bb'}/\!/r_{b'e})C_i}$。
+</div>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-c4a.html" title="频率响应与波特图：从 A(s) 读出中频增益与上下截止频率">← 上一知识点</a><a class="pager-home" href="ch4.html">第四章 目录</a><a href="card-c4c.html" title="共射放大器的 fL/fH 与增益带宽积：电容定上下沿">下一知识点 →</a></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

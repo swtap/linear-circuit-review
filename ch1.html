@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第一章 常用半导体器件 · 线性电子线路 · 解题模型复习册</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch1">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap"><div class="hero chhead"><h1>第一章　常用半导体器件</h1>
+<div class="sub">学习目标：考场上拿到任何一个含二极管 / 三极管 / 稳压管的电路，能立刻说出<b>器件是什么 → 在这里等效成什么模型 → 按什么步骤算</b>。每个模型都交代"从器件特性怎么简化来"；例题电路全部为重绘的标准符号图。<span class="src">课件 bb1.1–1.4 + bb9.4 · 真题例题 4 道</span></div></div><div class="chapter">
+<h2>第一章 · 从器件到模型</h2>
+<div class="thread"><span class="tag">本章主线</span>
+<p>要放大信号，先要有"受控阀门"。<span class="q">为了干啥→要干啥→怎么干：</span>
+先认识<b>单向阀</b>（二极管：PN 结 → 恒压模型），再认识<b>受控阀</b>（BJT：两结一薄区 → 电流受控源 → 三个工作区），
+再看<b>电压控制的阀</b>（FET）和<b>反着用的二极管</b>（稳压管：击穿恒压）。器件物理只讲够用的那一句，重心放在<b>模型怎么来、怎么用</b>。</p></div>
+<p class="hint" style="margin:12px 0 0;">共 6 个知识点 · 点击标题进入 · 点左侧星标收藏</p>
+<div class="kplist"><div class="kptile"><button class="star-btn" type="button" data-star="kp0" aria-pressed="false" aria-label="收藏：先说清楚：这门课在干什么" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 1 / 6 个知识点</div><a class="kp-title" href="card-kp0.html">先说清楚：这门课在干什么</a></div></div><div class="kptile"><button class="star-btn" type="button" data-star="kp1" aria-pressed="false" aria-label="收藏：第一只阀门：二极管 —— 是什么" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 2 / 6 个知识点 · 2 道例题</div><a class="kp-title" href="card-kp1.html">第一只阀门：二极管 —— 是什么</a></div></div><div class="kptile"><button class="star-btn" type="button" data-star="kp2" aria-pressed="false" aria-label="收藏：第二只阀门：BJT（双极型三极管）—— 是什么" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 3 / 6 个知识点 · 1 道例题</div><a class="kp-title" href="card-kp2.html">第二只阀门：BJT（双极型三极管）—— 是什么</a></div></div><div class="kptile"><button class="star-btn" type="button" data-star="kp3" aria-pressed="false" aria-label="收藏：第三只阀门：FET（场效应管）—— 用电压控制电流" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 4 / 6 个知识点</div><a class="kp-title" href="card-kp3.html">第三只阀门：FET（场效应管）—— 用电压控制电流</a></div></div><div class="kptile"><button class="star-btn" type="button" data-star="kp4" aria-pressed="false" aria-label="收藏：特种阀门：稳压管 —— 反着用的二极管" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 5 / 6 个知识点 · 1 道例题</div><a class="kp-title" href="card-kp4.html">特种阀门：稳压管 —— 反着用的二极管</a></div></div><div class="kptile"><button class="star-btn" type="button" data-star="kp5" aria-pressed="false" aria-label="收藏：章末速查 · 填空结论" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 6 / 6 个知识点</div><a class="kp-title" href="card-kp5.html">章末速查 · 填空结论</a></div></div></div>
+<nav class="pager" aria-label="章节翻页"><span class="pager-dis">← 上一章</span><a class="pager-home" href="index.html">全部章节</a><a href="ch2.html">第二章 基本放大电路：下一章 →</a></nav></div></div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

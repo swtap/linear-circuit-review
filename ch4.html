@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第四章 放大电路的频率响应 · 线性电子线路 · 解题模型复习册</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch4">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap"><div class="hero chhead"><h1>第四章　放大电路的频率响应</h1>
+<div class="sub">学习目标：看到一个增益函数 A(s) 能读出中频增益、f<sub>L</sub>、f<sub>H</sub>，能画波特图；理解耦合电容 / 结电容分别在低频 / 高频引入极点，会用 Miller 单向化求共射 f<sub>H</sub> 与增益带宽积。<span class="src">课件 bb4.1 / 4.2 / 4.4 / 4.5 · 模型卡 3 张</span></div></div><div class="chapter">
+<h2>第四章 · 两个 RC 时间常数</h2>
+<div class="thread"><span class="tag">本章主线</span>
+<p>放大器只在"中频段"近似为常数增益——<b>低频被耦合 / 旁路电容衰减，高频被结电容旁路</b>。整章就是给这两头各找一个 RC 时间常数：<span class="q">低频看 C<sub>1</sub>/C<sub>2</sub>/C<sub>e</sub>，高频看混合 π 里的 C<sub>π</sub>′（Miller 后）。</span>
+上限与增益此消彼长，乘起来就是增益带宽积。</p></div>
+<p class="hint" style="margin:12px 0 0;">共 3 个知识点 · 点击标题进入 · 点左侧星标收藏</p>
+<div class="kplist"><div class="kptile"><button class="star-btn" type="button" data-star="c4a" aria-pressed="false" aria-label="收藏：频率响应与波特图：从 A(s) 读出中频增益与上下截止频率" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 1 / 3 个知识点 · 2 道例题</div><a class="kp-title" href="card-c4a.html">频率响应与波特图：从 A(s) 读出中频增益与上下截止频率</a></div></div><div class="kptile"><button class="star-btn" type="button" data-star="c4b" aria-pressed="false" aria-label="收藏：晶体管的高频模型：混合 π → 密勒单向化 → fT / fβ" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 2 / 3 个知识点 · 1 道例题</div><a class="kp-title" href="card-c4b.html">晶体管的高频模型：混合 π → 密勒单向化 → f<sub>T</sub> / f<sub>β</sub></a></div></div><div class="kptile"><button class="star-btn" type="button" data-star="c4c" aria-pressed="false" aria-label="收藏：共射放大器的 fL/fH 与增益带宽积：电容定上下沿" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="kptile-main"><div class="kp-pos">第 3 / 3 个知识点 · 2 道例题</div><a class="kp-title" href="card-c4c.html">共射放大器的 f<sub>L</sub>/f<sub>H</sub> 与增益带宽积：电容定上下沿</a></div></div></div>
+<nav class="pager" aria-label="章节翻页"><a href="ch3.html">← 上一章：第三章 集成运算放大器</a><a class="pager-home" href="index.html">全部章节</a><a href="ch5.html">第五章 放大电路中的反馈：下一章 →</a></nav></div></div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

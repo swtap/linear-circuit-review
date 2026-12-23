@@ -1,0 +1,120 @@
+﻿
+:root{
+  --ink:#1f2328; --muted:#57606a; --faint:#8b949e;
+  --blue:#2b5d9e; --blue-bg:#eef3fa;
+  --line:#d0d7de; --paper:#fff; --page:#f6f7f9;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:16.5px;line-height:1.9;}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 80px;}
+
+/* ── 顶部导航 ── */
+.topbar{background:var(--blue);color:#fff;position:sticky;top:0;z-index:9;box-shadow:0 1px 4px rgba(0,0,0,.15);}
+.topbar .in{max-width:900px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13.5px;}
+.topbar b{font-size:14.5px;letter-spacing:.5px;}
+.topbar a{color:#fff;text-decoration:none;opacity:.85;padding:2px 4px;border-radius:4px;}
+.topbar a:hover{opacity:1;background:rgba(255,255,255,.15);}
+.topbar a.cur{opacity:1;border-bottom:2px solid #fff;border-radius:0;}
+.topbar a.dis{opacity:.4;cursor:default;}
+
+/* ── 封面 ── */
+.hero{background:var(--paper);border-radius:0 0 10px 10px;padding:30px 34px 22px;box-shadow:0 1px 6px rgba(0,0,0,.08);}
+.hero h1{margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:1px;}
+.hero .sub{color:var(--muted);font-size:13.5px;line-height:1.8;}
+.hero .sub .src{color:var(--faint);}
+
+/* ── 目录 ── */
+.toc{background:var(--paper);margin-top:18px;border-radius:10px;padding:18px 26px;box-shadow:0 1px 6px rgba(0,0,0,.08);}
+.toc h2{font-size:15px;margin:0 0 10px;color:var(--blue);letter-spacing:6px;}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:40px;font-size:14.5px;}
+.toc li{margin:3px 0;}
+.toc a{color:var(--ink);text-decoration:none;}
+.toc a:hover{color:var(--blue);}
+.toc .chap{font-weight:700;}
+.toc .todo{color:var(--faint);}
+
+/* ── 章 ── */
+.chapter{background:var(--paper);margin-top:22px;border-radius:10px;padding:26px 34px 30px;box-shadow:0 1px 6px rgba(0,0,0,.08);}
+.chapter>h2{font-size:22px;font-weight:800;margin:0 0 4px;padding-bottom:10px;border-bottom:3px solid var(--ink);}
+.kweight{font-size:12.5px;color:var(--muted);margin:8px 0 0;}
+
+/* 主线 */
+.thread{border-left:4px solid var(--blue);background:var(--blue-bg);border-radius:0 8px 8px 0;padding:14px 20px;margin:18px 0 8px;}
+.thread .tag{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:3px;}
+.thread p{margin:6px 0 0;font-size:15px;line-height:1.95;}
+.thread .q{font-weight:700;}
+.thread svg{display:block;margin:12px auto 2px;max-width:100%;}
+
+/* 知识点 */
+.kp{margin-top:30px;}
+.kp>h3{font-size:18px;font-weight:800;margin:0 0 10px;padding:6px 0 6px 14px;border-left:5px solid var(--blue);background:linear-gradient(90deg,var(--blue-bg),transparent 70%);}
+.kp .lead{font-size:14.5px;color:var(--muted);margin:0 0 10px;}
+.kp .lead b{color:var(--ink);}
+.sub{margin-top:22px;}
+.sub>h4{font-size:16px;font-weight:700;margin:0 0 8px;}
+.sub>h4 .no{color:var(--blue);margin-right:6px;font-variant-numeric:tabular-nums;}
+.figwrap{text-align:center;margin:10px 0;}
+.figwrap img{max-width:300px;max-height:340px;vertical-align:middle;}
+.figwide img{max-width:430px;}
+.figcap{font-size:12px;color:var(--faint);margin-top:2px;}
+.floatfig{float:right;width:46%;margin:4px 0 10px 18px;}
+@media (max-width:700px){.floatfig{float:none;width:auto;margin:10px 0;}}
+
+/* 公式框 */
+.formula-key,.note,.warn,.gapfix,.refs{display:flow-root;}
+.formula-key{border:1.5px solid var(--blue);border-radius:8px;background:#fbfcfe;padding:10px 18px;margin:12px 0;}
+.formula-key .fname{font-size:12.5px;font-weight:700;color:var(--blue);margin-right:10px;}
+.formula-plain{margin:10px 0 10px 8px;}
+
+/* 参考题目行 */
+.refs{font-size:12.5px;color:var(--muted);margin-top:6px;}
+.refs .pill{display:inline-block;background:var(--page);border:1px solid var(--line);border-radius:20px;padding:0 10px;margin-right:6px;color:var(--muted);}
+
+/* 补充缺口框 */
+.gapfix{border:1.5px dashed var(--blue);border-radius:8px;background:#f4f8fd;padding:10px 18px;margin:14px 0;}
+.gapfix .tag{display:inline-block;background:var(--blue);color:#fff;font-size:11.5px;border-radius:4px;padding:1px 8px;margin-right:8px;vertical-align:1px;}
+.gapfix .why{font-size:12px;color:var(--muted);}
+
+/* 注 / 易错 */
+.note{border-left:4px solid var(--blue);background:var(--blue-bg);padding:8px 14px;border-radius:0 6px 6px 0;margin:12px 0;font-size:14px;}
+.note .tag{font-weight:700;color:var(--blue);font-size:12.5px;margin-right:8px;}
+.warn{border-left:4px solid #c94040;background:#fbf1f1;padding:8px 14px;border-radius:0 6px 6px 0;margin:12px 0;font-size:14px;}
+.warn .tag{font-weight:700;color:#c94040;font-size:12.5px;margin-right:8px;}
+
+/* 例题 */
+.ex{border:1px solid var(--line);border-radius:8px;margin:18px 0;overflow:hidden;}
+.ex-hd{background:var(--page);padding:7px 16px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);}
+.ex-hd b{color:var(--ink);}
+.ex-hd .kp-tag{color:var(--blue);}
+.ex-bd{padding:10px 18px 12px;}
+.ex-bd .stem{font-size:15px;}
+.ex details{border-top:1px dashed var(--line);margin-top:8px;}
+.ex summary{padding:7px 0 6px 4px;font-size:13.5px;color:var(--blue);cursor:pointer;user-select:none;list-style:none;}
+.ex summary::before{content:"▸ ";}
+.ex details[open] summary::before{content:"▾ ";}
+.ex .ans{padding:2px 4px 8px;font-size:15px;border-top:1px dashed var(--line);margin-top:-1px;padding-top:12px;}
+.ex .ans .alabel{font-weight:700;color:var(--blue);font-size:13px;margin-right:8px;}
+.pending{color:var(--faint);font-style:italic;}
+
+/* 章末速查 */
+.speedrun{margin-top:34px;border-top:2px solid var(--ink);padding-top:14px;}
+.speedrun h3{font-size:16px;margin:0 0 8px;}
+.speedrun table{width:100%;border-collapse:collapse;font-size:13.5px;}
+.speedrun th,.speedrun td{border:1px solid var(--line);padding:5px 10px;text-align:left;}
+.speedrun th{background:var(--page);}
+
+/* 打印 */
+@page{size:A4;margin:14mm;}
+@media print{
+  body{background:#fff;font-size:10.6pt;}
+  .topbar{display:none;}
+  .hero,.toc,.chapter{box-shadow:none;border-radius:0;padding-left:0;padding-right:0;}
+  .ex details{display:block;}
+  .ex summary{display:none;}
+  .kp,.sub,.ex,.formula-key,.note,.warn,.thread{break-inside:avoid;}
+  a{color:inherit;text-decoration:none;}
+}
+

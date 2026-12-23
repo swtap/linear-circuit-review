@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 4 个知识点 · 第三只阀门：FET（场效应管）—— 用电压控制电流 · 第一章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch1" data-card="kp3">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="kp3" aria-pressed="false" aria-label="收藏：第三只阀门：FET（场效应管）—— 用电压控制电流" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch1.html">第一章 常用半导体器件</a></div><div class="pos">第一章 · 第 4 / 6 个知识点</div></div></div>
+<div class="kp" id="kp3">
+<h3>第三只阀门：FET（场效应管）—— 用电压控制电流</h3>
+<p class="lead"><b>一句话：BJT 用电流控电流（$I_B\to I_C$），FET 用<b>电压</b>控电流（$V_{GS}\to I_D$）——栅极几乎不取电流</b>。分两类：JFET（结型）与 MOS 管（增强型/耗尽型）；课上最常用增强型 NMOS。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>它是什么：电压"拧开"一条沟道</h4>
+<div class="figwrap">
+<svg viewBox="0 0 660 210" width="620" role="img" aria-label="增强型 NMOS 结构与符号">
+  <defs><marker id="ar7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <rect x="40" y="60" width="200" height="100" fill="#d6e6f7" stroke="#2b5d9e" stroke-width="2"/>
+  <text x="140" y="130" font-size="13" text-anchor="middle" fill="#2b5d9e">P 型衬底</text>
+  <rect x="77" y="60" width="56" height="26" fill="#fde3d0" stroke="#c0392b" stroke-width="2"/>
+  <rect x="147" y="60" width="56" height="26" fill="#fde3d0" stroke="#c0392b" stroke-width="2"/>
+  <text x="105" y="78" font-size="11.5" text-anchor="middle">N⁺ 源极 S</text>
+  <text x="175" y="78" font-size="11.5" text-anchor="middle">N⁺ 漏极 D</text>
+  <rect x="130" y="30" width="50" height="22" fill="#e8e3f5" stroke="#6a4fa3" stroke-width="2"/>
+  <text x="155" y="46" font-size="12" text-anchor="middle" fill="#4a3577">栅极 G</text>
+  <rect x="130" y="52" width="50" height="8" fill="#cfe3d8" stroke="#2e8b6f" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="208" y="50" font-size="12" fill="#2e8b6f">反型沟道（虚线）</text>
+  <line x1="155" y1="14" x2="155" y2="30" stroke="#c0392b" stroke-width="2" marker-end="url(#ar7)"/>
+  <text x="163" y="22" font-size="12" fill="#c0392b">+V<tspan baseline-shift="sub" font-size="9">GS</tspan></text>
+  <text x="40" y="185" font-size="12.5" fill="#57606a">V<tspan baseline-shift="sub" font-size="9">GS</tspan> ≥ V<tspan baseline-shift="sub" font-size="9">T</tspan>（开启电压）时，栅极下方 P 区表面感应出 N 型沟道，D–S 导通</text>
+  <g transform="translate(400,50)">
+    <text x="-30" y="-28" font-size="12.5">增强型 NMOS 符号</text>
+    <text x="-30" y="-10" font-size="11.5" fill="#57606a">虚线沟道=增强型</text>
+    <line x1="8" y1="60" x2="35" y2="60" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="35" y1="25" x2="35" y2="95" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="52" y1="22" x2="52" y2="38" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="52" y1="48" x2="52" y2="64" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="52" y1="74" x2="52" y2="90" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="52" y1="22" x2="52" y2="6" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="52" y1="6" x2="82" y2="6" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="52" y1="90" x2="52" y2="108" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="52" y1="108" x2="82" y2="108" stroke="#243b53" stroke-width="2.5"/>
+    <polygon points="52,92 46,104 58,104" fill="#243b53"/>
+    <text x="0" y="64" font-size="13" text-anchor="end">G</text>
+    <text x="88" y="10" font-size="13">D</text>
+    <text x="88" y="112" font-size="13">S</text>
+  </g>
+</svg>
+</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>模型与用法</h4>
+<p>推导：沟道导通后，$I_D$ 随 $V_{GS}$ 平方律增长（依据：沟道载流子数 ∝ 过阈值电压量，漂移速度 ∝ $V_{GS}$ 过量——平方来自沟道沿程逐渐夹断）。<b>饱和电流区</b>（放大家族里的"放大区"）需要：</p>
+<div class="formula-key"><span class="fname">N 沟道增强型（具体方程）</span>导通条件 $V_{GS}&gt;V_T$；<b>饱和电流区</b>（$V_{DS}\ge V_{GS}-V_T$）：
+$I_D=\dfrac{K_n}{2}\,(V_{GS}-V_T)^2$，其中 $K_n=K$ 为导电因子（题目常给 $K$，单位 mA/V$^2$；也有教材写成 $I_D=I_{DO}(V_{GS}-V_T)^2$，$I_{DO}=K/2$ 为 $V_{GS}=2V_T$ 时的电流）。<b>可变电阻区</b>（$V_{DS}&lt;V_{GS}-V_T$）：$I_D$ 近似随 $V_{DS}$ 线性变化，管子当一个受 $V_{GS}$ 控制的电阻。P 沟道：所有电压、电流取负号。</div>
+<p class="note"><span class="tag">用法</span>和 BJT 三步法同构：① 假设饱和区 → ② 由 $V_{GS}$ 代转移特性方程求 $I_D$ → ③ 由外电路算 $V_{DS}$ → ④ 检验 $V_{DS}\ge V_{GS}-V_T$，不成立改可变电阻区（$I_D$ 由 $V_{DS}$ 线性决定）。JFET 把 $V_T$ 换成夹断电压 $V_{P0}$、方程换成 $I_D=I_{DSS}(1-V_{GS}/V_{P0})^2$。</p>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-kp2.html" title="第二只阀门：BJT（双极型三极管）—— 是什么">← 上一知识点</a><a class="pager-home" href="ch1.html">第一章 目录</a><a href="card-kp4.html" title="特种阀门：稳压管 —— 反着用的二极管">下一知识点 →</a></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

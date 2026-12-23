@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 3 个知识点 · 集成运放概述：从内部四件套到&quot;虚短、虚断&quot; · 第三章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch3" data-card="c3c">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="c3c" aria-pressed="false" aria-label="收藏：集成运放概述：从内部四件套到&quot;虚短、虚断&quot;" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch3.html">第三章 集成运算放大器</a></div><div class="pos">第三章 · 第 3 / 3 个知识点</div></div></div>
+<div class="kp" id="c3c">
+<h3>集成运放概述：从内部四件套到"虚短、虚断"</h3>
+<p class="lead"><b>一句话：运放是"差动输入、单端输出的直接耦合高增益多级放大器"。</b>芯片里四块电路分工明确——输入差分级管"高输入电阻 + 抑制零漂"，中间级管"高增益"，输出级管"低输出电阻 + 带负载"，偏置电流源管"各级的直流工作点 + 有源负载"。把它的参数推向极限，就得到理想运放；在负反馈和线性区这两个前提下，再推出后面所有运放电路都要用的两条约束：<b>虚短</b>与<b>虚断</b>。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>它是什么：一个把多级直接耦合放大器封起来的"黑盒子"</h4>
+<p>集成运放是<b>差动输入、单端输出的直接耦合式高增益多级放大器</b>（bb3.2 p.2）。"集成"指把三极管、电阻、电流源等做在同一块半导体材料上再封装起来（bb3.2 p.2）；μA741 就是用 BJT 工艺做成的典型运放，可用于模拟运算、信号发生、放大、有源滤波和直流稳压（bb3.2 p.2）。</p>
+<p><b>为什么内部要分好几级？</b>高增益放大器一般是多级放大器，分输入级、中间级、输出级（bb3.1 p.3）。运放只是把这三类指标推到了极端：输入级要"会取信号、抗干扰"，中间级要"放大得多"，输出级要"带得动负载"（bb3.1 p.3）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 720 330" width="690" role="img" aria-label="集成运放内部四个组成部分">
+  <defs>
+    <marker id="c3c-ar1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="c3c-ar1b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e8b6f"/></marker>
+  </defs>
+  <text x="24" y="28" font-size="14" font-weight="bold" fill="#243b53">集成运放内部四件套（以 μA741 为例）</text>
+  <rect x="36" y="62" width="604" height="238" rx="10" fill="#fbfcfe" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="44" y="55" font-size="12" fill="#57606a">芯片内部：直接耦合多级放大（省掉耦合电容，可放大直流）</text>
+  <text x="26" y="102" font-size="13.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">+</tspan></text>
+  <line x1="30" y1="110" x2="70" y2="110" stroke="#243b53" stroke-width="2.5"/>
+  <text x="26" y="162" font-size="13.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">−</tspan></text>
+  <line x1="30" y1="170" x2="70" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <text x="26" y="205" font-size="11.5" fill="#57606a">v<tspan baseline-shift="sub" font-size="9">d</tspan> = v<tspan baseline-shift="sub" font-size="9">+</tspan> − v<tspan baseline-shift="sub" font-size="9">−</tspan></text>
+  <rect x="70" y="80" width="150" height="110" rx="6" fill="#f4f8fc" stroke="#2b5d9e" stroke-width="2"/>
+  <text x="145" y="105" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#243b53">① 输入级</text>
+  <text x="145" y="127" font-size="12.5" text-anchor="middle">差动放大</text>
+  <text x="145" y="148" font-size="11.5" text-anchor="middle" fill="#57606a">高 R<tspan baseline-shift="sub" font-size="8">i</tspan> · 抑制零漂</text>
+  <text x="145" y="168" font-size="11.5" text-anchor="middle" fill="#57606a">双端入 → 单端出</text>
+  <rect x="280" y="80" width="140" height="110" rx="6" fill="#f4f8fc" stroke="#2b5d9e" stroke-width="2"/>
+  <text x="350" y="105" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#243b53">② 中间级</text>
+  <text x="350" y="127" font-size="12.5" text-anchor="middle">电压放大</text>
+  <text x="350" y="150" font-size="11.5" text-anchor="middle" fill="#57606a">提供高 A<tspan baseline-shift="sub" font-size="8">od</tspan></text>
+  <rect x="470" y="80" width="150" height="110" rx="6" fill="#f4f8fc" stroke="#2b5d9e" stroke-width="2"/>
+  <text x="545" y="105" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#243b53">③ 输出级</text>
+  <text x="545" y="127" font-size="12.5" text-anchor="middle">互补输出</text>
+  <text x="545" y="150" font-size="11.5" text-anchor="middle" fill="#57606a">低 R<tspan baseline-shift="sub" font-size="8">o</tspan> · 带负载</text>
+  <line x1="220" y1="135" x2="274" y2="135" stroke="#c0392b" stroke-width="2.2" marker-end="url(#c3c-ar1)"/>
+  <line x1="420" y1="135" x2="464" y2="135" stroke="#c0392b" stroke-width="2.2" marker-end="url(#c3c-ar1)"/>
+  <line x1="620" y1="135" x2="654" y2="135" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="657" cy="135" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="666" y="140" font-size="14" fill="#c0392b" font-weight="bold">v<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <rect x="240" y="232" width="240" height="50" rx="6" fill="#eef8f2" stroke="#2e8b6f" stroke-width="2"/>
+  <text x="360" y="253" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1f6b52">④ 偏置电路（恒流源）</text>
+  <text x="360" y="272" font-size="11.5" text-anchor="middle" fill="#1f6b52">各级直流偏置 / 有源负载</text>
+  <line x1="145" y1="232" x2="145" y2="197" stroke="#2e8b6f" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#c3c-ar1b)"/>
+  <line x1="350" y1="232" x2="350" y2="197" stroke="#2e8b6f" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#c3c-ar1b)"/>
+  <line x1="545" y1="232" x2="545" y2="197" stroke="#2e8b6f" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#c3c-ar1b)"/>
+  <text x="24" y="321" font-size="11.5" fill="#57606a">信号链：v<tspan baseline-shift="sub" font-size="9">+</tspan>、v<tspan baseline-shift="sub" font-size="9">−</tspan> → ①输入差分 → ②中间增益 → ③输出缓冲 → v<tspan baseline-shift="sub" font-size="9">o</tspan>；④恒流源给各级直流偏置（兼作有源负载）</text>
+</svg>
+</div>
+<p><b>四块各干什么（bb3.2 p.3）</b>：① <b>输入级</b>——差动放大，抑制零漂，提供高输入阻抗，典型是差分对（双端入、单端出）；② <b>中间级</b>——信号增益级，主要提供较高的电压增益；③ <b>输出级</b>——互补输出级，提供较低的输出阻抗和尽量大的输出功率，让运放带得动负载；④ <b>偏置电路</b>——用电流源给各级提供直流偏置，或作为有源负载。信号只沿 ①→②→③ 走，④ 不放大信号，但每一级的静态工作点由它决定。</p>
+<p><b>为什么集成运放偏爱"直接耦合 + 差动 + 恒流源"</b>：集成电路里做不出大电容，电容耦合和变压器耦合都不便集成；直接耦合没有耦合电容，既能放大直流/极低频信号，又容易集成（bb3.1 p.4）。代价是各级直流偏置互相牵连，且存在<b>零漂</b>：输入没有信号时，前级工作点随温度缓慢漂移，会被后级当成信号放大（bb3.1 p.4）。差动输入级让"两半管子一起漂"的共模漂移互相抵消；恒流源既稳住直流工作点，又能做高阻<b>有源负载</b>，用小电阻换来高增益。这正是 3.3 节先讲电流源、再讲差分放大的原因。</p>
+<p class="note"><span class="tag">先记住</span>集成运放的"高增益"是开环的、靠几级直接耦合堆出来的——它不是为开环线性放大准备的。开环增益越大，开环线性区越窄，实际使用时必须靠<b>负反馈</b>把它拉回线性区（第 (2) 节的传输特性图会看到这一点）。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>符号与电压传输特性：三角形里藏着一个极窄的线性区</h4>
+<p>电路符号把四块电路藏进一个三角形：左边两个输入端，右边一个输出端，上、下接正负电源（bb3.2 p.5）。符号上的"+"、"−"是<b>相位标记</b>：使"+"端电压升高，输出跟着升高（同相）；使"−"端电压升高，输出反而降低（反相，与输出相差 180°）（bb3.2 p.5）。它们不是电源极性，也不是"哪个端子一定接地"。</p>
+<div class="figwrap">
+<svg viewBox="0 0 760 515" width="700" role="img" aria-label="集成运放电路符号与引脚">
+  <text x="24" y="24" font-size="14" font-weight="bold" fill="#243b53">① 实际运放符号与引脚（μA741，DIP-8）</text>
+  <polygon points="140,60 140,240 360,150" fill="#fff" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="58" y1="100" x2="140" y2="100" stroke="#243b53" stroke-width="2.5"/>
+  <text x="24" y="94" font-size="13" fill="#c0392b" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">−</tspan></text>
+  <text x="74" y="92" font-size="12" fill="#2b5d9e" font-weight="bold">2</text>
+  <text x="158" y="106" font-size="16" text-anchor="middle">−</text>
+  <line x1="58" y1="200" x2="140" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <text x="24" y="194" font-size="13" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">+</tspan></text>
+  <text x="74" y="192" font-size="12" fill="#2b5d9e" font-weight="bold">3</text>
+  <text x="158" y="206" font-size="16" text-anchor="middle">+</text>
+  <line x1="250" y1="105" x2="250" y2="42" stroke="#243b53" stroke-width="2.5"/>
+  <text x="240" y="70" font-size="12" fill="#2b5d9e" font-weight="bold" text-anchor="end">7</text>
+  <text x="260" y="48" font-size="12.5" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+  <line x1="250" y1="195" x2="250" y2="262" stroke="#243b53" stroke-width="2.5"/>
+  <text x="240" y="252" font-size="12" fill="#2b5d9e" font-weight="bold" text-anchor="end">4</text>
+  <text x="260" y="276" font-size="12.5" fill="#2b5d9e" font-weight="bold">−V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+  <line x1="190" y1="80" x2="190" y2="52" stroke="#243b53" stroke-width="2"/>
+  <text x="182" y="48" font-size="12" fill="#57606a" text-anchor="end">1</text>
+  <line x1="190" y1="220" x2="190" y2="252" stroke="#243b53" stroke-width="2"/>
+  <text x="182" y="266" font-size="12" fill="#57606a" text-anchor="end">5</text>
+  <line x1="360" y1="150" x2="450" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <text x="405" y="140" font-size="12" fill="#2b5d9e" font-weight="bold">6</text>
+  <text x="458" y="155" font-size="14" fill="#c0392b" font-weight="bold">v<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <text x="480" y="70" font-size="13" font-weight="bold" fill="#243b53">引脚功能（DIP-8）</text>
+  <text x="480" y="96" font-size="12.5">1、5　调零端</text>
+  <text x="480" y="121" font-size="12.5">2　反相输入端</text>
+  <text x="480" y="146" font-size="12.5">3　同相输入端</text>
+  <text x="480" y="171" font-size="12.5">4　−V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+  <text x="480" y="196" font-size="12.5">6　输出端</text>
+  <text x="480" y="221" font-size="12.5">7　+V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+  <text x="480" y="246" font-size="12.5">8　空脚</text>
+  <text x="24" y="310" font-size="14" font-weight="bold" fill="#243b53">② 简化符号（分析时用）</text>
+  <polygon points="150,335 150,455 350,395" fill="#fff" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="72" y1="360" x2="150" y2="360" stroke="#243b53" stroke-width="2.5"/>
+  <text x="44" y="353" font-size="13" fill="#c0392b" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">−</tspan></text>
+  <text x="168" y="366" font-size="16" text-anchor="middle">−</text>
+  <line x1="72" y1="430" x2="150" y2="430" stroke="#243b53" stroke-width="2.5"/>
+  <text x="44" y="423" font-size="13" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">+</tspan></text>
+  <text x="168" y="436" font-size="16" text-anchor="middle">+</text>
+  <line x1="350" y1="395" x2="420" y2="395" stroke="#243b53" stroke-width="2.5"/>
+  <text x="430" y="400" font-size="14" fill="#c0392b" font-weight="bold">v<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <text x="250" y="401" font-size="14" fill="#2b5d9e" font-weight="bold" text-anchor="middle">A<tspan baseline-shift="sub" font-size="10">od</tspan></text>
+  <text x="460" y="355" font-size="12.5">同相端：v<tspan baseline-shift="sub" font-size="9">+</tspan>↑ ⇒ v<tspan baseline-shift="sub" font-size="9">o</tspan>↑</text>
+  <text x="460" y="380" font-size="12.5">反相端：v<tspan baseline-shift="sub" font-size="9">−</tspan>↑ ⇒ v<tspan baseline-shift="sub" font-size="9">o</tspan>↓</text>
+  <text x="460" y="405" font-size="12" fill="#57606a">（同相端与输出同相，反相端与输出反相）</text>
+  <text x="460" y="435" font-size="13">v<tspan baseline-shift="sub" font-size="10">o</tspan> = A<tspan baseline-shift="sub" font-size="10">od</tspan>(v<tspan baseline-shift="sub" font-size="10">+</tspan> − v<tspan baseline-shift="sub" font-size="10">−</tspan>)</text>
+  <text x="24" y="492" font-size="12" fill="#57606a">符号上的"+"、"−"只是相位标记，不是电源极性；实际电路仍要接 ±V<tspan baseline-shift="sub" font-size="9">CC</tspan>（7、4 脚）。</text>
+</svg>
+</div>
+<p><b>引脚</b>：μA741 采用 DIP-8 封装，1、5 为调零端，2 为反相输入端，3 为同相输入端，4 为负电源，6 为输出端，7 为正电源，8 为空脚（bb3.2 p.2）。实际使用时必须接上 $\pm V_{CC}$；符号上省去电源是为了图面简洁，不是不需要（bb3.2 p.5）。分析时通常用右边的简化符号：只画两个输入和一个输出。</p>
+<p><b>工作区（bb3.2 p.6、p.9）</b>：线性放大区里，输出与差模输入成正比：$v_o=A_{od}(v_+-v_-)$，同时 $|v_o|\le V_{om}$（饱和值略低于电源 $|V_{CC}|$）；饱和区里输出被电源轨钳住：$v_o=+V_{om}$（$v_+\gt v_-$）或 $v_o=-V_{om}$（$v_+\lt v_-$），这时 $v_o=A_{od}(v_+-v_-)$ 的比例关系不再成立。注意理想模型在饱和区仍写 $i_+=i_-=0$（bb3.2 p.9）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 760 350" width="710" role="img" aria-label="运放开环与闭环电压传输特性">
+  <defs><marker id="c3c-ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#57606a"/></marker></defs>
+  <text x="40" y="26" font-size="14" font-weight="bold" fill="#243b53">① 开环：线性区极窄</text>
+  <text x="420" y="26" font-size="14" font-weight="bold" fill="#243b53">② 接成负反馈：线性区被展宽</text>
+  <!-- 左图 -->
+  <line x1="80" y1="110" x2="350" y2="110" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="80" y1="290" x2="350" y2="290" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <rect x="210" y="110" width="10" height="180" fill="#fdecea"/>
+  <line x1="70" y1="200" x2="360" y2="200" stroke="#243b53" stroke-width="2" marker-end="url(#c3c-ar3)"/>
+  <line x1="215" y1="200" x2="215" y2="70" stroke="#243b53" stroke-width="2" marker-end="url(#c3c-ar3)"/>
+  <polyline points="80,290 210,290 215,200 220,110 340,110" fill="none" stroke="#2b5d9e" stroke-width="2.6"/>
+  <text x="207" y="104" font-size="12" text-anchor="end">+V<tspan baseline-shift="sub" font-size="9">om</tspan></text>
+  <text x="207" y="304" font-size="12" text-anchor="end">−V<tspan baseline-shift="sub" font-size="9">om</tspan></text>
+  <text x="222" y="80" font-size="12.5">v<tspan baseline-shift="sub" font-size="9">o</tspan> (V)</text>
+  <text x="330" y="220" font-size="12.5">v<tspan baseline-shift="sub" font-size="9">d</tspan> (mV)</text>
+  <text x="300" y="100" font-size="12" fill="#57606a">饱和区</text>
+  <text x="90" y="282" font-size="12" fill="#57606a">饱和区</text>
+  <text x="242" y="150" font-size="12.5" fill="#c0392b" font-weight="bold">线性区</text>
+  <text x="242" y="170" font-size="11.5" fill="#c0392b">|v<tspan baseline-shift="sub" font-size="8">d</tspan>| ≤ 0.1mV</text>
+  <text x="245" y="242" font-size="11.5" fill="#57606a">斜率 A<tspan baseline-shift="sub" font-size="8">od</tspan></text>
+  <!-- 右图 -->
+  <line x1="420" y1="110" x2="710" y2="110" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="420" y1="290" x2="710" y2="290" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="410" y1="200" x2="720" y2="200" stroke="#243b53" stroke-width="2" marker-end="url(#c3c-ar3)"/>
+  <line x1="540" y1="200" x2="540" y2="70" stroke="#243b53" stroke-width="2" marker-end="url(#c3c-ar3)"/>
+  <polyline points="410,290 450,290 540,200 630,110 710,110" fill="none" stroke="#2b5d9e" stroke-width="2.6"/>
+  <text x="532" y="104" font-size="12" text-anchor="end">+V<tspan baseline-shift="sub" font-size="9">om</tspan></text>
+  <text x="532" y="304" font-size="12" text-anchor="end">−V<tspan baseline-shift="sub" font-size="9">om</tspan></text>
+  <text x="548" y="80" font-size="12.5">v<tspan baseline-shift="sub" font-size="9">o</tspan> (V)</text>
+  <text x="686" y="220" font-size="12.5">v<tspan baseline-shift="sub" font-size="9">i</tspan> (V)</text>
+  <text x="650" y="100" font-size="12" fill="#57606a">饱和区</text>
+  <text x="430" y="282" font-size="12" fill="#57606a">饱和区</text>
+  <text x="575" y="150" font-size="12.5" fill="#c0392b" font-weight="bold">线性区</text>
+  <text x="595" y="245" font-size="11.5" fill="#57606a">斜率 = 1 + R<tspan baseline-shift="sub" font-size="8">2</tspan>/R<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+  <text x="380" y="332" font-size="12" fill="#57606a" text-anchor="middle">开环线性区 |v<tspan baseline-shift="sub" font-size="9">d</tspan>| ≤ V<tspan baseline-shift="sub" font-size="9">om</tspan>/A<tspan baseline-shift="sub" font-size="9">od</tspan>（微伏~毫伏级）；闭环线性区由反馈网络和 V<tspan baseline-shift="sub" font-size="9">om</tspan> 决定（图示 A<tspan baseline-shift="sub" font-size="9">f</tspan>=2，±5V）</text>
+</svg>
+</div>
+<p>左图把开环特性画成 $v_o$–$v_d$：斜率是 $A_{od}$（$10^5$ 量级），线性段窄得只有 $0.1\text{mV}$ 量级；右图把运放接成负反馈后，横轴换成输入 $v_i$，线性区被展宽到伏级。注意两张图的横轴不同：左边是差值 $v_d=v_+-v_-$，右边是输入信号 $v_i$。为什么负反馈能展宽线性区？因为反馈网络把 $v_o$ 的一部分送回反相端，输出只要稍一偏离，$v_d$ 就反向变化把它拉回；工作点被锁在 $v_d\approx0$ 的线性段内，输出由反馈比例决定，而不是由开环增益的有限真实值决定。</p>
+<div class="formula-key"><span class="fname">开环电压传输特性（bb3.2 p.6、p.9）</span>线性区：$v_o=A_{od}(v_+-v_-)$，且 $|v_o|\le V_{om}$；由此 $|v_+-v_-|=\dfrac{|v_o|}{A_{od}}\le\dfrac{V_{om}}{A_{od}}$。取 $A_{od}=10^5$、$V_{om}=10\text{V}$，则 $|v_d|\le0.1\text{mV}$。<br>饱和区：$v_o=+V_{om}$（$v_+\gt v_-$）；$v_o=-V_{om}$（$v_+\lt v_-$）。$V_{om}$ 略低于电源电压，理想化时常用 $\pm V_{CC}$ 表示输出极限。</div>
+<p class="note"><span class="tag">一个容易忽略的事实</span>实际运放的输入失调电压 $V_{OS}$ 就有 $1\text{mV}$ 量级，比开环线性区（$0.1\text{mV}$ 量级）还宽。开环运放即使输入为零，也可能因为 $V_{OS}$ 被推到饱和区；要它稳定工作在线性区，必须加负反馈（或外接调零）。<b>线性放大靠的是闭环，不是开环。</b></p>
+</div>
+<div class="sub">
+<h4><span class="no">(3)</span>主要参数：理想化拿掉了什么、留下了哪些误差</h4>
+<p>把实际运放和理想运放拉开距离的，主要是下面这些参数；它们每一个都对应理想模型里被推到极限的一项。做题时，题目给哪几个，就用哪几个。</p>
+<div class="formula-key"><span class="fname">运放主要参数（bb3.2 p.8；典型值取 μA741 量级）</span>
+$A_{od}$：开环差模电压增益，$v_o=A_{od}(v_+-v_-)$ 在线性区的斜率，典型 $10^5$（约 100 dB）；课件记作 $A$。<br>
+$R_{id}$：差模输入电阻，两输入端之间的电阻，典型 $1\text{M}\Omega$（课件记 $R_i$）；$R_o$：输出电阻，典型 $10\Omega$。<br>
+共模与差模：$v_d=v_+-v_-$，$v_{ic}=\dfrac{v_++v_-}{2}$；实际线性输出 $v_o=A_{od}v_d+A_{oc}v_{ic}$（忽略失调）。共模抑制比 $K_{CMR}=\left|\dfrac{A_{od}}{A_{oc}}\right|$，典型 90 dB；$A_{oc}$ 是共模增益。<br>
+开环带宽 $f_H$（补充）：$|A_{od}|$ 降到低频值的 $1/\sqrt{2}$ 时的频率；单位增益频率（特征频率）$f_T$：$|A_{od}(f_T)|=1$ 的频率，典型 1 MHz。单极点模型下 $f_T\approx A_{od0}f_H$；$A_{od0}=10^5$、$f_T=1\text{MHz}$ 时 $f_H\approx10\text{Hz}$。<br>
+$V_{OS}$：输入失调电压，使 $v_o=0$ 所需的差模输入电压，典型 1 mV（等效为输入端串了一个小直流电压源）。<br>
+$I_{OS}=|I_+-I_-|$：输入失调电流，典型 100 nA；$I_+$、$I_-$ 是流入两个输入端的直流偏置电流，$I_B=\dfrac{I_++I_-}{2}$ 是输入偏置电流。<br>
+$V_{ICM}$（补充）：共模输入电压范围，两输入端同时加同一电压时仍能正常差动放大的范围；超出后输入级不能正常工作、CMRR 变差（μA741 在 $\pm15\text{V}$ 供电时约 $\pm13\text{V}$）。<br>
+$V_{om}$（补充）：最大输出电压（饱和值），略低于 $V_{CC}$；$|v_o|\le V_{om}$ 是线性区判据。
+</div>
+<p>这些量可以分三组读：① $A_{od}$、$R_{id}$、$R_o$、$K_{CMR}$ 和带宽构成小信号线性模型的骨架，理想化时分别取 $\infty$、$\infty$、$0$、$\infty$、$\infty$；② $V_{OS}$、$I_{OS}$、$I_B$ 是直流误差，理想化时取 $0$；③ $V_{ICM}$ 与 $V_{om}$ 是"边界"——前者限制输入端能共同抬到多高，后者限制输出能摆到多远。$V_{ICM}$ 和 $K_{CMR}$ 都与共模有关，但不是一回事：$K_{CMR}$ 说"共模被压低了多少倍"，$V_{ICM}$ 说"允许多大的共模电压进来"。</p>
+<p>内部用恒流源和差分管子，就是为了同时把这几项做好：恒流源稳住直流工作点、提供高阻有源负载，把 $A_{od}$ 做大；差动输入级把共模和零漂抵消，把 $K_{CMR}$、$R_{id}$ 做大；而 $V_{OS}$、$I_{OS}$ 正比于输入管的失配，集成工艺可以把失配做小。实际型号换一个，数字会变，但量级关系基本不变。</p>
+</div>
+<div class="sub">
+<h4><span class="no">(4)</span>理想运放：把参数逐个推到极限</h4>
+<p>理想运放不是另一种器件，而是把上表的量级推到极限后的分析模型（bb3.2 p.9）：$A_{od}\to\infty$、$R_{id}\to\infty$、$R_o\to0$、$K_{CMR}\to\infty$、带宽 $\to\infty$、$V_{OS}\to0$、$I_{OS}\to0$（也把 $I_B\to0$）。</p>
+<p>从两端口模型看：$R_{id}\to\infty$ 使输入端口开路 → $i_+=i_-=0$；$R_o\to0$ 使输出端口成为理想电压源 → 带负载不降压；$A_{od}\to\infty$ 使线性区里的 $v_d\to0$；$K_{CMR}\to\infty$ 使共模项 $A_{oc}\to0$；带宽 $\to\infty$ 使增益不随频率变化；$V_{OS}=I_{OS}=0$ 去掉直流误差。</p>
+<div class="figwrap">
+<svg viewBox="0 0 760 465" width="710" role="img" aria-label="实际运放两端口模型到理想运放模型的取极限">
+  <defs><marker id="c3c-ar4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <text x="24" y="24" font-size="14" font-weight="bold" fill="#243b53">① 实际运放（线性区、低频）：两端口模型</text>
+  <text x="38" y="70" font-size="12.5" fill="#c0392b" font-weight="bold">i<tspan baseline-shift="sub" font-size="9">+</tspan></text>
+  <line x1="30" y1="80" x2="74" y2="80" stroke="#c0392b" stroke-width="2" marker-end="url(#c3c-ar4)"/>
+  <text x="92" y="70" font-size="12.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">+</tspan></text>
+  <line x1="80" y1="80" x2="120" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="120" y1="80" x2="120" y2="100" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="112" y="100" width="16" height="36" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="120" y1="136" x2="120" y2="155" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="80" y1="155" x2="120" y2="155" stroke="#243b53" stroke-width="2.5"/>
+  <text x="130" y="124" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">id</tspan></text>
+  <text x="38" y="145" font-size="12.5" fill="#c0392b" font-weight="bold">i<tspan baseline-shift="sub" font-size="9">−</tspan></text>
+  <line x1="30" y1="155" x2="74" y2="155" stroke="#c0392b" stroke-width="2" marker-end="url(#c3c-ar4)"/>
+  <text x="92" y="175" font-size="12.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">−</tspan></text>
+  <line x1="200" y1="84" x2="200" y2="151" stroke="#8b949e" stroke-width="1.4"/>
+  <polygon points="196,88 204,88 200,80" fill="#8b949e"/>
+  <polygon points="196,151 204,151 200,159" fill="#8b949e"/>
+  <text x="208" y="95" font-size="12" fill="#57606a">+</text>
+  <text x="208" y="151" font-size="12" fill="#57606a">−</text>
+  <text x="210" y="123" font-size="12" fill="#57606a">v<tspan baseline-shift="sub" font-size="9">d</tspan></text>
+  <line x1="330" y1="80" x2="330" y2="95" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="330" cy="117" r="22" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="330" y1="139" x2="330" y2="155" stroke="#243b53" stroke-width="2.5"/>
+  <text x="322" y="114" font-size="13" fill="#c0392b">+</text>
+  <text x="322" y="138" font-size="13" fill="#c0392b">−</text>
+  <text x="298" y="121" font-size="12.5" fill="#c0392b" font-weight="bold" text-anchor="end">A<tspan baseline-shift="sub" font-size="9">od</tspan>·v<tspan baseline-shift="sub" font-size="9">d</tspan></text>
+  <circle cx="330" cy="80" r="3" fill="#243b53"/>
+  <circle cx="330" cy="155" r="3" fill="#243b53"/>
+  <line x1="330" y1="155" x2="330" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="316" y1="174" x2="344" y2="174" stroke="#243b53" stroke-width="2"/>
+  <line x1="321" y1="179" x2="339" y2="179" stroke="#243b53" stroke-width="2"/>
+  <line x1="326" y1="184" x2="334" y2="184" stroke="#243b53" stroke-width="2"/>
+  <line x1="330" y1="80" x2="400" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="400" y="72" width="46" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="423" y="64" font-size="12.5" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+  <line x1="446" y1="80" x2="500" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="330" y1="155" x2="500" y2="155" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="500" cy="80" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <circle cx="500" cy="155" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="510" y="95" font-size="12">+</text>
+  <text x="510" y="150" font-size="12">−</text>
+  <text x="522" y="123" font-size="13.5" fill="#c0392b" font-weight="bold">v<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <line x1="512" y1="80" x2="552" y2="80" stroke="#c0392b" stroke-width="2" marker-end="url(#c3c-ar4)"/>
+  <text x="530" y="70" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+  <text x="562" y="120" font-size="12.5" fill="#57606a">v<tspan baseline-shift="sub" font-size="9">o</tspan> = A<tspan baseline-shift="sub" font-size="9">od</tspan>v<tspan baseline-shift="sub" font-size="9">d</tspan> − i<tspan baseline-shift="sub" font-size="9">o</tspan>R<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+  <text x="24" y="208" font-size="12" fill="#57606a">输入端口：R<tspan baseline-shift="sub" font-size="9">id</tspan>；输出端口：受控源 A<tspan baseline-shift="sub" font-size="9">od</tspan>·v<tspan baseline-shift="sub" font-size="9">d</tspan> 与 R<tspan baseline-shift="sub" font-size="9">o</tspan> 串联；i<tspan baseline-shift="sub" font-size="9">+</tspan>、i<tspan baseline-shift="sub" font-size="9">−</tspan> 按流入运放为正，i<tspan baseline-shift="sub" font-size="9">o</tspan> 按流出为正。</text>
+  <text x="380" y="236" font-size="12.5" fill="#c0392b" font-weight="bold" text-anchor="middle">取极限：A<tspan baseline-shift="sub" font-size="9">od</tspan>→∞、R<tspan baseline-shift="sub" font-size="9">id</tspan>→∞、R<tspan baseline-shift="sub" font-size="9">o</tspan>→0（其余参数同做理想化）</text>
+  <text x="24" y="266" font-size="14" font-weight="bold" fill="#243b53">② 理想运放：输入不取电流、两输入等电位、输出无内阻</text>
+  <text x="38" y="300" font-size="12.5" fill="#c0392b" font-weight="bold">i<tspan baseline-shift="sub" font-size="9">+</tspan> = 0</text>
+  <line x1="30" y1="310" x2="74" y2="310" stroke="#c0392b" stroke-width="2" marker-end="url(#c3c-ar4)"/>
+  <text x="92" y="300" font-size="12.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">+</tspan></text>
+  <line x1="80" y1="310" x2="120" y2="310" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="120" cy="310" r="3" fill="#243b53"/>
+  <text x="38" y="375" font-size="12.5" fill="#c0392b" font-weight="bold">i<tspan baseline-shift="sub" font-size="9">−</tspan> = 0</text>
+  <line x1="30" y1="385" x2="74" y2="385" stroke="#c0392b" stroke-width="2" marker-end="url(#c3c-ar4)"/>
+  <text x="92" y="405" font-size="12.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">−</tspan></text>
+  <line x1="80" y1="385" x2="120" y2="385" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="120" cy="385" r="3" fill="#243b53"/>
+  <line x1="200" y1="314" x2="200" y2="381" stroke="#8b949e" stroke-width="1.4"/>
+  <polygon points="196,318 204,318 200,310" fill="#8b949e"/>
+  <polygon points="196,381 204,381 200,389" fill="#8b949e"/>
+  <text x="208" y="330" font-size="12" fill="#57606a">+</text>
+  <text x="208" y="381" font-size="12" fill="#57606a">−</text>
+  <text x="210" y="352" font-size="12" fill="#57606a">v<tspan baseline-shift="sub" font-size="9">d</tspan> = 0</text>
+  <text x="245" y="372" font-size="12" fill="#c0392b" font-weight="bold">虚短</text>
+  <line x1="330" y1="310" x2="330" y2="325" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="330" cy="347" r="22" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="330" y1="369" x2="330" y2="385" stroke="#243b53" stroke-width="2.5"/>
+  <text x="322" y="344" font-size="13" fill="#c0392b">+</text>
+  <text x="322" y="368" font-size="13" fill="#c0392b">−</text>
+  <text x="298" y="352" font-size="12.5" fill="#c0392b" font-weight="bold" text-anchor="end">v<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+  <circle cx="330" cy="310" r="3" fill="#243b53"/>
+  <circle cx="330" cy="385" r="3" fill="#243b53"/>
+  <line x1="330" y1="385" x2="330" y2="400" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="316" y1="404" x2="344" y2="404" stroke="#243b53" stroke-width="2"/>
+  <line x1="321" y1="409" x2="339" y2="409" stroke="#243b53" stroke-width="2"/>
+  <line x1="326" y1="414" x2="334" y2="414" stroke="#243b53" stroke-width="2"/>
+  <line x1="330" y1="310" x2="450" y2="310" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="330" y1="385" x2="450" y2="385" stroke="#243b53" stroke-width="2.5"/>
+  <text x="390" y="300" font-size="12" fill="#57606a">R<tspan baseline-shift="sub" font-size="9">o</tspan> = 0</text>
+  <circle cx="450" cy="310" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <circle cx="450" cy="385" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="460" y="320" font-size="12">+</text>
+  <text x="460" y="380" font-size="12">−</text>
+  <text x="472" y="352" font-size="13.5" fill="#c0392b" font-weight="bold">v<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <text x="24" y="438" font-size="12" fill="#57606a">理想端口：i<tspan baseline-shift="sub" font-size="9">+</tspan> = i<tspan baseline-shift="sub" font-size="9">−</tspan> = 0、v<tspan baseline-shift="sub" font-size="9">d</tspan> = 0；输出 R<tspan baseline-shift="sub" font-size="9">o</tspan> = 0，v<tspan baseline-shift="sub" font-size="9">o</tspan> 由外部反馈决定（仅负反馈 + 线性区时成立）。</text>
+</svg>
+</div>
+<p>上图把实际模型和理想模型并排：上排的输入端口有 $R_{id}$，输出端口有受控源 $A_{od}v_d$ 串 $R_o$；下排取极限后，输入端开路（$i_+=i_-=0$）、差模电压 $v_d=0$、输出电阻 $R_o=0$。注意下排的 $v_o$ 是"由外部反馈决定的有限值"，不是"无穷大"——理想化只把增益、输入电阻、输出电阻推到极限，没有把电源限制扔掉。</p>
+<p>所以，理想运放的分析模型可以写成三句话：① 输入端不取电流；② 两输入端等电位（在线性区、有负反馈时）；③ 输出是内阻为零、但受 $\pm V_{om}$ 限制的电压源。做题时把前两句当约束，第三句用来检验结果。</p>
+<div class="formula-key"><span class="fname">理想运放（bb3.2 p.9；条件与推论）</span>
+$A_{od}\to\infty,\quad R_{id}\to\infty,\quad R_o\to0,\quad K_{CMR}\to\infty,\quad f_T\to\infty\ (\text{带宽}\to\infty),\quad V_{OS}\to0,\quad I_{OS}\to0$（并常把 $I_B\to0$）<br>
+线性区（负反馈）：$v_+=v_-$（虚短），$i_+=i_-=0$（虚断）。<br>
+饱和区：$v_o=+V_{om}$（$v_+\gt v_-$）或 $v_o=-V_{om}$（$v_+\lt v_-$）；此时 $v_+\ne v_-$，不能再用虚短，但 $i_+=i_-=0$ 仍成立。<br>
+输出端口：$R_o=0$，$|v_o|\le V_{om}$；理想化不取消电源限幅。</div>
+<p class="note"><span class="tag">别把理想化用过头</span>理想运放只把"小信号参数"推到极限，没有把电源限制扔掉：$|v_o|\le V_{om}$ 必须始终成立。而且 $v_+\approx v_-$ 的成立还需要负反馈把工作点留在未饱和的线性区；下一节会推这件事，第 (6) 节会提醒什么时候不能用。</p>
+</div>
+<div class="sub">
+<h4><span class="no">(5)</span>虚短、虚断的来历：有限输出 + 两个取极限</h4>
+<p>下面用同相比例接法（下图）把两条约束推出来。运放的两个输入端相当于一个差值检测器：$v_d=v_+-v_-$，输出 $v_o=A_{od}v_d$。反馈网络 $R_2$、$R_1$ 把输出分压送回反相端，$v_+=v_i$。先假设运放工作在线性区、输出没有撞到 $\pm V_{om}$；这个假设最后要用 $|v_o|\le V_{om}$ 检验。</p>
+<div class="figwrap">
+<svg viewBox="0 0 720 435" width="680" role="img" aria-label="同相比例负反馈电路：虚短与虚断的由来">
+  <defs><marker id="c3c-ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <text x="24" y="26" font-size="14" font-weight="bold" fill="#243b53">同相比例接法（负反馈）——虚短、虚断的由来</text>
+  <circle cx="80" cy="180" r="22" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="80" y="186" font-size="15" text-anchor="middle">~</text>
+  <line x1="80" y1="158" x2="80" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="80" y1="202" x2="80" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="70" y1="244" x2="90" y2="244" stroke="#243b53" stroke-width="2"/>
+  <line x1="74" y1="249" x2="86" y2="249" stroke="#243b53" stroke-width="2"/>
+  <line x1="78" y1="254" x2="82" y2="254" stroke="#243b53" stroke-width="2"/>
+  <line x1="80" y1="130" x2="300" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <text x="100" y="120" font-size="13" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+  <text x="220" y="120" font-size="13" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">+</tspan></text>
+  <line x1="250" y1="130" x2="292" y2="130" stroke="#c0392b" stroke-width="2" marker-end="url(#c3c-ar5)"/>
+  <text x="246" y="118" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">+</tspan>≈0</text>
+  <polygon points="300,90 300,250 500,170" fill="#fff" stroke="#243b53" stroke-width="2.5"/>
+  <text x="318" y="136" font-size="16">+</text>
+  <text x="318" y="216" font-size="16">−</text>
+  <text x="390" y="185" font-size="13.5" fill="#2b5d9e" font-weight="bold" text-anchor="middle">A<tspan baseline-shift="sub" font-size="9">od</tspan></text>
+  <line x1="180" y1="210" x2="300" y2="210" stroke="#243b53" stroke-width="2.5"/>
+  <text x="220" y="230" font-size="13" fill="#c0392b" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">−</tspan></text>
+  <line x1="250" y1="210" x2="292" y2="210" stroke="#c0392b" stroke-width="2" marker-end="url(#c3c-ar5)"/>
+  <text x="246" y="198" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">−</tspan>≈0</text>
+  <text x="195" y="176" font-size="12.5" fill="#57606a">v<tspan baseline-shift="sub" font-size="9">d</tspan> = v<tspan baseline-shift="sub" font-size="9">+</tspan> − v<tspan baseline-shift="sub" font-size="9">−</tspan></text>
+  <circle cx="180" cy="210" r="3" fill="#243b53"/>
+  <line x1="180" y1="210" x2="180" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="180" cy="300" r="3" fill="#243b53"/>
+  <line x1="180" y1="300" x2="380" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="380" y="292" width="44" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="424" y1="300" x2="580" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="580" y1="300" x2="580" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="580" cy="170" r="3" fill="#243b53"/>
+  <text x="402" y="282" font-size="12.5" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="520" y1="300" x2="480" y2="300" stroke="#c0392b" stroke-width="2" marker-end="url(#c3c-ar5)"/>
+  <text x="500" y="288" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">F</tspan></text>
+  <line x1="180" y1="300" x2="180" y2="326" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="172" y="326" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="180" y1="366" x2="180" y2="390" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="170" y1="394" x2="190" y2="394" stroke="#243b53" stroke-width="2"/>
+  <line x1="174" y1="399" x2="186" y2="399" stroke="#243b53" stroke-width="2"/>
+  <line x1="178" y1="404" x2="182" y2="404" stroke="#243b53" stroke-width="2"/>
+  <text x="200" y="350" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <line x1="180" y1="306" x2="180" y2="322" stroke="#c0392b" stroke-width="2" marker-end="url(#c3c-ar5)"/>
+  <text x="196" y="318" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">F</tspan></text>
+  <line x1="500" y1="170" x2="635" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="635" cy="170" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="644" y="175" font-size="14" fill="#c0392b" font-weight="bold">v<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <text x="24" y="422" font-size="11.5" fill="#57606a">负反馈：v<tspan baseline-shift="sub" font-size="9">o</tspan>↑ ⇒ v<tspan baseline-shift="sub" font-size="9">−</tspan>↑ ⇒ v<tspan baseline-shift="sub" font-size="9">d</tspan>↓；i<tspan baseline-shift="sub" font-size="9">+</tspan>≈i<tspan baseline-shift="sub" font-size="9">−</tspan>≈0，故 R<tspan baseline-shift="sub" font-size="9">2</tspan>、R<tspan baseline-shift="sub" font-size="9">1</tspan> 中电流相等（i<tspan baseline-shift="sub" font-size="9">F</tspan>）</text>
+</svg>
+</div>
+<p><b>虚短的来历</b>：由 $v_o=A_{od}v_d$ 得 $v_d=\dfrac{v_o}{A_{od}}$。反馈把 $v_o$ 限制在有限范围 $|v_o|\le V_{om}$，所以 $|v_d|\le\dfrac{V_{om}}{A_{od}}$。$A_{od}\to\infty$ 时 $v_d\to0$，即 $v_+\approx v_-$。这就是<b>虚短</b>。它说的是"两输入端的电位差趋于零"，不是"用导线把两个端子短接"：两个端子仍可一起处在任意共模电位上，理想运放也不从它们取电流。</p>
+<p><b>虚断的来历</b>：两输入端之间是 $R_{id}$，$v_d$ 在它上面产生电流 $|i_+|=\dfrac{|v_d|}{R_{id}}$。$v_d$ 是有限值而 $R_{id}\to\infty$，故 $i_+\to0$；同理 $i_-\to0$。这就是<b>虚断</b>。注意"虚断"是输入端子几乎不取电流，不是说输入端可以不接外电路。</p>
+<p><b>取极限的顺序</b>：先由外部电路和负反馈保证 $v_o$ 有限（未饱和），再令 $A_{od}\to\infty$。顺序不能反过来理解成"输出可以无穷大"：理想化只把 $v_d$ 压到零，没有取消电源对 $v_o$ 的限制。</p>
+<p><b>为什么必须是负反馈</b>：开环时没有机制把 $v_d$ 压到零。$A_{od}=10^5$、$V_{om}=10\text{V}$ 时，线性区只有 $|v_d|\le0.1\text{mV}$；输入只要偏 $0.1\text{mV}$，输出就撞到电源轨。撞轨后 $v_o=\pm V_{om}$，$v_o=A_{od}v_d$ 不再成立，不能再说 $v_+\approx v_-$。比较器正是故意工作在开环/正反馈、输出只有高低两态，用 $v_d$ 的符号决定输出高低，它不需要虚短。负反馈电路如果解出 $|v_o|\gt V_{om}$，同样要回到饱和模型重算。</p>
+<p>负反馈不是"把 $A_{od}$ 变小"，而是"用外部网络决定 $v_o$，运放只负责把 $v_d$ 校到极小"。</p>
+<div class="formula-key"><span class="fname">虚短、虚断的推导（线性区；先设 $|v_o|\le V_{om}$）</span>
+$v_o=A_{od}v_d\ \Rightarrow\ v_d=\dfrac{v_o}{A_{od}}$；$|v_d|\le\dfrac{V_{om}}{A_{od}}\xrightarrow{A_{od}\to\infty}0\ \Rightarrow\ v_+\approx v_-$。<br>
+$|i_+|=\dfrac{|v_d|}{R_{id}}\xrightarrow{R_{id}\to\infty}0$，同理 $|i_-|\to0$。<br>
+结论：$v_+\approx v_-$ 与 $i_+\approx i_-\approx0$ 分别由 $A_{od}\to\infty$、$R_{id}\to\infty$ 得到；前者还需要负反馈把工作点留在未饱和的线性区。</div>
+<div class="formula-key"><span class="fname">代进同相比例电路验算（上面的同相比例图）</span>
+$v_-=\dfrac{R_1}{R_1+R_2}v_o$（$i_-=0$，分压不被加载），$v_+=v_i$，故 $v_d=v_i-\dfrac{R_1}{R_1+R_2}v_o$。<br>
+$v_o=A_{od}v_d\ \Rightarrow\ A_f=\dfrac{v_o}{v_i}=\dfrac{A_{od}}{1+A_{od}\frac{R_1}{R_1+R_2}}=\dfrac{1+R_2/R_1}{1+\frac{1+R_2/R_1}{A_{od}}}\xrightarrow{A_{od}\to\infty}1+\dfrac{R_2}{R_1}$。<br>
+相对误差量级 $\approx\dfrac{1}{A_{od}F}$，$F=\dfrac{R_1}{R_1+R_2}$；增益 2、$A_{od}=10^5$ 时约 $2\times10^{-5}$（0.002%）。当 $v_o=2\text{V}$ 时，$v_d=v_o/A_{od}=20\mu\text{V}$——两端电位差只有 $20\mu\text{V}$，而它们的共同电位可以是 $1\text{V}$ 量级。</div>
+<div class="warn"><span class="tag">虚短的大前提</span>必须同时满足：<b>负反馈</b> + <b>输出未饱和（线性区）</b>。开环、比较器、正反馈：输出被钳在 $\pm V_{om}$，$v_d$ 不由 $0$ 约束，别用 $v_+=v_-$；负反馈但解出 $|v_o|\gt V_{om}$：同样回到饱和模型，$v_o=\pm V_{om}$。虚断（$i_+\approx i_-\approx0$）由 $R_{id}\to\infty$ 决定，在饱和区仍近似成立；但它单独不能给出线性输出关系。</div>
+<div class="note"><span class="tag">虚短≠虚地</span>虚短只说明两输入端电位相等；这个共同电位不一定是 $0$。反相比例电路中同相端经 $R_p$ 接地，且 $i_+=0$，才有 $v_+=0$、进而 $v_-\approx0$，这叫<b>虚地</b>；同相比例电路中 $v_+=v_i$，两输入端都跟着输入动，<b>不是虚地</b>。</div>
+</div>
+<div class="sub">
+<h4><span class="no">(6)</span>怎么用：判反馈 → 套约束 → 列节点方程 → 查饱和</h4>
+<p><b>第 1 步，判反馈。</b>先找反馈路径：输出经电阻（或网络）回到反相端是负反馈，回到同相端是正反馈，没有反馈路径是开环。只有负反馈才可能用虚短；开环、正反馈或比较器直接按饱和模型处理：$v_o=\pm V_{om}$，由 $v_d$ 的符号决定高/低。</p>
+<p><b>第 2 步，套约束。</b>确认是负反馈后，先假设线性：$v_+=v_-$ 与 $i_+=i_-=0$。注意虚短只给"两端相等"，不给"等于 $0$"；两个输入端共同的电位由外电路（尤其同相端接什么）决定。</p>
+<p><b>第 3 步，列节点方程。</b>在反相端（或同相端）写 KCL。由于 $i_-=0$，流入反相端的所有支路电流之和为零；只有一个输入电阻和一个反馈电阻时，就是"输入电阻的电流 = 反馈电阻的电流"。多路输入时每条输入支路分别算，KCL 仍然成立。</p>
+<p><b>第 4 步，查饱和。</b>解出 $v_o$ 后检查 $|v_o|\le V_{om}$。超出说明运放已经饱和，线性假设失败，$v_o$ 被钳到 $\pm V_{om}$，$v_+\ne v_-$；要回到饱和模型重算。这一步最容易被省，但它是判断"该不该用虚短"的闭环。</p>
+<p>以反相比例放大器为例（下图，与下面的例题同一拓扑）：输入 $v_i$ 经 $R_1$ 到反相端，$R_2$ 从输出引回反相端，同相端经 $R_p$ 接地。</p>
+<div class="figwrap">
+<svg viewBox="0 0 700 390" width="670" role="img" aria-label="反相比例放大器：虚地与电流关系">
+  <defs><marker id="c3c-ar6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <text x="24" y="26" font-size="14" font-weight="bold" fill="#243b53">反相比例放大：虚短 → 虚地，虚断 → 电流相等</text>
+  <circle cx="80" cy="180" r="22" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="80" y="186" font-size="15" text-anchor="middle">~</text>
+  <line x1="80" y1="158" x2="80" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="80" y1="202" x2="80" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="70" y1="244" x2="90" y2="244" stroke="#243b53" stroke-width="2"/>
+  <line x1="74" y1="249" x2="86" y2="249" stroke="#243b53" stroke-width="2"/>
+  <line x1="78" y1="254" x2="82" y2="254" stroke="#243b53" stroke-width="2"/>
+  <line x1="80" y1="130" x2="140" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <text x="92" y="120" font-size="13" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+  <rect x="140" y="122" width="44" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="162" y="114" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <line x1="184" y1="130" x2="320" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="230" cy="130" r="3" fill="#243b53"/>
+  <line x1="195" y1="130" x2="222" y2="130" stroke="#c0392b" stroke-width="2" marker-end="url(#c3c-ar6)"/>
+  <text x="198" y="118" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <text x="250" y="118" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">−</tspan> = 0</text>
+  <text x="192" y="154" font-size="12.5" fill="#c0392b" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">−</tspan> = 0（虚地）</text>
+  <polygon points="320,90 320,250 520,170" fill="#fff" stroke="#243b53" stroke-width="2.5"/>
+  <text x="338" y="136" font-size="16">−</text>
+  <text x="338" y="216" font-size="16">+</text>
+  <line x1="230" y1="130" x2="230" y2="60" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="230" y1="60" x2="360" y2="60" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="360" y="52" width="44" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="404" y1="60" x2="580" y2="60" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="580" y1="60" x2="580" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="580" cy="170" r="3" fill="#243b53"/>
+  <text x="382" y="44" font-size="12.5" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="470" y1="60" x2="510" y2="60" stroke="#c0392b" stroke-width="2" marker-end="url(#c3c-ar6)"/>
+  <text x="480" y="50" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="220" y1="210" x2="320" y2="210" stroke="#243b53" stroke-width="2.5"/>
+  <text x="240" y="200" font-size="12.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">+</tspan> = 0</text>
+  <text x="250" y="232" font-size="12" fill="#2b5d9e">i<tspan baseline-shift="sub" font-size="9">+</tspan> = 0</text>
+  <circle cx="220" cy="210" r="3" fill="#243b53"/>
+  <line x1="220" y1="210" x2="220" y2="250" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="212" y="250" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="220" y1="290" x2="220" y2="326" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="210" y1="330" x2="230" y2="330" stroke="#243b53" stroke-width="2"/>
+  <line x1="214" y1="335" x2="226" y2="335" stroke="#243b53" stroke-width="2"/>
+  <line x1="218" y1="340" x2="222" y2="340" stroke="#243b53" stroke-width="2"/>
+  <text x="236" y="276" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <line x1="520" y1="170" x2="635" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="635" cy="170" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="644" y="175" font-size="14" fill="#c0392b" font-weight="bold">v<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <text x="24" y="358" font-size="11.5" fill="#57606a">i<tspan baseline-shift="sub" font-size="9">+</tspan> = 0 ⇒ v<tspan baseline-shift="sub" font-size="9">+</tspan> = 0；虚短 ⇒ v<tspan baseline-shift="sub" font-size="9">−</tspan> = 0（虚地）；i<tspan baseline-shift="sub" font-size="9">−</tspan> = 0 ⇒ i<tspan baseline-shift="sub" font-size="9">1</tspan> = i<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <text x="24" y="376" font-size="11.5" fill="#57606a">⇒ v<tspan baseline-shift="sub" font-size="9">o</tspan> = −(R<tspan baseline-shift="sub" font-size="9">2</tspan>/R<tspan baseline-shift="sub" font-size="9">1</tspan>)v<tspan baseline-shift="sub" font-size="9">i</tspan>（R<tspan baseline-shift="sub" font-size="9">p</tspan> 不影响信号增益）</text>
+</svg>
+</div>
+<p>同相端经 $R_p$ 接地，且 $i_+=0$，所以 $v_+=0$（$R_p$ 上没有压降）；虚短给出 $v_-=v_+=0$，这就是<b>虚地</b>。在反相节点写 KCL：$i_-=0$，故 $i_1=i_2$，其中 $i_1=\dfrac{v_i-v_-}{R_1}=\dfrac{v_i}{R_1}$，$i_2=\dfrac{v_--v_o}{R_2}=-\dfrac{v_o}{R_2}$。解得 $v_o=-\dfrac{R_2}{R_1}v_i$。</p>
+<p>虚地使反相端像接地一样，所以从信号源看进去的输入电阻近似为 $R_1$；理想运放的输出电阻为 $0$。注意 $R_p$ 不进入信号增益：它上面没有电流（$i_+=0$），只影响实际运放输入偏置电流造成的直流误差——下一道例题就是算它。</p>
+<div class="formula-key"><span class="fname">最简三种接法（理想、负反馈、未饱和）</span>
+反相比例：$v_o=-\dfrac{R_2}{R_1}v_i$，$R_{in}\approx R_1$；同相比例：$v_o=\left(1+\dfrac{R_2}{R_1}\right)v_i$，$R_{in}\to\infty$；电压跟随器：$v_o=v_i$，$R_{in}\to\infty$，$R_o\to0$。<br>
+共同条件：$v_+=v_-$、$i_+=i_-=0$；输出仍要满足 $|v_o|\le V_{om}$。反相端的"虚地"只发生在同相端经电阻/直接接地时，不是所有电路都有的。</div>
+</div>
+<div class="sub">
+<h4><span class="no">(7)</span>例题：偏置电流的补偿与理想参数的极限</h4>
+<p>两道题分别对应两个使用场景：第一道问实际运放的输入偏置电流不为零时，反相比例电路为什么要在同相端补一个 $R_p$、补多大；第二道问理想运放的 $I_{OS}$ 和 $R_i$ 取什么极限值。</p>
+<div class="ex" id="ex-P2-一-5"><div class="ex-hd"><b>例（2016–17 秋 A 卷 · 填空）</b></div><div class="ex-bd"><div class="stem"><p>图 1-2 所示的基本反相放大电路中，电阻 $R_p$ 取值一般等于 ________ 或 ________，目的是为了 ________。</p>
+<figure class="fig"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>$R_p=R_1//R_2=5\text{k}//20\text{k}=4\text{k}\Omega$；消除运放输入偏置电流在输出端产生的误差</div></details></div></div>
+<div class="figwrap">
+<svg viewBox="0 0 700 382" width="670" role="img" aria-label="例题P2-一-5电路重绘">
+  <circle cx="80" cy="195" r="22" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="80" y="201" font-size="15" text-anchor="middle">~</text>
+  <line x1="80" y1="173" x2="80" y2="145" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="80" y1="217" x2="80" y2="255" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="70" y1="259" x2="90" y2="259" stroke="#243b53" stroke-width="2"/>
+  <line x1="74" y1="264" x2="86" y2="264" stroke="#243b53" stroke-width="2"/>
+  <line x1="78" y1="269" x2="82" y2="269" stroke="#243b53" stroke-width="2"/>
+  <line x1="80" y1="145" x2="140" y2="145" stroke="#243b53" stroke-width="2.5"/>
+  <text x="90" y="135" font-size="13.5" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+  <rect x="140" y="137" width="44" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="162" y="126" font-size="12.5" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">1</tspan> = 5kΩ</text>
+  <line x1="184" y1="145" x2="330" y2="145" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="230" cy="145" r="3" fill="#243b53"/>
+  <polygon points="330,100 330,270 540,185" fill="#fff" stroke="#243b53" stroke-width="2.5"/>
+  <text x="348" y="151" font-size="16">−</text>
+  <text x="348" y="231" font-size="16">+</text>
+  <line x1="230" y1="145" x2="230" y2="65" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="230" y1="65" x2="380" y2="65" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="380" y="57" width="44" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="424" y1="65" x2="600" y2="65" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="600" y1="65" x2="600" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <text x="402" y="50" font-size="12.5" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">2</tspan> = 20kΩ</text>
+  <line x1="330" y1="225" x2="270" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="270" y1="225" x2="270" y2="255" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="262" y="255" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="270" y1="295" x2="270" y2="340" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="260" y1="344" x2="280" y2="344" stroke="#243b53" stroke-width="2"/>
+  <line x1="264" y1="349" x2="276" y2="349" stroke="#243b53" stroke-width="2"/>
+  <line x1="268" y1="354" x2="272" y2="354" stroke="#243b53" stroke-width="2"/>
+  <text x="286" y="278" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+  <line x1="540" y1="185" x2="650" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="600" cy="185" r="3" fill="#243b53"/>
+  <circle cx="655" cy="185" r="3.5" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="664" y="190" font-size="14" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <text x="24" y="360" font-size="11.5" fill="#57606a">拓扑：V<tspan baseline-shift="sub" font-size="9">i</tspan> 经 R<tspan baseline-shift="sub" font-size="9">1</tspan> 进反相端；R<tspan baseline-shift="sub" font-size="9">2</tspan> 从输出引回反相端（负反馈）；R<tspan baseline-shift="sub" font-size="9">p</tspan> 接在同相端与地之间。</text>
+</svg>
+</div>
+<p class="note"><span class="tag">Rp 的作用</span>从反相端看出去的直流通路电阻是 $R_1\parallel R_2$（信号源置零、输出端低阻），从同相端看出去是 $R_p$。令 $R_p=R_1\parallel R_2$，两个输入端的偏置电流压降相等，成为共模量被差分级抑制，输出端只剩 $I_{OS}$ 造成的误差。$R_p$ 不改变信号增益：交流时 $i_+=0$，$R_p$ 上无压降。</p>
+<div class="ex" id="ex-P3-一-6"><div class="ex-hd"><b>例（2019 春回忆版 · 填空）</b></div><div class="ex-bd"><div class="stem"><p>理想运放的输入失调电流 $I_{os}$ 为 ______，输入阻抗 $R_i$ 为 ______。</p></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>$I_{os}=0$；$R_i=\infty$</div></details></div></div>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-c3b.html" title="差分放大电路：半电路法、双端/单端 Ad/Ac 与 CMRR">← 上一知识点</a><a class="pager-home" href="ch3.html">第三章 目录</a><a href="card-c4a.html" title="频率响应与波特图：从 A(s) 读出中频增益与上下截止频率">下一知识点 →</a></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

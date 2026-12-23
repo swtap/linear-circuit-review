@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 1 个知识点 · 反馈放大电路：判极性、认组态、看性能 · 第五章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch5" data-card="c5a">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="c5a" aria-pressed="false" aria-label="收藏：反馈放大电路：判极性、认组态、看性能" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch5.html">第五章 放大电路中的反馈</a></div><div class="pos">第五章 · 第 1 / 3 个知识点</div></div></div>
+<div class="kp" id="c5a">
+<h3>反馈放大电路：判极性、认组态、看性能</h3>
+<p class="lead"><b>一句话：反馈就是把输出量取一部分（或全部）送回输入，与原始输入"相加"；负反馈削弱净输入，用增益换稳定、带宽和可控的输入/输出电阻。</b>考场三步：<b>先找有没有反馈支路、分直/交流；再用瞬时极性法定正/负；最后看输出怎么取样、输入怎么比较，定四种组态并把 $A_f=A/(1+AF)$ 用到性能上。</b>本章所有定量讨论都从下面这张框图开始。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>它是什么：反馈环里的四个量</h4>
+<div class="figwrap">
+<svg viewBox="0 0 700 290" width="660" role="img" aria-label="单环负反馈放大电路框图">
+  <defs><marker id="c5a-ar1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <text x="20" y="28" font-size="13.5" font-weight="bold" fill="#243b53">单环负反馈的理想模型（bb5.1 p.7）</text>
+  <!-- 输入与求和点 -->
+  <line x1="20" y1="110" x2="84" y2="110" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="52" y1="110" x2="86" y2="110" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar1)"/>
+  <text x="20" y="95" font-size="13.5" fill="#2b5d9e" font-weight="bold">X<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <circle cx="110" cy="110" r="16" fill="#fff" stroke="#243b53" stroke-width="2.2"/>
+  <text x="103" y="116" font-size="16" text-anchor="middle">+</text>
+  <text x="130" y="145" font-size="16" text-anchor="middle">−</text>
+  <!-- 净输入 -->
+  <line x1="126" y1="110" x2="210" y2="110" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="158" y1="110" x2="198" y2="110" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar1)"/>
+  <text x="155" y="96" font-size="13">X<tspan baseline-shift="sub" font-size="9">d</tspan></text>
+  <!-- A 网络 -->
+  <rect x="210" y="70" width="170" height="80" rx="8" fill="#f6f8fa" stroke="#243b53" stroke-width="2.2"/>
+  <text x="295" y="105" font-size="14" text-anchor="middle" font-weight="bold">基本放大器</text>
+  <text x="295" y="128" font-size="13" text-anchor="middle">A(jω)</text>
+  <!-- 输出与取样 -->
+  <line x1="380" y1="110" x2="650" y2="110" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="472" y1="110" x2="600" y2="110" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar1)"/>
+  <text x="610" y="95" font-size="13.5" fill="#2b5d9e" font-weight="bold">X<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <circle cx="470" cy="110" r="4" fill="#243b53"/>
+  <!-- 反馈网络 -->
+  <line x1="470" y1="110" x2="470" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="470" y1="200" x2="420" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="432" y1="200" x2="414" y2="200" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar1)"/>
+  <rect x="310" y="178" width="110" height="44" rx="8" fill="#f6f8fa" stroke="#243b53" stroke-width="2.2"/>
+  <text x="365" y="197" font-size="14" text-anchor="middle" font-weight="bold">反馈网络</text>
+  <text x="365" y="214" font-size="13" text-anchor="middle">F(jω)</text>
+  <line x1="310" y1="200" x2="110" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="272" y1="200" x2="228" y2="200" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar1)"/>
+  <text x="258" y="186" font-size="13">X<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+  <line x1="110" y1="200" x2="110" y2="126" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="110" y1="184" x2="110" y2="138" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar1)"/>
+  <text x="60" y="238" font-size="12.5" fill="#57606a">X<tspan baseline-shift="sub" font-size="9">d</tspan> = X<tspan baseline-shift="sub" font-size="9">i</tspan> − X<tspan baseline-shift="sub" font-size="9">f</tspan>（负反馈取"减"）</text>
+  <text x="330" y="238" font-size="12.5" fill="#57606a">X<tspan baseline-shift="sub" font-size="9">f</tspan> = F·X<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+  <text x="500" y="238" font-size="12.5" fill="#57606a">X<tspan baseline-shift="sub" font-size="9">o</tspan> = A·X<tspan baseline-shift="sub" font-size="9">d</tspan></text>
+  <text x="20" y="276" font-size="12.5" fill="#243b53">理想单环：信号只按箭头单向流动；反馈网络 F 对基本放大器 A 无负载效应（bb5.1 p.7）</text>
+</svg>
+</div>
+<p><b>物理本质一段话</b>：反馈并不产生新的能量，它只是把输出舀一勺回来，改变"误差信号"的大小。基本放大器 A 把净输入 $X_d$ 放大成输出 $X_o$；反馈网络 F 从输出取样，按比例送回输入，在求和点与原始输入 $X_i$ 相减，得到 $X_d=X_i-X_f$（bb5.1 p.3）。只要环路接成负反馈，$X_d$ 就被自动压小，闭环增益下降但更依赖 F（通常由电阻构成、比值精确），而不那么依赖 A（受温度、β 离散影响的晶体管）——这就是后面所有"性能改善"的总根源。</p>
+<p class="note"><span class="tag">定义</span>反馈：系统 F 取样系统 A 输出量的一部分或全部，通过信号相加的方式作用到输入回路，用来影响 A 的净输入量（bb5.1 p.3）。电信号类型只有两种：<b>电压</b>或<b>电流</b>；取样、比较也只是这两种量之间的组合。</p>
+<p><b>三个层面的分类（bb5.1 p.4）</b></p>
+<p><b>① 按极性</b>：反馈量削弱净输入 → <b>负反馈</b>（放大器用，本卡主角）；反馈量加强净输入 → <b>正反馈</b>（振荡器用，c5c 再看）。用反馈深度统一判：$D=1+AF$，$D>1$ 为负反馈、$D<1$ 为正反馈（bb5.1 p.9）。这里的"加强/削弱"指净输入，不指反馈量本身与输入同相还是反相。</p>
+<p><b>② 按直/交流</b>：看反馈支路存在于直流通路还是交流通路（bb5.1 p.6）。<b>直流反馈</b>（如没有旁路电容的 $R_E$）影响 Q 点、稳定静态工作点；<b>交流反馈</b>影响 $A_f$、$R_i$、$R_o$、带宽。同一只电阻若被 $C_E$ 旁路，就只剩直流反馈；耦合电容把前后级隔开时，跨级的交流反馈可能被切断。判断前先问一句："我要看的是哪条通路？"</p>
+<p><b>③ 按跨的级数</b>：<b>本级反馈</b>只在一个放大级内闭合（如单管射极电阻 $R_E$）；<b>级间反馈</b>从后级输出跨回前级输入（如本卡两道例题），环路里级数多、环路增益更容易做大，也更容易在高频处因附加相移带来稳定问题（留给 c5c）。</p>
+<p class="note"><span class="tag">有无反馈</span>判断依据：是否存在把输出回路与输入回路连接起来的通路（bb5.1 p.5）。偏置电阻接电源、旁路电容接地都不算反馈；只有当某个元件（如 $R_f$）真的把输出端的信息送回输入端，才形成反馈。找到支路后，再分是直流通路还是交流通路，再按极性/组态细分。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>怎么简化成模型：三个式子 → 一个除法</h4>
+<p>把整个反馈放大器压成两个比例加一个相减（bb5.1 p.7–10）：① 基本放大器把净输入放大：$X_o=A\,X_d$；② 反馈网络按比例取样：$X_f=F\,X_o$；③ 负反馈在输入求和点相减：$X_d=X_i-X_f$。把②代入③，再把③代入①，消去 $X_d$、$X_f$：</p>
+<p>$$X_i=X_d+F X_o=X_d(1+AF),\qquad X_o=A X_d \;\Rightarrow\; A_f=\frac{X_o}{X_i}=\frac{A}{1+AF}.$$</p>
+<div class="formula-key"><span class="fname">基本反馈方程（bb5.1 p.8–10）</span>开环增益 $A=\dfrac{X_o}{X_d}$；反馈系数 $F=\dfrac{X_f}{X_o}$；反馈深度 $D=\dfrac{X_i}{X_d}=1+AF$；环路增益 $T=AF$；闭环增益 $A_f=\dfrac{X_o}{X_i}=\dfrac{A}{1+AF}=\dfrac{A}{D}$。<br>$D=1$：无反馈；$D>1$：负反馈（净输入被削弱）；$D<1$：正反馈（净输入被增强）。中频且环路接成负反馈时 $1+AF>1$；一般频率下要看 $|1+AF|$。</div>
+<p><b>三个式子的物理意义</b>：$A$ 是"不接反馈时放大器能放大多少"，$F$ 是"输出有多少比例被送回来"，$D=1+AF$ 是"反馈把净输入压低了多少倍"。$A_f$ 比 $A$ 小 $D$ 倍，但分母里多了一个由电阻比值决定的 $AF$：$A$ 随温度、器件离散变化时，$A_f$ 的变化会被 $D$ 除小。课件里也说：引入负反馈改善某些性能，是以牺牲增益为代价，可通过增加放大器级数弥补（bb5.5 p.2）。</p>
+<p class="note"><span class="tag">理想模型的两条假设</span>信号只按箭头方向单向流动；反馈网络 F 对基本放大器 A 不产生负载效应（bb5.1 p.7）。所以 $A$、$F$ 可以分别计算再相乘。真实电路中 F 会从输出端取电流，也会给输入端加负载；本题型的例题通常按理想模型处理，或把负载并入 A 后再算。</p>
+<div class="formula-key"><span class="fname">深度负反馈（预告 c5b，bb5.1 p.12）</span>当 $|AF|\gg 1$ 时，$D=1+AF\approx AF\gg 1$，于是<br>$$A_f=\frac{A}{1+AF}\approx\frac{1}{F}.$$<br>同时净输入趋近于零：$X_d=\dfrac{X_i}{D}\to 0$。串联比较时表现成"输入电压 $\approx$ 反馈电压"（$v_i\approx v_f$），并联比较时表现成"输入电流 $\approx$ 反馈电流"（$i_i\approx i_f$）。这与理想运放的"虚短 / 虚断"是同一个极限思想。此时闭环增益只由 F 决定，与 A 无关，计算变成"找 F、取倒数"。</div>
+<p class="warn"><span class="tag">易混</span>$A$、$F$、$A_f$ 都有量纲，且随组态而变（下一节判别表列出）；"$A_f\approx1/F$"里的 $1/F$ 量纲正好是 $A_f$ 的量纲。不要看到 $1/F$ 就当成"电压增益"，先确认这个 $F$ 是电压比、电流比、互阻还是互导。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(3)</span>怎么判断：五步瞬时极性法 + 取样/比较判据</h4>
+<p>反馈题的第一问几乎都是"判断反馈类型和极性"。课件的流程是：划分 A、F 网络 → 判断反馈类型 → 用瞬时极性法判极性（bb5.2 p.8）。把它展开成可执行的五步：</p>
+<p><b>第 1 步·划分 A 与 F</b>：沿"输出 → 反馈支路 → 输入"找，找出反馈从哪里取样（输出端）和送回哪里（输入端）。若一条支路都没有，就无反馈（bb5.1 p.5）。</p>
+<p><b>第 2 步·确定看哪条通路</b>：判断交流反馈就看交流通路——耦合/旁路电容短路、直流电源置零（$+V_{CC}$ 对交流地）；判断直流反馈就电容开路。直流通路里看到的反馈管 Q 点，交流通路里看到的反馈才管动态性能（bb5.1 p.6）。</p>
+<p><b>第 3 步·设输入瞬时极性</b>：设输入节点瞬时为正，记 $\oplus$；反之记 $\ominus$。只判断相对极性，不必设具体数值。</p>
+<p><b>第 4 步·沿正向通路逐级定极性</b>：共射 / 共源<b>反相</b>（$\oplus\to\ominus$）；共集 / 共漏（射极、源极跟随）<b>同相</b>；共基 / 共栅<b>同相</b>；差分对：一侧基极 $\oplus$ 时，同侧集电极 $\ominus$、另一侧集电极 $\oplus$；运放：从同相输入端看输出同相、从反相输入端看输出反相，按 $v_o=A_{ol}(v_+-v_-)$ 判。判断时把电阻、电容、电源按第 2 步处理，别把直流偏置当成信号通路。</p>
+<p><b>第 5 步·经反馈网络回到输入，看净输入</b>：输出取样若是电压，反馈量按分压/传输关系取回；若是电流，按分流/串联关系取回。送回输入端后：<b>串联比较</b>看电压回路 $v_d=v_i-v_f$；<b>并联比较</b>看节点电流 $i_d=i_i-i_f$。反馈量使净输入<b>增强 → 正反馈</b>，使净输入<b>削弱 → 负反馈</b>。注意：反馈量回到输入端的瞬时极性可能与输入"同相"，但串联比较是相减，仍然可能是负反馈——最后必须落到净输入上看。</p>
+
+<div class="figwrap">
+<svg viewBox="0 0 740 340" width="700" role="img" aria-label="瞬时极性法两例：电流串联与电压并联负反馈">
+  <defs>
+    <marker id="c5a-ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="c5a-ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#243b53"/></marker>
+  </defs>
+  <!-- (a) 电流串联 -->
+  <g>
+    <text x="175" y="24" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#243b53">① 电流串联负反馈（R<tspan baseline-shift="sub" font-size="9">E</tspan> 无旁路）</text>
+    <line x1="30" y1="48" x2="320" y2="48" stroke="#243b53" stroke-width="2.5"/>
+    <text x="255" y="40" font-size="11.5" text-anchor="middle" fill="#57606a">+V<tspan baseline-shift="sub" font-size="9">CC</tspan> → 交流地</text>
+    <line x1="230" y1="48" x2="230" y2="70" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="222" y="70" width="16" height="35" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <text x="246" y="92" font-size="13">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+    <line x1="230" y1="105" x2="230" y2="120" stroke="#243b53" stroke-width="2.5"/>
+    <circle cx="230" cy="120" r="3" fill="#243b53"/>
+    <line x1="230" y1="120" x2="200" y2="142" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="200" y1="135" x2="200" y2="165" stroke="#243b53" stroke-width="3.5"/>
+    <line x1="200" y1="158" x2="230" y2="185" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5a-ar3)"/>
+    <line x1="230" y1="185" x2="230" y2="210" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="222" y="210" width="16" height="35" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="230" y1="245" x2="230" y2="260" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="218" y1="264" x2="242" y2="264" stroke="#243b53" stroke-width="2"/>
+    <line x1="222" y1="269" x2="238" y2="269" stroke="#243b53" stroke-width="2"/>
+    <line x1="226" y1="274" x2="234" y2="274" stroke="#243b53" stroke-width="2"/>
+    <text x="246" y="232" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">E</tspan></text>
+    <!-- 输入 -->
+    <circle cx="50" cy="150" r="16" fill="none" stroke="#243b53" stroke-width="2.2"/>
+    <text x="50" y="156" font-size="13" text-anchor="middle">~</text>
+    <text x="16" y="140" font-size="13.5" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+    <line x1="50" y1="166" x2="50" y2="180" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="38" y1="180" x2="62" y2="180" stroke="#243b53" stroke-width="2"/>
+    <line x1="42" y1="185" x2="58" y2="185" stroke="#243b53" stroke-width="2"/>
+    <line x1="46" y1="190" x2="54" y2="190" stroke="#243b53" stroke-width="2"/>
+    <line x1="66" y1="150" x2="200" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="76" y1="150" x2="112" y2="150" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar2)"/>
+    <!-- 电流 -->
+    <line x1="230" y1="108" x2="230" y2="118" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar2)"/>
+    <text x="212" y="112" font-size="12" text-anchor="end" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">c</tspan></text>
+    <line x1="230" y1="192" x2="230" y2="206" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar2)"/>
+    <text x="250" y="203" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">e</tspan></text>
+    <!-- 极性 -->
+    <text x="176" y="137" font-size="16" font-weight="bold" fill="#2b5d9e">⊕</text>
+    <text x="240" y="176" font-size="16" font-weight="bold" fill="#2b5d9e">⊕</text>
+    <text x="240" y="133" font-size="16" font-weight="bold" fill="#2b5d9e">⊖</text>
+    <text x="15" y="305" font-size="12.5" fill="#57606a">R<tspan baseline-shift="sub" font-size="9">E</tspan> 无旁路：i<tspan baseline-shift="sub" font-size="9">e</tspan> 在 R<tspan baseline-shift="sub" font-size="9">E</tspan> 上生出 v<tspan baseline-shift="sub" font-size="9">f</tspan> = i<tspan baseline-shift="sub" font-size="9">e</tspan> R<tspan baseline-shift="sub" font-size="9">E</tspan>，串在输入回路中</text>
+    <text x="15" y="325" font-size="12.5" fill="#57606a">设 v<tspan baseline-shift="sub" font-size="9">i</tspan>⊕ → b⊕ → e⊕ → v<tspan baseline-shift="sub" font-size="9">be</tspan> = v<tspan baseline-shift="sub" font-size="9">b</tspan> − v<tspan baseline-shift="sub" font-size="9">e</tspan> 变小 → 负反馈</text>
+  </g>
+  <!-- (b) 电压并联 -->
+  <g transform="translate(370,0)">
+    <text x="180" y="24" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#243b53">② 电压并联负反馈（R<tspan baseline-shift="sub" font-size="9">f</tspan> 跨 c–b）</text>
+    <line x1="20" y1="48" x2="330" y2="48" stroke="#243b53" stroke-width="2.5"/>
+    <text x="240" y="40" font-size="11.5" text-anchor="middle" fill="#57606a">+V<tspan baseline-shift="sub" font-size="9">CC</tspan> → 交流地</text>
+    <line x1="290" y1="48" x2="290" y2="70" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="282" y="70" width="16" height="35" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <text x="306" y="92" font-size="13">R<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+    <line x1="290" y1="105" x2="290" y2="130" stroke="#243b53" stroke-width="2.5"/>
+    <circle cx="290" cy="130" r="3" fill="#243b53"/>
+    <line x1="290" y1="130" x2="260" y2="160" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="260" y1="155" x2="260" y2="190" stroke="#243b53" stroke-width="3.5"/>
+    <line x1="260" y1="185" x2="290" y2="212" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5a-ar3)"/>
+    <line x1="290" y1="212" x2="290" y2="250" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="278" y1="254" x2="302" y2="254" stroke="#243b53" stroke-width="2"/>
+    <line x1="282" y1="259" x2="298" y2="259" stroke="#243b53" stroke-width="2"/>
+    <line x1="286" y1="264" x2="294" y2="264" stroke="#243b53" stroke-width="2"/>
+    <!-- 输入与 Rs -->
+    <circle cx="40" cy="175" r="16" fill="none" stroke="#243b53" stroke-width="2.2"/>
+    <text x="40" y="181" font-size="13" text-anchor="middle">~</text>
+    <text x="8" y="165" font-size="13.5" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+    <line x1="40" y1="191" x2="40" y2="205" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="28" y1="205" x2="52" y2="205" stroke="#243b53" stroke-width="2"/>
+    <line x1="32" y1="210" x2="48" y2="210" stroke="#243b53" stroke-width="2"/>
+    <line x1="36" y1="215" x2="44" y2="215" stroke="#243b53" stroke-width="2"/>
+    <line x1="56" y1="175" x2="85" y2="175" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="85" y="167" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <text x="105" y="158" font-size="12.5" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">s</tspan></text>
+    <line x1="125" y1="175" x2="260" y2="175" stroke="#243b53" stroke-width="2.5"/>
+    <circle cx="150" cy="175" r="3.5" fill="#243b53"/>
+    <line x1="130" y1="175" x2="146" y2="175" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar2)"/>
+    <text x="126" y="162" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+    <!-- Rf 从 b 节点向上再向右接 c -->
+    <line x1="150" y1="175" x2="150" y2="130" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="150" y1="168" x2="150" y2="138" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar2)"/>
+    <text x="138" y="150" font-size="12" text-anchor="end" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+    <line x1="150" y1="130" x2="200" y2="130" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="200" y="122" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <text x="220" y="115" font-size="12.5" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+    <line x1="240" y1="130" x2="290" y2="130" stroke="#243b53" stroke-width="2.5"/>
+    <!-- 极性 -->
+    <text x="156" y="162" font-size="16" font-weight="bold" fill="#2b5d9e">⊕</text>
+    <text x="300" y="142" font-size="16" font-weight="bold" fill="#2b5d9e">⊖</text>
+    <text x="306" y="122" font-size="12.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+    <text x="15" y="305" font-size="12.5" fill="#57606a">R<tspan baseline-shift="sub" font-size="9">f</tspan> 把 v<tspan baseline-shift="sub" font-size="9">o</tspan> 变成 i<tspan baseline-shift="sub" font-size="9">f</tspan>，从 b 节点抽走 → i<tspan baseline-shift="sub" font-size="9">d</tspan> 被削弱</text>
+    <text x="15" y="325" font-size="12.5" fill="#57606a">v<tspan baseline-shift="sub" font-size="9">i</tspan>⊕ → b⊕ → c⊖ → 反馈抽流 → 负反馈</text>
+  </g>
+</svg>
+</div>
+
+<p><b>输出端怎么取样</b>（bb5.2 p.3–15）：<b>电压取样</b>——反馈网络与负载<b>并联</b>，取负载两端电压 $v_o$；<b>电流取样</b>——反馈网络与负载<b>串联</b>，取输出回路电流 $i_o$。看电路时先问："反馈网络是并在负载两端，还是串在输出回路里？"</p>
+<p><b>输入端怎么比较</b>：<b>串联比较</b>——信号源、反馈网络的输出、基本放大器的输入三者<b>串联</b>，看电压回路 $v_i=v_d+v_f$（串联回路电流相同，节点电流没有分叉）；<b>并联比较</b>——三者接在<b>同一节点</b>，看节点电流 $i_i=i_d+i_f$（节点电压相同）。用深度负反馈或理想运放的"虚断"来说：并联比较时输入电流 $i_d\to0$，于是 $i_i\approx i_f$；串联比较时输入回路电流相同，电压回路上 $v_i\approx v_f$。这两种"看起来像一个欧姆定律"的判断，就是后面 $A_f\approx1/F$ 的图像。</p>
+<div class="figwrap">
+<svg viewBox="0 0 740 420" width="700" role="img" aria-label="输出取样与输入比较的四种接法">
+  <defs><marker id="c5a-ar4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <!-- (a) 电压取样 -->
+  <g>
+    <text x="30" y="40" font-size="13.5" font-weight="bold" fill="#243b53">(a) 电压取样：F 与负载并联</text>
+    <rect x="50" y="85" width="80" height="70" rx="6" fill="#f6f8fa" stroke="#243b53" stroke-width="2.2"/>
+    <text x="90" y="125" font-size="14" text-anchor="middle" font-weight="bold">A</text>
+    <line x1="30" y1="120" x2="50" y2="120" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="34" y1="120" x2="48" y2="120" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar4)"/>
+    <line x1="130" y1="100" x2="320" y2="100" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="130" y1="140" x2="320" y2="140" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="225" y1="100" x2="225" y2="108" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="200" y="108" width="50" height="24" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <text x="225" y="124" font-size="12.5" text-anchor="middle">F</text>
+    <line x1="225" y1="132" x2="225" y2="140" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="308" y1="100" x2="308" y2="108" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="300" y="108" width="16" height="24" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="308" y1="132" x2="308" y2="140" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="170" y1="100" x2="190" y2="100" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar4)"/>
+    <text x="162" y="114" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+    <text x="318" y="124" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+    <text x="335" y="105" font-size="13">+</text>
+    <text x="335" y="145" font-size="13">−</text>
+    <text x="345" y="128" font-size="13" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+    <text x="45" y="175" font-size="12" fill="#57606a">F 并在 R<tspan baseline-shift="sub" font-size="9">L</tspan> 两端：取的是电压 v<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+  </g>
+  <!-- (b) 电流取样 -->
+  <g>
+    <text x="390" y="40" font-size="13.5" font-weight="bold" fill="#243b53">(b) 电流取样：F 与负载串联</text>
+    <rect x="390" y="85" width="80" height="70" rx="6" fill="#f6f8fa" stroke="#243b53" stroke-width="2.2"/>
+    <text x="430" y="125" font-size="14" text-anchor="middle" font-weight="bold">A</text>
+    <line x1="370" y1="120" x2="390" y2="120" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="374" y1="120" x2="388" y2="120" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar4)"/>
+    <line x1="470" y1="100" x2="600" y2="100" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="470" y1="140" x2="600" y2="140" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="520" y="92" width="50" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <text x="545" y="85" font-size="12.5" text-anchor="middle">F</text>
+    <line x1="600" y1="100" x2="600" y2="108" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="592" y="108" width="16" height="24" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="600" y1="132" x2="600" y2="140" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="490" y1="100" x2="510" y2="100" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar4)"/>
+    <text x="482" y="114" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+    <text x="612" y="126" font-size="12.5">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+    <text x="385" y="175" font-size="12" fill="#57606a">F 串在输出回路：取的是电流 i<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+  </g>
+  <!-- (c) 串联比较 -->
+  <g>
+    <text x="30" y="235" font-size="13.5" font-weight="bold" fill="#243b53">(c) 串联比较：三者串联，看电压回路</text>
+    <circle cx="80" cy="320" r="15" fill="none" stroke="#243b53" stroke-width="2.2"/>
+    <text x="80" y="326" font-size="13" text-anchor="middle">~</text>
+    <text x="48" y="310" font-size="13.5" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+    <line x1="80" y1="280" x2="80" y2="305" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="80" y1="335" x2="80" y2="360" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="80" y1="280" x2="300" y2="280" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="300" y1="280" x2="300" y2="360" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="300" y1="360" x2="80" y2="360" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="150" y="265" width="90" height="30" rx="5" fill="#f6f8fa" stroke="#243b53" stroke-width="2.2"/>
+    <text x="195" y="285" font-size="13" text-anchor="middle">A 输入</text>
+    <circle cx="200" cy="360" r="15" fill="none" stroke="#243b53" stroke-width="2.2"/>
+    <text x="200" y="366" font-size="13" text-anchor="middle">~</text>
+    <line x1="110" y1="280" x2="140" y2="280" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar4)"/>
+    <text x="125" y="270" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+    <text x="146" y="260" font-size="12" fill="#2b5d9e">+</text>
+    <text x="228" y="260" font-size="12" fill="#2b5d9e">−</text>
+    <text x="188" y="252" font-size="12.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">d</tspan></text>
+    <text x="228" y="350" font-size="12" fill="#2b5d9e">+</text>
+    <text x="160" y="350" font-size="12" fill="#2b5d9e">−</text>
+    <text x="188" y="390" font-size="12.5" fill="#2b5d9e" font-weight="bold">v<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+    <text x="45" y="395" font-size="12.5" fill="#57606a">KVL：v<tspan baseline-shift="sub" font-size="9">i</tspan> = v<tspan baseline-shift="sub" font-size="9">d</tspan> + v<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+  </g>
+  <!-- (d) 并联比较 -->
+  <g>
+    <text x="390" y="235" font-size="13.5" font-weight="bold" fill="#243b53">(d) 并联比较：同一节点，看电流求和</text>
+    <circle cx="530" cy="310" r="4" fill="#243b53"/>
+    <line x1="400" y1="310" x2="526" y2="310" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="445" y1="310" x2="475" y2="310" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar4)"/>
+    <text x="445" y="298" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+    <line x1="530" y1="300" x2="530" y2="260" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="530" y1="294" x2="530" y2="270" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar4)"/>
+    <rect x="500" y="235" width="60" height="25" rx="5" fill="#f6f8fa" stroke="#243b53" stroke-width="2.2"/>
+    <text x="530" y="252" font-size="12.5" text-anchor="middle">F 输出</text>
+    <text x="542" y="280" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+    <line x1="534" y1="310" x2="580" y2="310" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="548" y1="310" x2="566" y2="310" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar4)"/>
+    <text x="552" y="298" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">d</tspan></text>
+    <rect x="580" y="280" width="80" height="60" rx="6" fill="#f6f8fa" stroke="#243b53" stroke-width="2.2"/>
+    <text x="620" y="315" font-size="13" text-anchor="middle">A 输入</text>
+    <text x="400" y="390" font-size="12.5" fill="#57606a">KCL：i<tspan baseline-shift="sub" font-size="9">i</tspan> = i<tspan baseline-shift="sub" font-size="9">d</tspan> + i<tspan baseline-shift="sub" font-size="9">f</tspan>；虚断时 i<tspan baseline-shift="sub" font-size="9">d</tspan>≈0 → i<tspan baseline-shift="sub" font-size="9">i</tspan>≈i<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+  </g>
+</svg>
+</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(4)</span>四种组态判别表：电压/电流 × 串联/并联</h4>
+<p>把"输出取样"和"输入比较"各选一种，就得到四种负反馈组态。命名顺序是<b>取样在前、比较在后</b>：电压串联 = 电压取样 + 电压相加（串联比较）；电压并联 = 电压取样 + 电流相加（并联比较）；电流串联 = 电流取样 + 电压相加；电流并联 = 电流取样 + 电流相加（bb5.2 p.2）。</p>
+<div class="speedrun">
+<table style="font-size:13.5px">
+<thead><tr><th>组态</th><th>输出取样（接法）</th><th>输入比较（接法）</th><th>反馈系数 F（量纲）</th><th>闭环增益 A<sub>f</sub>（量纲）</th><th>R<sub>i</sub>、R<sub>o</sub> 影响</th></tr></thead>
+<tbody>
+<tr><td><b>电压串联</b></td><td>电压：F 与 R<sub>L</sub> 并联，取 $v_o$</td><td>串联：$v_i=v_d+v_f$（三者串联）</td><td>$F_V=\dfrac{v_f}{v_o}$，无量纲</td><td>$A_{Vf}=\dfrac{v_o}{v_i}$，无量纲</td><td>$R_{if}=D R_i$ ↑；$R_{of}=\dfrac{R_o}{D}$ ↓</td></tr>
+<tr><td><b>电压并联</b></td><td>电压：F 与 R<sub>L</sub> 并联，取 $v_o$</td><td>并联：$i_i=i_d+i_f$（同一节点）</td><td>$F_g=\dfrac{i_f}{v_o}$，电导（S）</td><td>$A_{rf}=\dfrac{v_o}{i_i}$，互阻（Ω）</td><td>$R_{if}=\dfrac{R_i}{D}$ ↓；$R_{of}=\dfrac{R_o}{D}$ ↓</td></tr>
+<tr><td><b>电流串联</b></td><td>电流：F 与 R<sub>L</sub> 串联，取 $i_o$</td><td>串联：$v_i=v_d+v_f$（三者串联）</td><td>$F_r=\dfrac{v_f}{i_o}$，互阻（Ω）</td><td>$A_{gf}=\dfrac{i_o}{v_i}$，互导（S）</td><td>$R_{if}=D R_i$ ↑；$R_{of}=D R_o$ ↑</td></tr>
+<tr><td><b>电流并联</b></td><td>电流：F 与 R<sub>L</sub> 串联，取 $i_o$</td><td>并联：$i_i=i_d+i_f$（同一节点）</td><td>$F_I=\dfrac{i_f}{i_o}$，无量纲</td><td>$A_{If}=\dfrac{i_o}{i_i}$，无量纲</td><td>$R_{if}=\dfrac{R_i}{D}$ ↓；$R_{of}=D R_o$ ↑</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><span class="tag">表怎么读</span>$D=1+AF$ 是反馈深度。四行里 $R_i$ 只看输入比较：串联乘 $D$、并联除 $D$；$R_o$ 只看输出取样：电压取样除 $D$、电流取样乘 $D$。<b>输入、输出两侧互相独立</b>，先定输出取样，再定输入比较，最后查表。</p>
+<div class="formula-key"><span class="fname">量纲与 1/F（bb5.1 p.12、bb5.2 p.3–15）</span>深度负反馈下 $A_f\approx1/F$，所以 $A_f$ 的量纲就是 $1/F$ 的量纲：<br>电压串联：$F_V$ 无量纲 → $A_{Vf}$ 无量纲（电压比）；电压并联：$F_g$ 是电导（S）→ $A_{rf}$ 是电阻（Ω）；<br>电流串联：$F_r$ 是电阻（Ω）→ $A_{gf}$ 是电导（S）；电流并联：$F_I$ 无量纲 → $A_{If}$ 无量纲（电流比）。<br>课件括号里的（并串）等是"输出端并/串 + 输入端并/串"的速记，例如电压串联记作（并串）——与四字名称的顺序不同，以定义为准。</div>
+<p><b>判断顺序</b>：① 先看输出端反馈网络与负载是并联还是串联，定电压/电流取样；② 再看反馈网络输出与输入源、基本放大器输入是同一节点还是串接，定并联/串联比较；③ 最后用瞬时极性法定正/负。只问"串联还是并联"而不分清<b>输入侧还是输出侧</b>，是组态题最常见的易错处。</p>
+<p class="note"><span class="tag">F 怎么求</span>断开反馈环，从输出端加测试量，求反馈网络送回输入端的量：电压串联的 F 常是电阻分压比（如 $F_V=\dfrac{R_{b2}}{R_{b2}+R_2}$），电流串联的 F 是互阻，电压并联的 F 是互导，电流并联的 F 是电流比。具体求法与深度负反馈计算留给下一张卡 c5b；本卡先会"认组态、定方向"。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(5)</span>负反馈对性能的影响：五个公式（bb5.5）</h4>
+<p>负反馈用增益下降 $D$ 倍，换来五样东西：<b>增益稳定、带宽扩展、失真减小、输入电阻按串联/并联变、输出电阻按电压/电流采样变</b>。每条都从第 (2) 节的 $A_f=A/D$ 来。</p>
+<p><b>① 增益稳定性（bb5.5 p.2）</b>：把 $F$ 近似为常数，对 $A_f=\dfrac{A}{1+AF}$ 求微分：</p>
+<p>$$\frac{dA_f}{A_f}=\frac{1}{1+AF}\frac{dA}{A}=\frac{1}{D}\frac{dA}{A}.$$</p>
+<p>相对变化被缩小 $D$ 倍：$A$ 因温度或 β 离散变 10%，$A_f$ 只变约 $10\%/D$。代价写在 $A_f=A/D$ 里：增益下降了 $D$ 倍；需要时用增加级数补回来。</p>
+<p><b>② 带宽扩展（bb5.5 p.3–5）</b>：以单极点低通为例，$A(j\omega)=\dfrac{A_0}{1+j\omega/\omega_h}$，$F$ 为常数。设 $D_0=1+A_0F$，代入 $A_f=\dfrac{A}{1+AF}$：</p>
+<p>$$A_f(j\omega)=\frac{A_0/(1+j\omega/\omega_h)}{1+A_0F/(1+j\omega/\omega_h)}=\frac{A_0/D_0}{1+j\omega/\left(D_0\omega_h\right)}.$$</p>
+<p>所以上限频率 $f_{hf}=D_0f_h$（上限抬高 $D_0$ 倍），下限频率 $f_{lf}=f_l/D_0$（下限降低为 $1/D_0$），通带约扩大到 $D_0$ 倍。<b>增益带宽积不变</b>：$A_0f_h=A_{f0}f_{hf}$。只有"单级、反馈前后均为一阶"时才有严格的 $D_0$ 倍关系；多级系统加入反馈后带宽也会展宽，但严格倍数不一定成立（bb5.5 p.5）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 700 330" width="660" role="img" aria-label="负反馈扩展带宽的幅频特性">
+  <defs><marker id="c5a-ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#57606a"/></marker></defs>
+  <text x="20" y="25" font-size="13.5" font-weight="bold" fill="#243b53">一阶系统：增益降 D 倍，带宽扩 D 倍（增益带宽积不变）</text>
+  <!-- 坐标轴 -->
+  <line x1="70" y1="250" x2="650" y2="250" stroke="#57606a" stroke-width="2" marker-end="url(#c5a-ar5)"/>
+  <line x1="70" y1="250" x2="70" y2="45" stroke="#57606a" stroke-width="2" marker-end="url(#c5a-ar5)"/>
+  <text x="30" y="60" font-size="13">|A|</text>
+  <text x="590" y="272" font-size="12.5">ω（对数）</text>
+  <!-- 水平辅助线 -->
+  <line x1="70" y1="80" x2="220" y2="80" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="70" y1="125" x2="332" y2="125" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <!-- 开环 -->
+  <path d="M95,80 L220,80 L580,224" fill="none" stroke="#2b5d9e" stroke-width="3"/>
+  <text x="140" y="71" font-size="12.5" fill="#2b5d9e">开环</text>
+  <!-- 闭环 -->
+  <line x1="95" y1="125" x2="332" y2="125" stroke="#c0392b" stroke-width="3"/>
+  <text x="140" y="115" font-size="12.5" fill="#c0392b">闭环</text>
+  <line x1="332" y1="125" x2="580" y2="224" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- 截止频率 -->
+  <line x1="220" y1="80" x2="220" y2="250" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <circle cx="220" cy="80" r="4" fill="#2b5d9e"/>
+  <text x="220" y="272" font-size="12.5" text-anchor="middle" fill="#2b5d9e">ω<tspan baseline-shift="sub" font-size="9">h</tspan></text>
+  <line x1="332" y1="125" x2="332" y2="250" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <circle cx="332" cy="125" r="4" fill="#c0392b"/>
+  <text x="360" y="272" font-size="12.5" text-anchor="middle" fill="#c0392b">ω<tspan baseline-shift="sub" font-size="9">hf</tspan> = Dω<tspan baseline-shift="sub" font-size="9">h</tspan></text>
+  <!-- 增益标注 -->
+  <text x="62" y="84" font-size="12.5" text-anchor="end" fill="#2b5d9e">A<tspan baseline-shift="sub" font-size="9">0</tspan></text>
+  <text x="62" y="129" font-size="12.5" text-anchor="end" fill="#c0392b">A<tspan baseline-shift="sub" font-size="9">f0</tspan></text>
+  <text x="160" y="300" font-size="12.5" fill="#57606a">A<tspan baseline-shift="sub" font-size="9">0</tspan>ω<tspan baseline-shift="sub" font-size="9">h</tspan> = A<tspan baseline-shift="sub" font-size="9">f0</tspan>ω<tspan baseline-shift="sub" font-size="9">hf</tspan>：上限抬高，直流增益按同一比例下降</text>
+</svg>
+</div>
+<p class="note"><span class="tag">多级要小心</span>上面的 $D_0$ 倍上限频率关系依赖"反馈前后都是一阶"；多级放大器有多个极点，加入反馈后带宽的定性展宽仍然成立，但"$f_{hf}=D_0f_h$"不能直接套。还要注意：反馈太深可能让闭环系统在高频处相移过大而自激——这是 c5c 的稳定性问题，不是"越深越好"。</p>
+<p><b>③ 非线性失真（bb5.5 p.6）</b>：把基本放大器自身的非线性失真折算到输出，记作 $X_D$（放大器自己产生的谐波，不是输入带来的）。无反馈时 $X_o=AX_d+X_D$；加入负反馈后 $X_d=X_i-FX_o$，代入消去 $X_d$：</p>
+<p>$$X_o=AX_d+X_D=A(X_i-FX_o)+X_D\;\Rightarrow\;X_o=\frac{A}{1+AF}X_i+\frac{1}{1+AF}X_D.$$</p>
+<p>有用信号和失真都除以 $D$，所以<b>相对失真</b>（失真与信号之比）改善 $D$ 倍。注意三条限制：只能改善放大器自身产生的失真，不能改善输入信号自带的失真；基波和谐波必须被放大器以相同倍数放大，定量关系才成立；如果放大器对谐波的增益很小，上式不适用（bb5.5 p.6）。</p>
+<p><b>④ 输入电阻（bb5.5 p.7–8）</b>：<b>串联比较</b>时输入回路中 $v_i=v_d+v_f=v_d(1+AF)$，流过的是同一个输入电流，所以从信号源看进去 $R_{if}=D R_i$；<b>并联比较</b>时同一节点 $i_i=i_d+i_f=i_d(1+AF)$，节点电压不变，所以 $R_{if}=R_i/D$。记住方向：想提高输入电阻用串联，想降低用并联。</p>
+<p><b>⑤ 输出电阻（bb5.5 p.10–11）</b>：<b>电压取样</b>把输出电压稳住（输出端近似恒压源），$R_{of}=R_o/D$（减小）；<b>电流取样</b>把输出电流稳住（输出端近似恒流源），$R_{of}=D R_o$（增大）。推导的常用做法：令输入信号为零，在输出端加测试电压 $v_t$、求流入的测试电流 $i_t$，再比较有反馈、无反馈两种情况下反馈对输出电流的增减作用（课件 p.10–11 两张图）。</p>
+<div class="formula-key"><span class="fname">五条影响汇总（$D=1+AF$）</span>增益：$A_f=\dfrac{A}{D}$；稳定性：$\dfrac{\Delta A_f}{A_f}=\dfrac{1}{D}\dfrac{\Delta A}{A}$；<br>带宽（一阶单级）：$f_{hf}=D f_h$，$f_{lf}=\dfrac{f_l}{D}$；失真：$\dfrac{X_D'}{X_D}=\dfrac{1}{D}$（相对失真改善 $D$ 倍）；<br>输入电阻：$R_{if}=D R_i$（串联）、$R_{if}=\dfrac{R_i}{D}$（并联）；输出电阻：$R_{of}=\dfrac{R_o}{D}$（电压取样）、$R_{of}=D R_o$（电流取样）。</div>
+<p class="warn"><span class="tag">易错</span>负反馈不是"万能改善"：它以牺牲增益为代价；输入信号自身的失真、噪声改善不了；$R_{if}$、$R_{of}$ 的 $D$ 倍关系只对反馈环内的电阻成立，环外电阻要单独处理（bb5.5 p.9）；深度负反馈在频率高时可能引发自激（c5c）。另外，正反馈虽然能让增益变大（$D<1$），但增益稳定性、带宽等结论正好反过来，不能套用上面的"×$D$ / ÷$D$"。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(6)</span>例题：先判极性，再用深度负反馈算增益</h4>
+<p>两道题都按同一条流程：<b>找反馈网络 → 瞬时极性法判正/负 → 输出取样/输入比较定组态 → 深度负反馈 $A_f\approx1/F$</b>。题图用 SVG 重绘；红色箭头是电流/信号方向，蓝色 $\oplus/\ominus$ 是瞬时极性。</p>
+<p class="note"><span class="tag">读图提醒</span>P3-五 的图以连线为准：<b>T1 集电极驱动 T3 基极</b>（T2 集电极只接 $R_{C2}$），T3 为 PNP 管（发射极接 $+V_{CC}$、集电极接输出）；输出 $V_o$ 经 R2、R3 分压回到 T2 基极。若题干文字描述与连线不一致，按图判断反馈支路。</p>
+
+<div class="ex" id="ex-P3-五"><div class="ex-hd"><b>例（2019 春回忆版 · 计算）</b></div><div class="ex-bd"><div class="stem"><p>右图所示电路所有 BJT 均工作在线性区，放大器满足深度负反馈条件，判断反馈类型并求出闭环增益。</p>
+<p>图（第 3 页）：$T_1$、$T_2$ 组成差分对，集电极分别经 $R_{C1}$、$R_{C2}$ 接 $+V_{CC}$，发射极共接恒流源 $I_0$ 到 $-V_{CC}$；$T_1$ 基极为输入 $V_i$，$T_2$ 基极经 $R_3$ 接地、并经 $R_2$ 接到输出节点 $V_o$；$T_2$ 集电极接射极跟随管 $T_3$ 的基极，$T_3$ 集电极接 $+V_{CC}$，$T_3$ 发射极接 $V_o$；$V_o$ 经 $R_1$ 接 $-V_{CC}$。</p>
+<figure class="fig"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>电压串联负反馈；深度负反馈下 $A_{vf}=\frac{V_o}{V_i}=\frac{1}{F_v}=1+\frac{R_2}{R_3}$</div><div style="color:#8a6d3b;font-size:13.5px;margin-top:6px;">注：图中 $R_1$、$R_2$、$R_3$、$R_{C1}$、$R_{C2}$ 未给阻值，闭环增益以元件符号表示。</div></details></div></div>
+<div class="figwrap">
+<svg viewBox="0 0 760 480" width="720" role="img" aria-label="例题P3-五电路重绘">
+  <defs>
+    <marker id="c5a-ar6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="c5a-ar7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#243b53"/></marker>
+  </defs>
+  <text x="20" y="25" font-size="13.5" font-weight="bold" fill="#243b53">P3-五 电路重绘：设 V<tspan baseline-shift="sub" font-size="9">i</tspan> 瞬时为⊕（蓝色⊕/⊖为瞬时极性）</text>
+  <!-- 电源轨 -->
+  <line x1="90" y1="45" x2="610" y2="45" stroke="#243b53" stroke-width="2.5"/>
+  <text x="618" y="50" font-size="13.5" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">CC</tspan></text>
+  <line x1="90" y1="410" x2="610" y2="410" stroke="#243b53" stroke-width="2.5"/>
+  <text x="618" y="415" font-size="13.5" fill="#2b5d9e" font-weight="bold">−V<tspan baseline-shift="sub" font-size="10">CC</tspan></text>
+  <!-- Rc1 / Rc2 -->
+  <line x1="210" y1="45" x2="210" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="202" y="80" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="210" y1="120" x2="210" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <text x="188" y="104" font-size="13" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">C1</tspan></text>
+  <line x1="410" y1="45" x2="410" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="402" y="80" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="410" y1="120" x2="410" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <text x="428" y="104" font-size="13">R<tspan baseline-shift="sub" font-size="9">C2</tspan></text>
+  <!-- T1 -->
+  <line x1="180" y1="185" x2="180" y2="215" stroke="#243b53" stroke-width="3.5"/>
+  <line x1="180" y1="192" x2="210" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="210" y1="170" x2="210" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="180" y1="208" x2="210" y2="235" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5a-ar7)"/>
+  <line x1="210" y1="235" x2="210" y2="270" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="210" cy="150" r="3.5" fill="#243b53"/>
+  <text x="150" y="172" font-size="13.5" font-weight="bold">T1</text>
+  <!-- T2 -->
+  <line x1="380" y1="185" x2="380" y2="215" stroke="#243b53" stroke-width="3.5"/>
+  <line x1="380" y1="192" x2="410" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="380" y1="208" x2="410" y2="235" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5a-ar7)"/>
+  <line x1="410" y1="235" x2="410" y2="270" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="410" cy="170" r="3" fill="#243b53"/>
+  <text x="340" y="172" font-size="13.5" font-weight="bold">T2</text>
+  <!-- 发射极恒流源 -->
+  <line x1="210" y1="270" x2="410" y2="270" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="310" cy="270" r="3.5" fill="#243b53"/>
+  <line x1="310" y1="270" x2="310" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="310,300 328,325 310,350 292,325" fill="#fff" stroke="#243b53" stroke-width="2.2"/>
+  <line x1="310" y1="315" x2="310" y2="338" stroke="#243b53" stroke-width="2" marker-end="url(#c5a-ar7)"/>
+  <line x1="310" y1="350" x2="310" y2="410" stroke="#243b53" stroke-width="2.5"/>
+  <text x="338" y="330" font-size="13">I<tspan baseline-shift="sub" font-size="9">0</tspan></text>
+  <!-- 输入 -->
+  <circle cx="80" cy="200" r="16" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="80" y="206" font-size="13" text-anchor="middle">~</text>
+  <text x="45" y="190" font-size="13.5" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <line x1="80" y1="216" x2="80" y2="230" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="68" y1="230" x2="92" y2="230" stroke="#243b53" stroke-width="2"/>
+  <line x1="72" y1="235" x2="88" y2="235" stroke="#243b53" stroke-width="2"/>
+  <line x1="76" y1="240" x2="84" y2="240" stroke="#243b53" stroke-width="2"/>
+  <line x1="96" y1="200" x2="140" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="180" y1="200" x2="140" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="104" y1="200" x2="128" y2="200" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar6)"/>
+  <!-- 信号线与跨线 -->
+  <path d="M210,150 L394,150 Q410,132 426,150 L560,150" fill="none" stroke="#243b53" stroke-width="2.5"/>
+  <!-- T3（PNP） -->
+  <line x1="560" y1="135" x2="560" y2="165" stroke="#243b53" stroke-width="3.5"/>
+  <line x1="590" y1="112" x2="561" y2="139" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5a-ar7)"/>
+  <line x1="590" y1="45" x2="590" y2="112" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="560" y1="160" x2="590" y2="188" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="590" y1="188" x2="590" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <text x="520" y="168" font-size="13.5" font-weight="bold">T3</text>
+  <!-- 输出与 R1 -->
+  <circle cx="590" cy="225" r="3.5" fill="#243b53"/>
+  <line x1="590" y1="225" x2="650" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="655" cy="225" r="4" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="668" y="230" font-size="13.5" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <line x1="590" y1="225" x2="590" y2="260" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="582" y="260" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="590" y1="300" x2="590" y2="410" stroke="#243b53" stroke-width="2.5"/>
+  <text x="604" y="284" font-size="13">R<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <!-- 反馈网络 R2、R3 -->
+  <line x1="380" y1="200" x2="450" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="450" y1="200" x2="450" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="450" cy="225" r="3.5" fill="#243b53"/>
+  <line x1="450" y1="225" x2="505" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="505" y="217" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="545" y1="225" x2="590" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <text x="525" y="211" font-size="13" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="450" y1="225" x2="450" y2="255" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="442" y="255" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="450" y1="295" x2="450" y2="310" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="438" y1="312" x2="462" y2="312" stroke="#243b53" stroke-width="2"/>
+  <line x1="442" y1="317" x2="458" y2="317" stroke="#243b53" stroke-width="2"/>
+  <line x1="446" y1="322" x2="454" y2="322" stroke="#243b53" stroke-width="2"/>
+  <text x="464" y="278" font-size="13">R<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+  <!-- 电流方向 -->
+  <line x1="210" y1="126" x2="210" y2="143" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar6)"/>
+  <text x="200" y="138" font-size="12" text-anchor="end" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">C1</tspan></text>
+  <line x1="590" y1="318" x2="590" y2="338" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar6)"/>
+  <text x="604" y="332" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+  <line x1="580" y1="225" x2="560" y2="225" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar6)"/>
+  <text x="566" y="241" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+  <!-- 瞬时极性 -->
+  <text x="150" y="185" font-size="16" font-weight="bold" fill="#2b5d9e">⊕</text>
+  <text x="222" y="165" font-size="16" font-weight="bold" fill="#2b5d9e">⊖</text>
+  <text x="540" y="140" font-size="16" font-weight="bold" fill="#2b5d9e">⊖</text>
+  <text x="432" y="185" font-size="16" font-weight="bold" fill="#2b5d9e">⊕</text>
+  <text x="610" y="215" font-size="16" font-weight="bold" fill="#2b5d9e">⊕</text>
+  <!-- 图注 -->
+  <text x="20" y="446" font-size="12.5" fill="#57606a">T1 集电极 → T3 基极（T2 集电极只接 R<tspan baseline-shift="sub" font-size="9">C2</tspan>）；V<tspan baseline-shift="sub" font-size="9">o</tspan> 经 R<tspan baseline-shift="sub" font-size="9">2</tspan>、R<tspan baseline-shift="sub" font-size="9">3</tspan> 分压回到 T2 基极</text>
+  <text x="20" y="466" font-size="12.5" fill="#57606a">输入 V<tspan baseline-shift="sub" font-size="9">i</tspan> 在 T1 基极、反馈在 T2 基极：差分对两侧串联比较；输出取 V<tspan baseline-shift="sub" font-size="9">o</tspan>：电压取样</text>
+</svg>
+</div>
+<p><b>读图复盘（P3-五）</b>：正向通路是 T1 基极 → T1 集电极（反相）→ T3 基极 → T3 集电极（再反相）→ $V_o$，所以 $V_o$ 与 $V_i$ 同相。反馈网络 R2、R3 在输出端并联取 $V_o$、分压后送回 T2 基极，因此是<b>电压取样</b>；输入 $V_i$ 在 T1 基极、反馈电压在 T2 基极，差分对用 $v_{b1}-v_{b2}$ 比较，是<b>串联比较</b>。设 $V_i\oplus$：$V_{B1}\oplus\to V_{C1}\ominus\to V_{B3}\ominus\to V_o\oplus\to V_{B2}\oplus$，净输入 $v_{b1}-v_{b2}$ 被削弱，故为<b>电压串联负反馈</b>。深度负反馈下 $v_{b1}\approx v_{b2}$，所以 $V_i\approx V_o\dfrac{R_3}{R_2+R_3}$，得 $A_{vf}=\dfrac{V_o}{V_i}=1+\dfrac{R_2}{R_3}$。</p>
+
+<div class="ex" id="ex-P1-三"><div class="ex-hd"><b>例（2014 秋 A 卷 · 计算）</b></div><div class="ex-bd"><div class="stem"><p>由三极管和理想运放组成的反馈放大器如图所示（$R_{c1}$、$R_{c2}$、$R_1$、$R_{b1}$、$R_{b2}$、$R_2$ 组成电路，$T_1$、$T_2$ 接成差分输入级，运放输出 $V_o$ 经 $R_2$ 反馈到 $T_2$ 基极，$V_i$ 经 $R_{b1}$ 加到 $T_1$ 基极）。(1) 指出其中的反馈支路，并判断反馈类型（即输出端是电压采样还是电流采样，输入端是并联反馈还是串联反馈）；(2) 在深度负反馈的假定下，求放大器的电压增益。</p>
+<figure class="fig"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>反馈支路为 $R_2$ 和 $R_{b2}$，输出端为电压采样、输入端为串联反馈（电压串联负反馈）；$F_V=\dfrac{R_{b2}}{R_{b2}+R_2}$，$A_{Vf}=\dfrac{V_o}{V_i}=\dfrac{1}{F_V}=\dfrac{R_{b2}+R_2}{R_{b2}}$</div></details></div></div>
+<div class="figwrap">
+<svg viewBox="0 0 860 570" width="800" role="img" aria-label="例题P1-三电路重绘">
+  <defs>
+    <marker id="c5a-ar8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="c5a-ar9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#243b53"/></marker>
+  </defs>
+  <text x="20" y="25" font-size="13.5" font-weight="bold" fill="#243b53">P1-三 电路重绘：设 V<tspan baseline-shift="sub" font-size="9">i</tspan> 瞬时为⊕（蓝色⊕/⊖为瞬时极性）</text>
+  <!-- 电源轨 -->
+  <line x1="80" y1="45" x2="720" y2="45" stroke="#243b53" stroke-width="2.5"/>
+  <text x="728" y="50" font-size="13.5" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">CC</tspan></text>
+  <line x1="80" y1="470" x2="720" y2="470" stroke="#243b53" stroke-width="2.5"/>
+  <text x="728" y="475" font-size="13.5" fill="#2b5d9e" font-weight="bold">−V<tspan baseline-shift="sub" font-size="10">CC</tspan></text>
+  <!-- R1 偏置 -->
+  <line x1="170" y1="45" x2="170" y2="150" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="162" y="150" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="170" y1="190" x2="170" y2="365" stroke="#243b53" stroke-width="2.5"/>
+  <text x="184" y="175" font-size="13">R<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <!-- Rc1 / Rc2 -->
+  <line x1="220" y1="45" x2="220" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="212" y="80" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="220" y1="120" x2="220" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <text x="238" y="104" font-size="13">R<tspan baseline-shift="sub" font-size="9">C1</tspan></text>
+  <line x1="460" y1="45" x2="460" y2="80" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="452" y="80" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="460" y1="120" x2="460" y2="155" stroke="#243b53" stroke-width="2.5"/>
+  <text x="478" y="104" font-size="13">R<tspan baseline-shift="sub" font-size="9">C2</tspan></text>
+  <!-- T1 -->
+  <line x1="190" y1="210" x2="190" y2="240" stroke="#243b53" stroke-width="3.5"/>
+  <line x1="190" y1="218" x2="220" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="220" y1="195" x2="220" y2="185" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="190" y1="232" x2="220" y2="258" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5a-ar9)"/>
+  <line x1="220" y1="258" x2="220" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="220" cy="185" r="3.5" fill="#243b53"/>
+  <text x="140" y="265" font-size="13.5" font-weight="bold">T1</text>
+  <!-- T2 -->
+  <line x1="430" y1="210" x2="430" y2="240" stroke="#243b53" stroke-width="3.5"/>
+  <line x1="430" y1="218" x2="460" y2="195" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="460" y1="195" x2="460" y2="155" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="430" y1="232" x2="460" y2="258" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5a-ar9)"/>
+  <line x1="460" y1="258" x2="460" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="460" cy="155" r="3.5" fill="#243b53"/>
+  <text x="395" y="265" font-size="13.5" font-weight="bold">T2</text>
+  <!-- 输入 -->
+  <circle cx="55" cy="225" r="16" fill="none" stroke="#243b53" stroke-width="2.2"/>
+  <text x="55" y="231" font-size="13" text-anchor="middle">~</text>
+  <text x="22" y="215" font-size="13.5" fill="#2b5d9e" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <line x1="55" y1="241" x2="55" y2="252" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="43" y1="252" x2="67" y2="252" stroke="#243b53" stroke-width="2"/>
+  <line x1="47" y1="257" x2="63" y2="257" stroke="#243b53" stroke-width="2"/>
+  <line x1="51" y1="262" x2="59" y2="262" stroke="#243b53" stroke-width="2"/>
+  <line x1="71" y1="225" x2="100" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="75" y1="225" x2="96" y2="225" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar8)"/>
+  <text x="76" y="212" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+  <rect x="100" y="217" width="50" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="125" y="210" font-size="12.5" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">b1</tspan></text>
+  <path d="M150,225 L157,225 Q170,207 183,225 L190,225" fill="none" stroke="#243b53" stroke-width="2.5"/>
+  <!-- T3 恒流源 -->
+  <line x1="220" y1="300" x2="460" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="370" cy="300" r="3.5" fill="#243b53"/>
+  <line x1="370" y1="300" x2="370" y2="332" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="340" y1="350" x2="340" y2="380" stroke="#243b53" stroke-width="3.5"/>
+  <line x1="340" y1="357" x2="370" y2="332" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="340" y1="373" x2="370" y2="398" stroke="#243b53" stroke-width="2.5" marker-end="url(#c5a-ar9)"/>
+  <line x1="370" y1="398" x2="370" y2="405" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="362" y="405" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="370" y1="445" x2="370" y2="470" stroke="#243b53" stroke-width="2.5"/>
+  <text x="385" y="430" font-size="13">R<tspan baseline-shift="sub" font-size="9">e</tspan></text>
+  <text x="300" y="342" font-size="13.5" font-weight="bold">T3</text>
+  <line x1="370" y1="308" x2="370" y2="326" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar8)"/>
+  <text x="384" y="320" font-size="12" fill="#c0392b">I<tspan baseline-shift="sub" font-size="9">0</tspan></text>
+  <!-- 偏置节点与二极管 -->
+  <line x1="170" y1="365" x2="300" y2="365" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="300" y1="365" x2="340" y2="365" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="170" cy="365" r="3.5" fill="#243b53"/>
+  <line x1="170" y1="365" x2="170" y2="400" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="155,400 185,400 170,425" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="152" y1="425" x2="188" y2="425" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="170" y1="425" x2="170" y2="470" stroke="#243b53" stroke-width="2.5"/>
+  <text x="196" y="416" font-size="13">D</text>
+  <!-- 运放 -->
+  <polygon points="630,140 630,200 740,170" fill="#f6f8fa" stroke="#243b53" stroke-width="2.2"/>
+  <text x="648" y="160" font-size="13">+</text>
+  <text x="648" y="191" font-size="13">−</text>
+  <text x="682" y="176" font-size="14" font-weight="bold">A</text>
+  <!-- T2 集电极到 + 输入 -->
+  <line x1="460" y1="155" x2="630" y2="155" stroke="#243b53" stroke-width="2.5"/>
+  <!-- T1 集电极到 − 输入，跨过 T2 集电极竖线 -->
+  <path d="M220,185 L444,185 Q460,168 476,185 L630,185" fill="none" stroke="#243b53" stroke-width="2.5"/>
+  <!-- 输出与反馈 -->
+  <line x1="740" y1="170" x2="820" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="820" cy="170" r="3.5" fill="#243b53"/>
+  <text x="828" y="176" font-size="13.5" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <line x1="820" y1="170" x2="820" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="820" y1="225" x2="650" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="610" y="217" width="40" height="16" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="610" y1="225" x2="520" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <text x="630" y="252" font-size="13" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="700" y1="225" x2="678" y2="225" stroke="#c0392b" stroke-width="2" marker-end="url(#c5a-ar8)"/>
+  <text x="690" y="241" font-size="12" fill="#c0392b">i<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+  <circle cx="520" cy="225" r="3.5" fill="#243b53"/>
+  <line x1="430" y1="225" x2="520" y2="225" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="520" y1="225" x2="520" y2="245" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="512" y="245" width="16" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="520" y1="285" x2="520" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="508" y1="302" x2="532" y2="302" stroke="#243b53" stroke-width="2"/>
+  <line x1="512" y1="307" x2="528" y2="307" stroke="#243b53" stroke-width="2"/>
+  <line x1="516" y1="312" x2="524" y2="312" stroke="#243b53" stroke-width="2"/>
+  <text x="534" y="270" font-size="13">R<tspan baseline-shift="sub" font-size="9">b2</tspan></text>
+  <!-- 瞬时极性 -->
+  <text x="155" y="205" font-size="16" font-weight="bold" fill="#2b5d9e">⊕</text>
+  <text x="232" y="175" font-size="16" font-weight="bold" fill="#2b5d9e">⊖</text>
+  <text x="472" y="143" font-size="16" font-weight="bold" fill="#2b5d9e">⊕</text>
+  <text x="500" y="210" font-size="16" font-weight="bold" fill="#2b5d9e">⊕</text>
+  <text x="832" y="162" font-size="16" font-weight="bold" fill="#2b5d9e">⊕</text>
+  <!-- 图注 -->
+  <text x="20" y="510" font-size="12.5" fill="#57606a">T1 集电极⊖、T2 集电极⊕ → 运放输出 V<tspan baseline-shift="sub" font-size="9">o</tspan>⊕；反馈回 T2 基极⊕，差分净输入被削弱 → 负反馈</text>
+  <text x="20" y="532" font-size="12.5" fill="#57606a">反馈网络 R<tspan baseline-shift="sub" font-size="9">2</tspan>、R<tspan baseline-shift="sub" font-size="9">b2</tspan>：V<tspan baseline-shift="sub" font-size="9">o</tspan> 经 R<tspan baseline-shift="sub" font-size="9">2</tspan> 分压回 T2 基极；T1、T2 基极串联比较；输出取 V<tspan baseline-shift="sub" font-size="9">o</tspan>（电压取样）</text>
+</svg>
+</div>
+<p><b>读图复盘（P1-三）</b>：反馈网络是 R2 和 Rb2——R2 从运放输出 $V_o$ 取样，Rb2 把分压送回 T2 基极，所以输出端是<b>电压取样</b>、输入端是<b>串联比较</b>。设 $V_i\oplus$：T1 集电极 $\ominus$、T2 集电极 $\oplus$，运放同相端升高、反相端降低，$V_o\oplus$；$V_o\oplus$ 经 R2、Rb2 分压使 T2 基极 $\oplus$，差分净输入 $v_{b1}-v_{b2}$ 被削弱，故为<b>电压串联负反馈</b>。深度负反馈下 $v_{b1}\approx v_{b2}$：$V_i\approx V_{fb}=V_o\dfrac{R_{b2}}{R_2+R_{b2}}$，于是 $A_{Vf}=\dfrac{V_o}{V_i}=\dfrac{R_2+R_{b2}}{R_{b2}}=1+\dfrac{R_2}{R_{b2}}$。</p>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-c4c.html" title="共射放大器的 fL/fH 与增益带宽积：电容定上下沿">← 上一知识点</a><a class="pager-home" href="ch5.html">第五章 目录</a><a href="card-c5b.html" title="深度负反馈求增益：认组态 → 读 F → Af≈1/F">下一知识点 →</a></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

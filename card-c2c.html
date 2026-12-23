@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d9e">
+<title>第 3 个知识点 · FET 放大电路：先定 Q 点，再换成小信号模型 · 第二章 · 线性电子线路</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/template.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};</script>
+</head>
+<body data-chapter="ch2" data-card="c2c">
+<header class="sitebar"><div class="bar">
+<a class="brand" href="index.html">线性电子线路 · 解题模型</a>
+<nav class="navlinks" aria-label="站点导航">
+<a href="index.html">首页</a>
+<a href="favorites.html">收藏夹 <span class="fav-badge fav-count">0</span></a>
+</nav>
+<div class="pickers">
+<label class="pick"><span>章节</span><select data-pick-chapter aria-label="选择章节"><option value="">选择章节</option></select></label>
+<label class="pick"><span>知识点</span><select data-pick-card aria-label="选择知识点"><option value="">选择知识点</option></select></label>
+</div>
+</div></header><div class="wrap">
+<div class="cardpage">
+<div class="cardtop"><button class="star-btn" type="button" data-star="c2c" aria-pressed="false" aria-label="收藏：FET 放大电路：先定 Q 点，再换成小信号模型" title="收藏这个知识点"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="starbg" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.36l-5.7 3.01 1.09-6.36-4.62-4.5 6.38-.93z"/></svg></button><div class="cardmeta"><div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><a href="ch2.html">第二章 基本放大电路</a></div><div class="pos">第二章 · 第 3 / 4 个知识点</div></div></div>
+<div class="kp" id="c2c">
+<h3>FET 放大电路：先定 Q 点，再换成小信号模型</h3>
+<p class="lead"><b>一句话：FET 放大电路的分析流程与 BJT 完全同构——直流先定 Q 点，交流把管子换成「受控电流源 $g_m v_{gs}$ ∥ $r_{ds}$」</b>。唯一的本质区别：栅极几乎不取电流，所以<b>输入电阻可以做到极大</b>；而 $g_m$ 偏小，共源增益一般只有 10$^1$ 量级。</p>
+
+<div class="sub">
+<h4><span class="no">(1)</span>它是什么：偏置 + 耦合 + 旁路，各司其职</h4>
+<div class="figwrap">
+<svg viewBox="0 0 660 368" width="620" role="img" aria-label="分压式偏置共源放大电路">
+  <defs><marker id="c2c-ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <line x1="140" y1="36" x2="560" y2="36" stroke="#243b53" stroke-width="2.5"/>
+  <text x="566" y="41" font-size="13.5" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">DD</tspan></text>
+  <!-- 分压上偏置 -->
+  <line x1="240" y1="36" x2="240" y2="60" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="231" y="60" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="240" y1="100" x2="240" y2="124" stroke="#243b53" stroke-width="2.5"/>
+  <text x="252" y="84" font-size="13">R<tspan baseline-shift="sub" font-size="9">G1</tspan></text>
+  <!-- 栅极节点 -->
+  <circle cx="240" cy="124" r="3" fill="#243b53"/>
+  <!-- 分压下偏置 -->
+  <line x1="240" y1="124" x2="240" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="231" y="140" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="240" y1="180" x2="240" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="252" y="164" font-size="13">R<tspan baseline-shift="sub" font-size="9">G2</tspan></text>
+  <!-- 输入耦合 -->
+  <circle cx="80" cy="124" r="14" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="80" y="129" font-size="12" text-anchor="middle">V<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+  <line x1="94" y1="124" x2="150" y2="124" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="154" y1="112" x2="154" y2="136" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="161" y1="112" x2="161" y2="136" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="161" y1="124" x2="240" y2="124" stroke="#243b53" stroke-width="2.5"/>
+  <text x="148" y="104" font-size="12">C<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <!-- 栅极引线 -->
+  <line x1="240" y1="124" x2="306" y2="124" stroke="#243b53" stroke-width="2.5"/>
+  <!-- NMOS 增强型符号 -->
+  <line x1="320" y1="36" x2="320" y2="50" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="311" y="50" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="334" y="74" font-size="13">R<tspan baseline-shift="sub" font-size="9">D</tspan></text>
+  <line x1="320" y1="90" x2="320" y2="112" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="320" cy="96" r="3" fill="#243b53"/>
+  <line x1="310" y1="114" x2="330" y2="114" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="312" y1="122" x2="328" y2="122" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="314" y1="130" x2="326" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="306" y1="112" x2="306" y2="134" stroke="#243b53" stroke-width="2.2"/>
+  <text x="296" y="150" font-size="12" text-anchor="middle">G</text>
+  <text x="336" y="118" font-size="12">D</text>
+  <text x="336" y="162" font-size="12">S</text>
+  <text x="350" y="132" font-size="11.5" fill="#57606a">增强型 NMOS</text>
+  <line x1="320" y1="132" x2="320" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <!-- 源极 -->
+  <circle cx="320" cy="170" r="3" fill="#243b53"/>
+  <line x1="320" y1="170" x2="320" y2="186" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="311" y="186" width="18" height="38" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="320" y1="224" x2="320" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="334" y="208" font-size="13">R<tspan baseline-shift="sub" font-size="9">S</tspan></text>
+  <line x1="320" y1="170" x2="420" y2="170" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="420" y1="170" x2="420" y2="196" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="406" y1="200" x2="434" y2="200" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="406" y1="208" x2="434" y2="208" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="420" y1="208" x2="420" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="440" y="208" font-size="13">C<tspan baseline-shift="sub" font-size="9">S</tspan></text>
+  <!-- 输出耦合 -->
+  <line x1="320" y1="96" x2="370" y2="96" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="374" y1="84" x2="374" y2="108" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="381" y1="84" x2="381" y2="108" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="381" y1="96" x2="450" y2="96" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="450" cy="96" r="3" fill="#243b53"/>
+  <text x="456" y="90" font-size="13.5" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <line x1="450" y1="96" x2="450" y2="114" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="441" y="114" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="450" y1="154" x2="450" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="464" y="138" font-size="13">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <!-- 输入源负端接地 -->
+  <line x1="80" y1="138" x2="80" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <!-- 地 -->
+  <line x1="80" y1="300" x2="560" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="320" y1="300" x2="320" y2="314" stroke="#243b53" stroke-width="2"/>
+  <line x1="306" y1="314" x2="334" y2="314" stroke="#243b53" stroke-width="2"/>
+  <line x1="312" y1="320" x2="328" y2="320" stroke="#243b53" stroke-width="2"/>
+  <line x1="318" y1="326" x2="322" y2="326" stroke="#243b53" stroke-width="2"/>
+  <text x="20" y="348" font-size="12.5" fill="#57606a">偏置三件套：R<tspan baseline-shift="sub" font-size="9">G1</tspan> / R<tspan baseline-shift="sub" font-size="9">G2</tspan> 分压定 V<tspan baseline-shift="sub" font-size="9">G</tspan>，R<tspan baseline-shift="sub" font-size="9">S</tspan> 定 I<tspan baseline-shift="sub" font-size="9">DQ</tspan>（直流负反馈稳 Q 点），R<tspan baseline-shift="sub" font-size="9">D</tspan> 把电流变化变成电压输出</text>
+</svg>
+</div>
+<p class="note"><span class="tag">读图</span>电容的两个身份：<b>耦合电容 $C_1,C_2$</b>——直流下断开（前后级 Q 点互不干扰），交流下短路（信号畅通）；<b>旁路电容 $C_S$</b>——直流下断开（$R_S$ 照常稳 Q 点），交流下把 $R_S$ 短路（不让它白白吃掉增益）。<b>画两种通路的口诀</b>：直流通路 = 电容全部断开、信号源置零；交流通路 = 电容全部短路、直流电压源对地短路。三种组态按"输入—输出—公共端"分：共源（栅入漏出，反相放大）、共漏（栅入源出，跟随）、共栅（源入漏出，同相高频）。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(2)</span>怎么简化成模型：从端口方程到 $g_m v_{gs}$ 电流源</h4>
+<p>把 FET 看成双端口网络（输入口 G–S，输出口 D–S），栅极电流恒为 0，漏极电流由端口电压决定：</p>
+<div class="formula-key"><span class="fname">端口方程</span>$i_G=0\,$（依据：栅极被绝缘层或反偏 PN 结隔断，任何情况下栅流 $\approx 0$）；$\quad i_D=f(v_{GS},\,v_{DS})$</div>
+<p><b>推导链</b>：管子已偏置在静态工作点 Q（$V_{GSQ},I_{DQ},V_{DSQ}$），在其上叠加小交流信号。在 Q 点附近做<b>泰勒展开、只取一次项</b>（依据：小信号条件 $|v_{gs}|\ll 2\,|V_{GSQ}-V_T|$，平方律的二次项 $\propto v_{gs}^2$ 可以扔掉——这正是"线性等效条件"）：</p>
+<div class="formula-key"><span class="fname">低频小信号模型方程</span>$i_d=\dfrac{\partial i_D}{\partial v_{GS}}\Big|_Q v_{gs}+\dfrac{\partial i_D}{\partial v_{DS}}\Big|_Q v_{ds}=g_m v_{gs}+\dfrac{v_{ds}}{r_{ds}}$
+<br>跨导 $g_m=\dfrac{\partial i_D}{\partial v_{GS}}\Big|_Q$；输出电阻 $r_{ds}=\dfrac{\partial v_{DS}}{\partial i_D}\Big|_Q$（依据：恒流区曲线随 $v_{DS}$ 增大微微上翘——沟道长度调制；$r_{ds}$ 有限但大，几十 kΩ 起）</div>
+<div class="figwrap">
+<svg viewBox="0 0 660 230" width="620" role="img" aria-label="从双端口到小信号模型">
+  <defs><marker id="c2c-ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+  <marker id="c2c-ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#57606a"/></marker></defs>
+  <!-- 左：双端口 -->
+  <rect x="60" y="55" width="150" height="120" rx="10" fill="#eef3fa" stroke="#2b5d9e" stroke-width="2.5"/>
+  <text x="135" y="85" font-size="14" text-anchor="middle" fill="#2b5d9e" font-weight="bold">FET 双端口</text>
+  <text x="135" y="112" font-size="13" text-anchor="middle">i<tspan baseline-shift="sub" font-size="9">G</tspan> = 0</text>
+  <text x="135" y="136" font-size="13" text-anchor="middle">i<tspan baseline-shift="sub" font-size="9">D</tspan> = f(v<tspan baseline-shift="sub" font-size="9">GS</tspan>, v<tspan baseline-shift="sub" font-size="9">DS</tspan>)</text>
+  <line x1="40" y1="75" x2="60" y2="75" stroke="#243b53" stroke-width="2.5"/><text x="26" y="79" font-size="12">G</text>
+  <line x1="210" y1="75" x2="230" y2="75" stroke="#243b53" stroke-width="2.5"/><text x="236" y="79" font-size="12">D</text>
+  <line x1="40" y1="155" x2="60" y2="155" stroke="#243b53" stroke-width="2.5"/><text x="26" y="159" font-size="12">S</text>
+  <line x1="210" y1="155" x2="230" y2="155" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="230" y1="75" x2="230" y2="155" stroke="#243b53" stroke-width="0"/>
+  <!-- 中间箭头 -->
+  <line x1="245" y1="115" x2="330" y2="115" stroke="#57606a" stroke-width="2" marker-end="url(#c2c-ar3)"/>
+  <text x="288" y="100" font-size="11.5" text-anchor="middle" fill="#57606a">Q 点附近</text>
+  <text x="288" y="138" font-size="11.5" text-anchor="middle" fill="#57606a">泰勒取一次项</text>
+  <!-- 右：模型 -->
+  <text x="392" y="108" font-size="13" text-anchor="end">G</text>
+  <text x="596" y="80" font-size="13">D</text>
+  <text x="596" y="156" font-size="13">S</text>
+  <!-- G 只留开路端（不接进受控源）+ 控制电压 -->
+  <line x1="400" y1="115" x2="424" y2="115" stroke="#243b53" stroke-width="2.5"/>
+  <text x="438" y="86" font-size="12" fill="#57606a" text-anchor="end">G–S 开路（i<tspan baseline-shift="sub" font-size="9">g</tspan> = 0）</text>
+  <line x1="410" y1="115" x2="410" y2="175" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <line x1="410" y1="175" x2="585" y2="175" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <line x1="585" y1="175" x2="585" y2="156" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="440" y="192" font-size="12" fill="#c0392b">v<tspan baseline-shift="sub" font-size="9">gs</tspan>（控制量，+ 在 G）</text>
+  <!-- 受控源：D→S（向下；v_gs>0 时 i_d 从 D 流向 S）-->
+  <circle cx="455" cy="115" r="17" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="455" y1="106" x2="455" y2="126" stroke="#c0392b" stroke-width="2" marker-end="url(#c2c-ar2)"/>
+  <text x="416" y="62" font-size="13.5" fill="#c0392b" font-weight="bold">g<tspan baseline-shift="sub" font-size="10">m</tspan>v<tspan baseline-shift="sub" font-size="10">gs</tspan></text>
+  <line x1="455" y1="98" x2="455" y2="70" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="455" y1="70" x2="585" y2="70" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="455" y1="132" x2="455" y2="155" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="455" y1="155" x2="585" y2="155" stroke="#243b53" stroke-width="2.5"/>
+  <!-- rds：并接 D–S -->
+  <line x1="585" y1="70" x2="585" y2="100" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="576" y="100" width="18" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="585" y1="130" x2="585" y2="155" stroke="#243b53" stroke-width="2.5"/>
+  <text x="566" y="119" font-size="13" text-anchor="end">r<tspan baseline-shift="sub" font-size="9">ds</tspan></text>
+  <text x="20" y="215" font-size="12" fill="#57606a">受控电流源从 D 指向 S：v<tspan baseline-shift="sub" font-size="9">gs</tspan> &gt; 0 时 i<tspan baseline-shift="sub" font-size="9">d</tspan> 从 D 流向 S（与 BJT 的 βi<tspan baseline-shift="sub" font-size="9">b</tspan> 同一地位）</text>
+</svg>
+</div>
+<p class="note"><span class="tag">关键</span>不同类型的 FET（JFET / 增强型 / 耗尽型 MOS），只要偏置在<b>饱和电流区</b>，小信号模型<b>完全相同</b>，区别只在 $g_m$ 的算法（代入各自的转移特性方程求导）。工作组态（共源/共漏/共栅）也不影响模型本身——只影响你把哪个端接输入、哪个端接输出。</p>
+<p><b>$g_m$ 怎么算</b>：对转移特性方程在 Q 点求导（几何意义：转移特性曲线上 Q 点切线的斜率）。</p>
+<div class="figwrap">
+<svg viewBox="0 0 560 268" width="520" role="img" aria-label="gm 是转移特性在 Q 点的斜率">
+  <defs><marker id="c2c-ar4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#57606a"/></marker></defs>
+  <line x1="70" y1="210" x2="520" y2="210" stroke="#243b53" stroke-width="2" marker-end="url(#c2c-ar4)"/>
+  <line x1="70" y1="210" x2="70" y2="20" stroke="#243b53" stroke-width="2" marker-end="url(#c2c-ar4)"/>
+  <text x="508" y="232" font-size="13">v<tspan baseline-shift="sub" font-size="9">GS</tspan></text>
+  <text x="42" y="28" font-size="13">i<tspan baseline-shift="sub" font-size="9">D</tspan></text>
+  <path d="M150,210 C 200,196 275,152 350,60 C 385,26 430,17 480,14" fill="none" stroke="#2b5d9e" stroke-width="2.5"/>
+  <line x1="150" y1="210" x2="150" y2="90" stroke="#2e8b6f" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="150" y="232" font-size="12" text-anchor="middle" fill="#2e8b6f">V<tspan baseline-shift="sub" font-size="9">T</tspan>（或 V<tspan baseline-shift="sub" font-size="9">P0</tspan>）</text>
+  <line x1="300" y1="210" x2="300" y2="105" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <line x1="70" y1="105" x2="300" y2="105" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="300" y="232" font-size="12" text-anchor="middle">V<tspan baseline-shift="sub" font-size="9">GSQ</tspan></text>
+  <text x="36" y="109" font-size="12">I<tspan baseline-shift="sub" font-size="9">DQ</tspan></text>
+  <line x1="230" y1="203" x2="370" y2="7" stroke="#c0392b" stroke-width="2"/>
+  <circle cx="300" cy="105" r="4" fill="#c0392b"/>
+  <text x="266" y="128" font-size="12.5" fill="#c0392b" font-weight="bold">Q</text>
+  <text x="376" y="52" font-size="13" fill="#c0392b" font-weight="bold">切线斜率 = g<tspan baseline-shift="sub" font-size="9">m</tspan></text>
+  <text x="88" y="168" font-size="12.5" fill="#2b5d9e">平方律</text>
+  <text x="88" y="186" font-size="12.5" fill="#2b5d9e">转移特性</text>
+  <text x="90" y="252" font-size="12" fill="#57606a">同一根曲线，Q 点不同 → 斜率（g<tspan baseline-shift="sub" font-size="9">m</tspan>）不同</text>
+</svg>
+</div>
+<div class="formula-key"><span class="fname">JFET（平方律求导）</span>由 $I_D=I_{DSS}\left(1-\dfrac{V_{GS}}{V_{P0}}\right)^2$（$V_{P0}$ 为夹断电压，N 沟道取负值）：
+$$g_m=\dfrac{\partial I_D}{\partial V_{GS}}\Big|_Q=\dfrac{2 I_{DSS}}{|V_{P0}|}\left(1-\frac{V_{GSQ}}{V_{P0}}\right)=\dfrac{2\sqrt{I_{DSS}\,I_{DQ}}}{|V_{P0}|}$$
+（第二步：把 $1-V_{GSQ}/V_{P0}=\sqrt{I_{DQ}/I_{DSS}}$ 代回——已知 $I_{DQ}$ 时用这式更快）</div>
+<div class="formula-key"><span class="fname">增强型 MOS（平方律求导）</span>由 $I_D=\dfrac{K}{2}(V_{GS}-V_T)^2$：
+$$g_m=\dfrac{\partial I_D}{\partial V_{GS}}\Big|_Q=K\,(V_{GSQ}-V_T)=\sqrt{2K\,I_{DQ}}$$
+（若教材写成 $I_D=I_{DO}\left(1-\dfrac{V_{GS}}{V_{GSth}}\right)^2$，则 $g_m=2I_{DO}\left(1-\dfrac{V_{GSQ}}{V_{GSth}}\right)=\sqrt{2I_{DO}I_{DQ}}$，同一回事换参数名）</div>
+<p class="note"><span class="tag">对比 BJT</span>① $g_m$ 由 <b>Q 点</b>决定——所以 FET 放大器仍然"必须先直流、后交流"；② 与 BJT 不同，FET 的 $g_m$ 还与<b>器件参数</b>（$I_{DSS},V_{P0}$ 或 $K$）有关，而 BJT 的 $g_m=I_C/V_T$ 只看 Q 点；③ FET 的 $g_m$ 一般小（$10^{-2}$ S 量级），故共源增益通常远小于共射。</p>
+</div>
+
+<div class="sub">
+<h4><span class="no">(3)</span>模型怎么用：偏置求 Q 点 → 求 g_m → 换模型算增益</h4>
+<p>两种经典偏置电路，都是"<b>栅极回路写 V_GS，转移特性写 I_D，联立平方律</b>"：</p>
+<div class="figwrap">
+<svg viewBox="0 0 660 312" width="620" role="img" aria-label="自偏压与分压式偏置直流通路">
+  <!-- 面板A 自偏压 -->
+  <g transform="translate(20,30)">
+    <text x="120" y="-8" font-size="14" text-anchor="middle" fill="#2b5d9e" font-weight="bold">自偏压（栅极经 R<tspan baseline-shift="sub" font-size="10">G</tspan> 接地）</text>
+    <line x1="60" y1="40" x2="180" y2="40" stroke="#243b53" stroke-width="2.5"/>
+    <text x="186" y="45" font-size="12.5" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="9">DD</tspan></text>
+    <line x1="120" y1="40" x2="120" y2="56" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="112" y="56" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="120" y1="86" x2="120" y2="110" stroke="#243b53" stroke-width="2.5"/>
+    <text x="132" y="75" font-size="12">R<tspan baseline-shift="sub" font-size="9">D</tspan></text>
+    <line x1="120" y1="110" x2="120" y2="150" stroke="#243b53" stroke-width="4.5"/>
+    <line x1="120" y1="130" x2="70" y2="130" stroke="#243b53" stroke-width="2.5"/>
+    <line x1="116" y1="126" x2="120" y2="130" stroke="#243b53" stroke-width="0"/>
+    <line x1="70" y1="130" x2="70" y2="150" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="62" y="150" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="70" y1="180" x2="70" y2="210" stroke="#243b53" stroke-width="2.5"/>
+    <text x="40" y="170" font-size="12">R<tspan baseline-shift="sub" font-size="9">G</tspan></text>
+    <text x="128" y="124" font-size="11.5">D</text><text x="128" y="158" font-size="11.5">S</text>
+    <line x1="120" y1="150" x2="120" y2="170" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="112" y="170" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="120" y1="200" x2="120" y2="210" stroke="#243b53" stroke-width="2.5"/>
+    <text x="132" y="190" font-size="12">R<tspan baseline-shift="sub" font-size="9">S</tspan></text>
+    <line x1="70" y1="210" x2="180" y2="210" stroke="#243b53" stroke-width="2.5"/>
+    <text x="120" y="246" font-size="13" text-anchor="middle">栅极直流电位 = 0（R<tspan baseline-shift="sub" font-size="9">G</tspan> 上无电流）</text>
+    <text x="120" y="268" font-size="13.5" text-anchor="middle" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">GS</tspan> = −I<tspan baseline-shift="sub" font-size="9">D</tspan>·R<tspan baseline-shift="sub" font-size="9">S</tspan></text>
+  </g>
+  <!-- 面板B 分压式 -->
+  <g transform="translate(330,30)">
+    <text x="140" y="-8" font-size="14" text-anchor="middle" fill="#2b5d9e" font-weight="bold">分压式偏置（R<tspan baseline-shift="sub" font-size="10">G1</tspan> / R<tspan baseline-shift="sub" font-size="10">G2</tspan> 分压）</text>
+    <line x1="60" y1="40" x2="220" y2="40" stroke="#243b53" stroke-width="2.5"/>
+    <text x="226" y="45" font-size="12.5" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="9">DD</tspan></text>
+    <line x1="100" y1="40" x2="100" y2="56" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="92" y="56" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="100" y1="86" x2="100" y2="110" stroke="#243b53" stroke-width="2.5"/>
+    <text x="66" y="76" font-size="12">R<tspan baseline-shift="sub" font-size="9">G1</tspan></text>
+    <circle cx="100" cy="110" r="3" fill="#243b53"/>
+    <line x1="100" y1="110" x2="100" y2="126" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="92" y="126" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="100" y1="156" x2="100" y2="210" stroke="#243b53" stroke-width="2.5"/>
+    <text x="66" y="146" font-size="12">R<tspan baseline-shift="sub" font-size="9">G2</tspan></text>
+    <line x1="170" y1="40" x2="170" y2="56" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="162" y="56" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="170" y1="86" x2="170" y2="110" stroke="#243b53" stroke-width="2.5"/>
+    <text x="182" y="75" font-size="12">R<tspan baseline-shift="sub" font-size="9">D</tspan></text>
+    <line x1="170" y1="110" x2="170" y2="150" stroke="#243b53" stroke-width="4.5"/>
+    <line x1="170" y1="130" x2="100" y2="130" stroke="#243b53" stroke-width="2.5"/>
+    <text x="134" y="122" font-size="11.5" fill="#57606a">G</text>
+    <text x="178" y="124" font-size="11.5">D</text><text x="178" y="158" font-size="11.5">S</text>
+    <line x1="170" y1="150" x2="170" y2="170" stroke="#243b53" stroke-width="2.5"/>
+    <rect x="162" y="170" width="16" height="30" fill="#fff" stroke="#243b53" stroke-width="2"/>
+    <line x1="170" y1="200" x2="170" y2="210" stroke="#243b53" stroke-width="2.5"/>
+    <text x="182" y="190" font-size="12">R<tspan baseline-shift="sub" font-size="9">S</tspan></text>
+    <line x1="60" y1="210" x2="220" y2="210" stroke="#243b53" stroke-width="2.5"/>
+    <text x="140" y="246" font-size="13" text-anchor="middle">栅极电流为 0 → R<tspan baseline-shift="sub" font-size="9">G1</tspan>、R<tspan baseline-shift="sub" font-size="9">G2</tspan> 纯分压</text>
+    <text x="140" y="268" font-size="13.5" text-anchor="middle" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="9">G</tspan> = V<tspan baseline-shift="sub" font-size="9">DD</tspan>·R<tspan baseline-shift="sub" font-size="9">G2</tspan>/(R<tspan baseline-shift="sub" font-size="9">G1</tspan>+R<tspan baseline-shift="sub" font-size="9">G2</tspan>)，V<tspan baseline-shift="sub" font-size="9">GS</tspan> = V<tspan baseline-shift="sub" font-size="9">G</tspan> − I<tspan baseline-shift="sub" font-size="9">D</tspan>·R<tspan baseline-shift="sub" font-size="9">S</tspan></text>
+  </g>
+</svg>
+</div>
+<p><b>完整三步（每步依据）</b>：</p>
+<p><b>① 直流通路求 Q 点</b>：把偏置直线 $V_{GS}=V_G-I_D R_S$（自偏压取 $V_G=0$）代入转移特性方程（JFET：$I_D=I_{DSS}(1-V_{GS}/V_{P0})^2$；增强 MOS：$I_D=\frac{K}{2}(V_{GS}-V_T)^2$）——一个关于 $I_D$ 的一元方程，解出 $I_{DQ},V_{GSQ}$，再由外电路 $V_{DSQ}=V_{DD}-I_{DQ}(R_D+R_S)$。**检验**：饱和电流区要求 $V_{DS}\ge V_{GS}-V_T$（JFET：$V_{DS}\ge V_{GS}-V_{P0}$），不满足则管子在可变电阻区，$I_D$ 改由 $V_{DS}$ 决定。</p>
+<p><b>② 求 $g_m$</b>：把 $V_{GSQ}$（或 $I_{DQ}$）代进第 (2) 节的 $g_m$ 公式。</p>
+<p><b>③ 交流通路换模型</b>：FET 换成 $g_m v_{gs}$ 电流源（$R_D\ll r_{ds}$ 时 $r_{ds}$ 省略），电容短路、直流源接地，按节点电流直接写增益。</p>
+<div class="formula-key"><span class="fname">共源（含源极退化，r_ds 大时）</span>
+$$A_v=-\dfrac{g_m\,(R_D\parallel R_L)}{1+g_m R_1}\qquad R_i=R_G\ \Big(=R_{G1}\parallel R_{G2}\text{，可做到 MΩ 级}\Big)\qquad R_o=r_{ds}\parallel R_D\approx R_D$$
+$R_1$ = <b>未被旁路</b>的源极电阻（被 $C_S$ 旁路的部分不出现在交流通路里）。无退化（全部旁路）时取 $R_1=0$ 即 $A_v=-g_m(R_D\parallel R_L)$；计 $r_{ds}$ 时把 $r_{ds}$ 并进输出：$A_v=-g_m(r_{ds}\parallel R_D\parallel R_L)/(1+g_m R_1)$。</div>
+<div class="warn"><span class="tag">易错</span>① 忘了分母 $(1+g_m R_1)$——只要源极电阻有一段没被旁路，就必须带负反馈修正；② $g_m$ 必须用 Q 点的 $V_{GSQ}$（或 $I_{DQ}$）算，不能用别的点；③ JFET 的 N 沟道管 $V_{GS}$ 必须落在 $V_{P0}$ 与 0 之间（栅沟结不许正偏），解出其他范围 = 假设错误；④ $R_i$ 就是栅极外接电阻（栅极不取电流，管子本身输入电阻无穷大）；⑤ 共源输出与输入<b>反相</b>，负号别丢。</div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(4)</span>例 1 · JFET 自偏压共源全流程</h4>
+<p>题面：N 沟道 JFET，$I_{DSS}=5\,$mA，$V_{P0}=-2.5\,$V，$r_{ds}=\infty$；$V_{DD}=18\,$V，$R_D=R_L=8.2\,$kΩ，源极 $R_1=0.1\,$k（未旁路）+ $R_2=0.9\,$k（被 $C_S$ 旁路），栅极 $R_G=2\,$MΩ 接地。求 Q 点、$g_m$、$A_v,R_i,R_o$。</p>
+<div class="figwrap">
+<svg viewBox="0 0 660 352" width="620" role="img" aria-label="P5-三 JFET 自偏压共源电路">
+  <defs><marker id="c2c-ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <line x1="140" y1="36" x2="560" y2="36" stroke="#243b53" stroke-width="2.5"/>
+  <text x="566" y="41" font-size="13.5" fill="#2b5d9e" font-weight="bold">+18V</text>
+  <line x1="300" y1="36" x2="300" y2="54" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="291" y="54" width="18" height="42" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="300" y1="96" x2="300" y2="122" stroke="#243b53" stroke-width="2.5"/>
+  <text x="314" y="80" font-size="13">R<tspan baseline-shift="sub" font-size="9">D</tspan>=8.2k</text>
+  <circle cx="300" cy="122" r="3" fill="#243b53"/>
+  <!-- C2 输出 -->
+  <line x1="300" y1="122" x2="352" y2="122" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="356" y1="110" x2="356" y2="134" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="363" y1="110" x2="363" y2="134" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="363" y1="122" x2="510" y2="122" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="510" cy="122" r="3" fill="#243b53"/>
+  <text x="516" y="112" font-size="13.5" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <text x="352" y="102" font-size="12">C<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="510" y1="122" x2="510" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="501" y="140" width="18" height="42" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="510" y1="182" x2="510" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="524" y="165" font-size="13">R<tspan baseline-shift="sub" font-size="9">L</tspan>=8.2k</text>
+  <!-- JFET -->
+  <line x1="300" y1="122" x2="300" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="300" y1="130" x2="300" y2="190" stroke="#243b53" stroke-width="5"/>
+  <line x1="300" y1="190" x2="300" y2="218" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="300" cy="218" r="3" fill="#243b53"/>
+  <text x="312" y="140" font-size="12">D</text>
+  <text x="312" y="204" font-size="12">S</text>
+  <text x="330" y="176" font-size="11.5" fill="#57606a">N-JFET</text>
+  <!-- 栅极 -->
+  <line x1="300" y1="160" x2="244" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="288,156 296,160 288,164" fill="#243b53"/>
+  <circle cx="244" cy="160" r="3" fill="#243b53"/>
+  <text x="232" y="148" font-size="12" text-anchor="end">G</text>
+  <line x1="244" y1="160" x2="244" y2="176" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="235" y="176" width="18" height="42" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="244" y1="218" x2="244" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="230" y="200" font-size="13" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">G</tspan>=2MΩ</text>
+  <!-- 输入 -->
+  <circle cx="90" cy="160" r="14" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="90" y="165" font-size="12" text-anchor="middle">V<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+  <line x1="104" y1="160" x2="160" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="90" y1="174" x2="90" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="164" y1="148" x2="164" y2="172" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="171" y1="148" x2="171" y2="172" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="171" y1="160" x2="244" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <text x="158" y="140" font-size="12">C<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <!-- 源极三支路 -->
+  <line x1="300" y1="218" x2="460" y2="218" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="300" y1="218" x2="300" y2="232" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="291" y="232" width="18" height="38" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="300" y1="270" x2="300" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="286" y="256" font-size="13" text-anchor="end">R<tspan baseline-shift="sub" font-size="9">1</tspan>=0.1k</text>
+  <line x1="380" y1="218" x2="380" y2="232" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="371" y="232" width="18" height="38" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="380" y1="270" x2="380" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="394" y="256" font-size="13">R<tspan baseline-shift="sub" font-size="9">2</tspan>=0.9k</text>
+  <line x1="460" y1="218" x2="460" y2="240" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="446" y1="244" x2="474" y2="244" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="446" y1="252" x2="474" y2="252" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="460" y1="252" x2="460" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="480" y="252" font-size="13">C<tspan baseline-shift="sub" font-size="9">S</tspan></text>
+  <!-- 地 -->
+  <line x1="90" y1="300" x2="560" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="300" y1="300" x2="300" y2="312" stroke="#243b53" stroke-width="2"/>
+  <line x1="288" y1="312" x2="312" y2="312" stroke="#243b53" stroke-width="2"/>
+  <line x1="294" y1="318" x2="306" y2="318" stroke="#243b53" stroke-width="2"/>
+  <text x="20" y="336" font-size="12" fill="#57606a">直流：R<tspan baseline-shift="sub" font-size="9">1</tspan>+R<tspan baseline-shift="sub" font-size="9">2</tspan>=1k 都在回路 → V<tspan baseline-shift="sub" font-size="9">GS</tspan>=−I<tspan baseline-shift="sub" font-size="9">D</tspan>·1k；交流：C<tspan baseline-shift="sub" font-size="9">S</tspan> 把 R<tspan baseline-shift="sub" font-size="9">2</tspan> 短路 → 只剩 R<tspan baseline-shift="sub" font-size="9">1</tspan>=0.1k 起负反馈</text>
+</svg>
+</div>
+<p><b>快算核对</b>：直流 $V_{GS}=-I_D(R_1+R_2)=-I_D\cdot1\,$k 代入 $I_D=5(1-\frac{V_{GS}}{-2.5})^2$ → $I_D=5(1-0.4I_D)^2$ → $I_{DQ}=1.25\,$mA，$V_{GSQ}=-1.25\,$V，$V_{DSQ}=18-1.25\times9.2=6.5\,$V；$g_m=\frac{2\times5}{2.5}(1-\frac{1.25}{2.5})=2\,$mS；交流只剩 $R_1$：$A_v=-\frac{2\times4.1}{1+2\times0.1}=-6.83$，$R_i=2\,$MΩ，$R_o=8.2\,$kΩ。</p>
+<div class="ex" id="ex-P5-三"><div class="ex-hd"><b>例（期末卷（参考答案版） · 计算）</b></div><div class="ex-bd"><div class="stem"><p>结型场效应管构成的放大电路如图 2 所示，所有电容均可认为交流短路。已知管子参数：$I_{DSS}=5\text{mA}$，$V_{P0}=2.5\text{V}$，$r_{ds}=\infty$。电路中 $R_D=R_L=8.2\text{k}\Omega$，$R_1=0.1\text{k}\Omega$，$R_2=0.9\text{k}\Omega$。(1) 求静态时的电压 $V_{DS}$ 和该直流工作点处的跨导 $g_m$；(2) 求交流电压增益 $A_v$、输入阻抗 $R_i$ 和输出阻抗 $R_o$。</p>
+<figure class="fig"><img src="data:image/webp;base64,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" style="max-height:58mm"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>$V_{GS}=-1.25\text{V}$，$I_D=1.25\text{mA}$，$V_{DS}=6.5\text{V}$，$g_m=2\text{mS}$；$A_v=-6.83$，$R_i=2\text{M}\Omega$，$R_o=8.2\text{k}\Omega$</div><div style="color:#8a6d3b;font-size:13.5px;margin-top:6px;">注：漏极电源 $18\,\text{V}$、栅极偏置电阻 $R_G=2\,\text{M}\Omega$ 由解答反推。</div></details></div></div>
+</div>
+
+<div class="sub">
+<h4><span class="no">(5)</span>例 2 · JFET 共栅（输入从源极进，栅极交流接地）</h4>
+<p>题面：JFET 共栅组态，$g_m=2\,$mA/V，$r_{ds}=20\,$kΩ；$R_D=2\,$kΩ，$R_S(R_3)=500\,$Ω，$R_L=2\,$kΩ。栅极由 $R_1,R_2$ 分压偏置并经 $C_1$ 交流接地；信号经 $C_2$ 从源极输入，漏极经 $C_3$ 输出。</p>
+<div class="figwrap">
+<svg viewBox="0 0 660 376" width="620" role="img" aria-label="P3-三 JFET 共栅电路">
+  <line x1="140" y1="36" x2="560" y2="36" stroke="#243b53" stroke-width="2.5"/>
+  <text x="566" y="41" font-size="13.5" fill="#2b5d9e" font-weight="bold">+V<tspan baseline-shift="sub" font-size="10">DD</tspan></text>
+  <line x1="300" y1="36" x2="300" y2="54" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="291" y="54" width="18" height="42" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="300" y1="96" x2="300" y2="122" stroke="#243b53" stroke-width="2.5"/>
+  <text x="314" y="80" font-size="13">R<tspan baseline-shift="sub" font-size="9">D</tspan>=2k</text>
+  <circle cx="300" cy="122" r="3" fill="#243b53"/>
+  <line x1="300" y1="122" x2="352" y2="122" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="356" y1="110" x2="356" y2="134" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="363" y1="110" x2="363" y2="134" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="363" y1="122" x2="430" y2="122" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="430" cy="122" r="3" fill="#243b53"/>
+  <text x="436" y="112" font-size="13.5" fill="#c0392b" font-weight="bold">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+  <text x="350" y="102" font-size="12">C<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+  <line x1="430" y1="122" x2="430" y2="140" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="421" y="140" width="18" height="42" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="430" y1="182" x2="430" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="444" y="165" font-size="13">R<tspan baseline-shift="sub" font-size="9">L</tspan>=2k</text>
+  <line x1="300" y1="122" x2="300" y2="130" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="300" y1="130" x2="300" y2="190" stroke="#243b53" stroke-width="5"/>
+  <line x1="300" y1="190" x2="300" y2="218" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="300" cy="218" r="3" fill="#243b53"/>
+  <text x="312" y="140" font-size="12">D</text>
+  <text x="312" y="204" font-size="12">S</text>
+  <text x="330" y="176" font-size="11.5" fill="#57606a">N-JFET</text>
+  <!-- 栅极分压 + C1 交流接地 -->
+  <line x1="300" y1="160" x2="240" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <polygon points="288,156 296,160 288,164" fill="#243b53"/>
+  <circle cx="240" cy="160" r="3" fill="#243b53"/>
+  <text x="228" y="148" font-size="12" text-anchor="end">G</text>
+  <line x1="240" y1="36" x2="240" y2="60" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="240" y1="160" x2="240" y2="60" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="231" y="60" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <text x="252" y="84" font-size="13">R<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <line x1="240" y1="160" x2="240" y2="176" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="231" y="176" width="18" height="40" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="240" y1="216" x2="240" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="252" y="200" font-size="13">R<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <line x1="240" y1="160" x2="190" y2="160" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="190" y1="160" x2="190" y2="190" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="176" y1="194" x2="204" y2="194" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="176" y1="202" x2="204" y2="202" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="190" y1="202" x2="190" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="198" y="188" font-size="13">C<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <!-- 输入到源极 -->
+  <line x1="300" y1="218" x2="170" y2="218" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="166" y1="206" x2="166" y2="230" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="159" y1="206" x2="159" y2="230" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="159" y1="218" x2="104" y2="218" stroke="#243b53" stroke-width="2.5"/>
+  <circle cx="90" cy="218" r="14" fill="none" stroke="#243b53" stroke-width="2"/>
+  <text x="90" y="223" font-size="12" text-anchor="middle">V<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+  <line x1="90" y1="232" x2="90" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="162" y="250" font-size="12" text-anchor="middle">C<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+  <!-- R3 -->
+  <line x1="300" y1="218" x2="300" y2="232" stroke="#243b53" stroke-width="2.5"/>
+  <rect x="291" y="232" width="18" height="38" fill="#fff" stroke="#243b53" stroke-width="2"/>
+  <line x1="300" y1="270" x2="300" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <text x="314" y="256" font-size="13">R<tspan baseline-shift="sub" font-size="9">3</tspan>=500Ω</text>
+  <line x1="90" y1="300" x2="560" y2="300" stroke="#243b53" stroke-width="2.5"/>
+  <line x1="300" y1="300" x2="300" y2="312" stroke="#243b53" stroke-width="2"/>
+  <line x1="288" y1="312" x2="312" y2="312" stroke="#243b53" stroke-width="2"/>
+  <line x1="294" y1="318" x2="306" y2="318" stroke="#243b53" stroke-width="2"/>
+  <text x="20" y="336" font-size="12" fill="#57606a">共栅：C<tspan baseline-shift="sub" font-size="9">1</tspan> 使栅极交流接地（公共端）；信号从源极进、漏极出。</text>
+  <text x="20" y="356" font-size="12" fill="#57606a">看源极的输入电阻 = R<tspan baseline-shift="sub" font-size="9">3</tspan> ∥ 1/g<tspan baseline-shift="sub" font-size="9">m</tspan> ≈ 500∥500 = 250Ω</text>
+</svg>
+</div>
+<p><b>快算核对</b>：$A_v=+g_m(r_{ds}\parallel R_D\parallel R_L)\approx+2\times0.95\approx+1.9$（同相！栅极接地使 $v_{gs}=-v_i$，负号翻转）；$R_i=R_3\parallel\frac{1}{g_m}\approx0.25\,$kΩ（低输入电阻是共栅的标志）；$R_o=r_{ds}\parallel R_D\approx1.9\,$kΩ。共栅对应 BJT 的共基：同相、增益 &gt;1、$R_i$ 低、频学好。</p>
+<div class="ex" id="ex-P3-三"><div class="ex-hd"><b>例（2019 春回忆版 · 计算）</b></div><div class="ex-bd"><div class="stem"><p>J-FET 构成的共栅组态放大电路如图。$g_m=2\text{mA/V}$，$r_{ds}=20\text{k}\Omega$，电路中 $R_D=2\text{k}\Omega$，$R_S=500\Omega$，$R_L=2\text{k}\Omega$。求电压增益、输入阻抗和输出阻抗。</p>
+<p>图（第 2 页）：J-FET 栅极接 $R_1$、$R_2$ 分压节点（$R_1$ 上端接 $V_{DD}$，$R_2$ 下端接地），并经 $C_1$ 旁路到地；漏极经 $R_D$ 接 $V_{DD}$，再经 $C_3$ 耦合到输出端 $V_o$，输出端经 $R_L$ 接地；源极经 $R_3$（即题中 $R_S$）接地，并经 $C_2$ 接输入节点 $V_i$，$V_i$ 再经一只未标注阻值的电阻接信号源 $V_S$。</p>
+<figure class="fig"><img src="data:image/webp;base64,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" style="max-height:52mm"></figure></div><details><summary>查看解答</summary><div class="ans"><span class="alabel">解答</span>$A_v\approx+1.9$（含 $r_{ds}$；忽略 $r_{ds}$ 时为 $+2$）；$R_i\approx0.25\ \text{k}\Omega$；$R_o\approx1.9\ \text{k}\Omega$</div><div style="color:#8a6d3b;font-size:13.5px;margin-top:6px;">注：图中偏置电阻 $R_1$、$R_2$ 未给阻值，求增益与输入/输出阻抗时不需要。 输出电阻是否把源极当理想交流地，各教材口径略有差异，两种结果已列出。</div></details></div></div>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="知识点翻页"><a href="card-c2b.html" title="三种组态：同一只管子的三种接法">← 上一知识点</a><a class="pager-home" href="ch2.html">第二章 目录</a><a href="card-c2d.html" title="多级放大电路：增益怎么&quot;攒&quot;，耦合付什么代价">下一知识点 →</a></nav>
+</div>
+<script src="assets/site-data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mathjax/tex-svg-full.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
