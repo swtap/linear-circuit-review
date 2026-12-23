@@ -2,9 +2,12 @@
 
 html{scroll-padding-top:84px;}
 .wrap{max-width:960px;}
-/* 手机端防溢出：原卷图不能把布局视口撑宽；长公式改为可横向滚动的行内块 */
+/* 手机端防溢出：原卷图不能把布局视口撑宽 */
 .wrap img{max-width:100%!important;height:auto!important;}
-mjx-container{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;}
+/* 注意：不要给 mjx-container 设 display:inline-block/overflow —— 会让行内块基线变成底边，公式比文字高 1–2px；
+   保持 MathJax 原生 display:inline/overflow:visible，靠外层块级元素横向滚动来容纳长公式（见 760px 媒体查询）。 */
+/* 块级 display 公式（$$...$$）本身是 block，可安全地单独横向滚动，不影响行内公式基线 */
+mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;}
 
 /* ── 顶部导航 ── */
 .sitebar{background:var(--blue);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 4px rgba(0,0,0,.15);}
@@ -111,6 +114,9 @@ mjx-container{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hid
 
 /* ── 移动端 ── */
 @media (max-width:760px){
+  /* 长公式在块级容器内横向滚动（不改 mjx-container 的 inline 基线） */
+  .kp p,.kp li,.kp td,.kp th,.kp dd,.kp .note,.kp .warn,.kp .lead,.kp .formula-key,
+  .kp .formula-plain,.kp .figcap,.ex .stem,.ex .ans{overflow-x:auto;-webkit-overflow-scrolling:touch;}
   .sitebar{position:static;}
   .sitebar .bar{padding:8px 12px;gap:6px 8px;}
   .sitebar .brand{font-size:13.5px;}
