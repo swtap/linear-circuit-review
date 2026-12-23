@@ -2,6 +2,9 @@
 
 html{scroll-padding-top:84px;}
 .wrap{max-width:960px;}
+/* 手机端防溢出：原卷图不能把布局视口撑宽；长公式改为可横向滚动的行内块 */
+.wrap img{max-width:100%!important;height:auto!important;}
+mjx-container{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;}
 
 /* ── 顶部导航 ── */
 .sitebar{background:var(--blue);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 4px rgba(0,0,0,.15);}
@@ -140,8 +143,7 @@ html{scroll-padding-top:84px;}
   .figwrap svg{width:100%!important;height:auto;}
   .thread svg{max-width:100%;height:auto;}
   .formula-key{overflow-x:auto;-webkit-overflow-scrolling:touch;}
-  mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;}
-  .chapter table,.speedrun table{display:block;max-width:100%;overflow-x:auto;}
+  .kp table,.chapter table,.speedrun table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
   .pager a,.pager span{padding:8px 10px;font-size:12.5px;}
   .cardpage .kp>h3{font-size:16.5px;}
   .cover-actions .btn{flex:1 1 auto;}
