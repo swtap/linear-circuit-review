@@ -121,7 +121,10 @@
     }
     var cSel = document.querySelector('[data-pick-card]');
     if (cSel) {
-      var groups = DATA.chapters.map(function (ch) {
+      // 正在某章（章节页或该章知识点页）时，知识点下拉只列本章的知识点
+      var curCh = document.body.getAttribute('data-chapter') || '';
+      var showChapters = DATA.chapters.filter(function (ch) { return !curCh || ch.id === curCh; });
+      var groups = showChapters.map(function (ch) {
         var cs = DATA.cards.filter(function (c) { return c.chapter === ch.id; });
         if (!cs.length) return '';
         return '<optgroup label="' + esc(ch.num + ' ' + ch.title) + '">' + cs.map(function (c) {
@@ -129,7 +132,7 @@
             esc(c.title_text) + '</option>';
         }).join('') + '</optgroup>';
       }).join('');
-      cSel.innerHTML = '<option value="">选择知识点</option>' + groups;
+      cSel.innerHTML = '<option value="">' + (curCh ? '选择本章知识点' : '选择知识点') + '</option>' + groups;
       cSel.value = document.body.getAttribute('data-card') || '';
       markSelected(cSel, cSel.value);
       cSel.addEventListener('change', function () {
