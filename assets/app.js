@@ -4,6 +4,8 @@
   var DATA = window.LCO_DATA || { chapters: [], cards: [] };
   var KEY = 'lco_favs_v1';
   var LAST = 'lco_last_card_v1';
+  var BASE_FLAG = 'lco_base_v1';
+  var IS_HOME = /(^|\/)index\.html$/.test(location.pathname) || /\/$/.test(location.pathname);
   var storageOK = true;
   var memFavs = [];
   var memLast = null;
@@ -94,6 +96,66 @@
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1600);
   }
 
+  function initHistoryBase() {
+    // 让「返回」始终回到首页：
+    // 1) 离开首页后的站内跳转一律 location.replace（不累积历史）；
+    // 2) 如果用户是直接打开某个卡片/章节深链（同一标签页还没建立过首页基点），
+    //    用 replaceState+pushState 把历史前一项补成首页（不刷新当前页）。
+    if (navigator.webdriver) return;
+    var canStore = true, hasBase = false;
+    try { hasBase = sessionStorage.getItem(BASE_FLAG) === '1'; } catch (e) { canStore = false; }
+    if (canStore) {
+      try { sessionStorage.setItem(BASE_FLAG, '1'); } catch (e) {}
+    }
+    if (!canStore || IS_HOME || hasBase) return;
+    try {
+      var cur = location.href;
+      var pagePath = location.pathname;
+      var home = new URL('index.html', cur).href;
+      history.replaceState(history.state, '', home);
+      history.pushState(null, '', cur);
+      // replaceState/pushState 补出来的首页是“同文档历史项”：返回到它时 URL 会变但 DOM 仍是当前卡片，
+      // 这里在 popstate / bfcache 恢复时强制真正加载一次首页。
+      window.addEventListener('popstate', function () {
+        if (location.pathname !== pagePath) location.reload();
+      });
+      window.addEventListener('pageshow', function (ev) {
+        if (ev.persisted && location.pathname !== pagePath) location.reload();
+      });
+    } catch (e) {}
+  }
+
+  function navTo(href) {
+    if (!href) return;
+    var url;
+    try { url = new URL(href, location.href); } catch (e) { return; }
+    if (url.href === location.href) return;
+    if (IS_HOME) location.href = url.href;     // 首页 → 其他页：正常 push，保留首页这一条
+    else location.replace(url.href);           // 站内其他跳转：替换当前历史项，不累积
+  }
+
+  function initLinkNavigation() {
+    document.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      if (IS_HOME) return;                     // 首页上的链接正常 push
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      if (a.hasAttribute('download')) return;
+      var tgt = (a.getAttribute('target') || '').toLowerCase();
+      if (tgt && tgt !== '_self') return;
+      var href = a.getAttribute('href');
+      if (!href || /^(#|mailto:|tel:|javascript:)/i.test(href)) return;
+      var url;
+      try { url = new URL(a.href, location.href); } catch (e) { return; }
+      if (url.origin !== location.origin) return;
+      if (/\.(pdf|zip)$/i.test(url.pathname)) return;
+      if (/\/(downloads|assets)\//.test(url.pathname)) return;
+      if (url.href === location.href) return;
+      ev.preventDefault();
+      location.replace(url.href);
+    });
+  }
+
   function markSelected(sel, val) {
     // 把当前值也写成 selected 属性，预渲染/无 JS 时下拉框也能回显当前位置
     if (!val) return;
@@ -114,9 +176,9 @@
       chSel.value = document.body.getAttribute('data-chapter') || '';
       markSelected(chSel, chSel.value);
       chSel.addEventListener('change', function () {
-        if (!this.value) { location.href = 'index.html'; return; }
+        if (!this.value) { navTo('index.html'); return; }
         var ch = findChapter(this.value);
-        if (ch) location.href = ch.href;
+        if (ch) navTo(ch.href);
       });
     }
     var cSel = document.querySelector('[data-pick-card]');
@@ -137,7 +199,7 @@
       markSelected(cSel, cSel.value);
       cSel.addEventListener('change', function () {
         var c = findCard(this.value);
-        if (c) location.href = c.href;
+        if (c) navTo(c.href);
       });
     }
   }
@@ -241,6 +303,8 @@
   }
 
   function init() {
+    initHistoryBase();
+    initLinkNavigation();
     readFavs();
     buildPickers();
     renderFavs();
